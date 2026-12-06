@@ -1,0 +1,22 @@
+{
+ "fingerprints": {
+  "4bb9016b8345c192bac63ff19494cfcf4c84518a99bdd76f6c9b6993b708819e": {
+   "tool": "Semgrep OSS",
+   "rule": "rules.semgrep.appsec-js-express-no-helmet",
+   "file": "demo/service/app.js",
+   "severity": "medium"
+  },
+  "aa5101f4843379d3643137e9dd4b1cb213c3592a227df2fd1325c06d360e674b": {
+   "tool": "Semgrep OSS",
+   "rule": "rules.semgrep.appsec-js-express-post-route-no-csrf",
+   "file": "demo/service/app.js",
+   "severity": "medium"
+  },
+  "be77fbadf6d95f025beeb02c4b9557a4442eb13255fc633b8a6eb637136fad7d": {
+   "tool": "Semgrep OSS",
+   "rule": "javascript.express.security.audit.express-check-csurf-middleware-usage.express-check-csurf-middleware-usage",
+   "file": "demo/service/app.js",
+   "severity": "low"
+  }
+ }
+}

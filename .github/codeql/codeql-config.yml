@@ -1,0 +1,6 @@
+# Same exclusions as .semgrepignore: deliberately vulnerable rule-test fixtures and the targets.
+paths-ignore:
+  - targets
+  - rules/semgrep
+  - rules/codeql/test
+  - docs

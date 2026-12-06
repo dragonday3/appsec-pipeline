@@ -1,0 +1,6 @@
+# deliberately vulnerable rule-test fixtures, ground-truth notes, and cloned targets
+targets/
+rules/semgrep/*.js
+rules/codeql/test/
+docs/
+node_modules/

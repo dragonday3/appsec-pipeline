@@ -66,6 +66,14 @@ def run(cmd, cwd, log):
     return r.returncode, round(time.time() - t0, 1)
 
 
+def scrub_paths(s):
+    """Replace the repo and tools directories (any slash style) in a command string."""
+    for base, name in ((ROOT, "<repo>"), (lock_tools.TOOLS, "<tools>")):
+        posix = base.resolve().as_posix()
+        s = s.replace(posix, name).replace(posix.replace("/", chr(92)), name)
+    return s
+
+
 def sanitise(p):
     """Scrub tool output before it is committed: local home directory -> ~ , repo and tools paths -> <repo> and <tools>, and the value of any Stripe-style key quoted
     in a code snippet -> <prefix>_REDACTED (GitHub push protection blocks them, and they are training-app strings).
@@ -127,6 +135,7 @@ def main():
         d = ROOT / "benchmark" / "runs" / a.sanitise
         meta = json.loads((d / "run.json").read_text(encoding="utf-8"))
         for r in meta["results"]:
+            r["cmd"] = scrub_paths(r.get("cmd", ""))
             if r.get("sarif_sha256") and (d / r["sarif"]).exists():
                 first_raw = r.get("sarif_sha256_raw")  # keep the hash of the file exactly as the tool wrote it
                 before, r["sarif_sha256"] = sanitise(d / r["sarif"])
@@ -166,7 +175,7 @@ def main():
             rec = {"app": app, "tool": tool, "sarif": f"{app}/{tool}.sarif"}
             if spec["kind"] == "codeql" and db is None:
                 db, rc, secs, cmd = make_db(app, cfg, a.run_id, logdir)
-                meta["results"].append({"app": app, "tool": "codeql-dbcreate", "cmd": " ".join(cmd[:4]) + " ...",
+                meta["results"].append({"app": app, "tool": "codeql-dbcreate", "cmd": scrub_paths(" ".join(cmd[:4]) + " ..."),
                                         "exit": rc, "seconds": secs, "valid": rc == 0,
                                         "invalid_reason": None if rc == 0 else f"database create exit {rc}"})
                 print(f"{app} database create: exit {rc}", flush=True)
@@ -184,7 +193,7 @@ def main():
                 raw_sha, new_sha = sanitise(out)
             ok = out.exists() and sarif_ok(out)
             reason = None if rc == 0 and ok else ("exit %d" % rc if rc else "SARIF missing or unparsable")
-            rec.update({"cmd": " ".join(Path(c).name if os.sep in c else c for c in cmd), "exit": rc,
+            rec.update({"cmd": scrub_paths(" ".join(Path(c).name if os.sep in c else c for c in cmd)), "exit": rc,
                         "seconds": secs, "valid": rc == 0 and ok, "invalid_reason": reason,
                         "sarif_sha256": new_sha, "sarif_sha256_raw": raw_sha,
                         "sanitised": "home directory -> ~ and Stripe-style key values -> REDACTED, applied before hashing"})

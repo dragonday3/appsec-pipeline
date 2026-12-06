@@ -1,0 +1,48 @@
+rules:
+  - id: appsec-js-open-redirect
+    mode: taint
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      Request data is used as the target of a redirect with no allow-list or relative-path check.
+      A link on the trusted host can send a victim to an attacker-chosen site. Accept only paths
+      that start with a single slash, or map a key to a fixed destination.
+    metadata:
+      cwe: ["CWE-601: URL Redirection to Untrusted Site ('Open Redirect')"]
+      owasp: ["A01:2021 - Broken Access Control"]
+      confidence: HIGH
+      category: security
+      technology: [express, nodejs]
+    pattern-sources:
+      - pattern-either:
+          - pattern: req.body
+          - pattern: request.body
+          - pattern: req.query
+          - pattern: request.query
+          - pattern: req.params
+          - pattern: request.params
+          - pattern: req.headers
+          - pattern: request.headers
+          - pattern: req.cookies
+          - pattern: request.cookies
+    pattern-sanitizers:
+      - pattern-either:
+          - pattern: encodeURIComponent(...)
+          - pattern: parseInt(...)
+          - pattern: Number(...)
+          - patterns:
+              - pattern: |
+                  "$PFX" + $X
+              - metavariable-regex:
+                  metavariable: $PFX
+                  regex: ^(/[^/\\]|https?://[^/]+/)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $RES.redirect($X)
+              - pattern: $RES.redirect($CODE, $X)
+              - pattern: $RES.location($X)
+          - metavariable-regex:
+              metavariable: $RES
+              regex: ^(res|response|resp|reply)$
+          - focus-metavariable: $X

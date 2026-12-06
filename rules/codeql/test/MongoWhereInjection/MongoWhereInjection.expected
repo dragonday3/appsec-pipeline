@@ -1,0 +1,28 @@
+edges
+| test.js:5:9:5:9 | t | test.js:6:40:6:40 | t | provenance |  |
+| test.js:5:13:5:31 | req.query.threshold | test.js:5:9:5:9 | t | provenance |  |
+| test.js:6:40:6:40 | t | test.js:6:22:6:43 | `this.s ... '${t}'` | provenance |  |
+| test.js:11:33:11:40 | req.body | test.js:11:14:11:51 | "this.n ... e + "'" | provenance |  |
+| test.js:15:16:15:16 | v | test.js:16:34:16:34 | v | provenance |  |
+| test.js:16:34:16:34 | v | test.js:16:20:16:34 | "this.n > " + v | provenance |  |
+| test.js:18:44:18:54 | req.query.n | test.js:15:16:15:16 | v | provenance |  |
+| test.js:30:53:30:64 | request.body | test.js:30:28:30:78 | "this.t ... ) >= 0" | provenance |  |
+nodes
+| test.js:5:9:5:9 | t | semmle.label | t |
+| test.js:5:13:5:31 | req.query.threshold | semmle.label | req.query.threshold |
+| test.js:6:22:6:43 | `this.s ... '${t}'` | semmle.label | `this.s ... '${t}'` |
+| test.js:6:40:6:40 | t | semmle.label | t |
+| test.js:11:14:11:51 | "this.n ... e + "'" | semmle.label | "this.n ... e + "'" |
+| test.js:11:33:11:40 | req.body | semmle.label | req.body |
+| test.js:15:16:15:16 | v | semmle.label | v |
+| test.js:16:20:16:34 | "this.n > " + v | semmle.label | "this.n > " + v |
+| test.js:16:34:16:34 | v | semmle.label | v |
+| test.js:18:44:18:54 | req.query.n | semmle.label | req.query.n |
+| test.js:30:28:30:78 | "this.t ... ) >= 0" | semmle.label | "this.t ... ) >= 0" |
+| test.js:30:53:30:64 | request.body | semmle.label | request.body |
+subpaths
+#select
+| test.js:6:22:6:43 | `this.s ... '${t}'` | test.js:5:13:5:31 | req.query.threshold | test.js:6:22:6:43 | `this.s ... '${t}'` | This $where clause is evaluated as JavaScript and depends on a $@. | test.js:5:13:5:31 | req.query.threshold | user-provided value |
+| test.js:11:14:11:51 | "this.n ... e + "'" | test.js:11:33:11:40 | req.body | test.js:11:14:11:51 | "this.n ... e + "'" | This $where clause is evaluated as JavaScript and depends on a $@. | test.js:11:33:11:40 | req.body | user-provided value |
+| test.js:16:20:16:34 | "this.n > " + v | test.js:18:44:18:54 | req.query.n | test.js:16:20:16:34 | "this.n > " + v | This $where clause is evaluated as JavaScript and depends on a $@. | test.js:18:44:18:54 | req.query.n | user-provided value |
+| test.js:30:28:30:78 | "this.t ... ) >= 0" | test.js:30:53:30:64 | request.body | test.js:30:28:30:78 | "this.t ... ) >= 0" | This $where clause is evaluated as JavaScript and depends on a $@. | test.js:30:53:30:64 | request.body | user-provided value |

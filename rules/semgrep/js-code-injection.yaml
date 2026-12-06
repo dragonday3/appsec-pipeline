@@ -1,0 +1,55 @@
+rules:
+  - id: appsec-js-code-injection-eval
+    mode: taint
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      Request data reaches a dynamic code evaluation sink (eval, new Function, a string passed to
+      setTimeout/setInterval, or the vm module). An attacker can run JavaScript with the privileges
+      of the server process. Parse the value (for example parseInt or JSON.parse) instead of
+      evaluating it.
+    metadata:
+      cwe: ["CWE-95: Improper Neutralization of Directives in Dynamically Evaluated Code ('Eval Injection')"]
+      owasp: ["A03:2021 - Injection"]
+      confidence: HIGH
+      category: security
+      technology: [express, nodejs]
+    pattern-sources:
+      - pattern-either:
+          - pattern: req.body
+          - pattern: request.body
+          - pattern: req.query
+          - pattern: request.query
+          - pattern: req.params
+          - pattern: request.params
+          - pattern: req.headers
+          - pattern: request.headers
+          - pattern: req.cookies
+          - pattern: request.cookies
+          - pattern: req.param(...)
+          - pattern: request.param(...)
+          - pattern: req.header(...)
+          - pattern: request.header(...)
+          - pattern: req.get(...)
+          - pattern: request.get(...)
+    pattern-sanitizers:
+      - pattern-either:
+          - pattern: parseInt(...)
+          - pattern: parseFloat(...)
+          - pattern: Number(...)
+          - pattern: JSON.parse(...)
+          - pattern: Boolean(...)
+    pattern-sinks:
+      - pattern: eval(...)
+      - pattern: new Function(...)
+      - pattern: Function(...)
+      - patterns:
+          - pattern-either:
+              - pattern: setTimeout($CODE, ...)
+              - pattern: setInterval($CODE, ...)
+              - pattern: setImmediate($CODE, ...)
+              - pattern: vm.runInNewContext($CODE, ...)
+              - pattern: vm.runInThisContext($CODE, ...)
+              - pattern: vm.runInContext($CODE, ...)
+              - pattern: new vm.Script($CODE, ...)
+          - focus-metavariable: $CODE

@@ -1,0 +1,5 @@
+name: appsec-pipeline/js-queries-tests
+version: 0.1.0
+extractor: javascript
+dependencies:
+  appsec-pipeline/js-queries: "*"

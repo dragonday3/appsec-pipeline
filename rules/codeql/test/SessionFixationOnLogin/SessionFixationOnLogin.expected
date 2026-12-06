@@ -1,0 +1,4 @@
+| test.js:7:3:7:20 | req.session.userId | Session field 'userId' is set without regenerating the session id. |
+| test.js:12:3:12:18 | req.session.user | Session field 'user' is set without regenerating the session id. |
+| test.js:19:3:19:27 | request ... countId | Session field 'accountId' is set without regenerating the session id. |
+| test.js:40:3:40:20 | req.session.userId | Session field 'userId' is set without regenerating the session id. |

@@ -1,0 +1,145 @@
+rules:
+  - id: appsec-js-session-cookie-not-secure
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      The express-session cookie is configured without the Secure attribute, so the session id is
+      also sent over plain HTTP. Set cookie.secure to true (behind a proxy, also set trust proxy).
+    metadata:
+      cwe: ["CWE-614: Sensitive Cookie in HTTPS Session Without 'Secure' Attribute"]
+      owasp: ["A05:2021 - Security Misconfiguration"]
+      confidence: MEDIUM
+      category: security
+      technology: [express, express-session]
+    patterns:
+      - pattern: $S({...}, ...)
+      - metavariable-regex:
+          metavariable: $S
+          regex: ^(session|expressSession|exSession)$
+      - pattern-not: |
+          $S({..., cookie: {..., secure: $V, ...}, ...})
+
+  - id: appsec-js-session-cookie-secure-false
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      The session cookie is explicitly configured with secure set to false, so it is sent over
+      plain HTTP. Set cookie.secure to true.
+    metadata:
+      cwe: ["CWE-614: Sensitive Cookie in HTTPS Session Without 'Secure' Attribute"]
+      owasp: ["A05:2021 - Security Misconfiguration"]
+      confidence: HIGH
+      category: security
+      technology: [express, express-session]
+    patterns:
+      - pattern: |
+          {..., secure: false, ...}
+      - pattern-inside: |
+          {..., cookie: ..., ...}
+
+  - id: appsec-js-session-cookie-httponly-false
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      The session cookie is explicitly configured with httpOnly set to false, which lets page
+      script read the session id. express-session sets HttpOnly by default; remove the override.
+    metadata:
+      cwe: ["CWE-1004: Sensitive Cookie Without 'HttpOnly' Flag"]
+      owasp: ["A05:2021 - Security Misconfiguration"]
+      confidence: HIGH
+      category: security
+      technology: [express, express-session]
+    patterns:
+      - pattern: |
+          {..., httpOnly: false, ...}
+      - pattern-inside: |
+          {..., cookie: ..., ...}
+
+  - id: appsec-js-session-no-expiry
+    languages: [javascript]
+    severity: INFO
+    message: >-
+      The express-session configuration sets no cookie.maxAge or expires, so the session lives
+      until the browser closes and the store keeps it indefinitely. Set a bounded cookie.maxAge
+      (and rolling if idle expiry is wanted).
+    metadata:
+      cwe: ["CWE-613: Insufficient Session Expiration"]
+      owasp: ["A07:2021 - Identification and Authentication Failures"]
+      confidence: MEDIUM
+      category: security
+      technology: [express, express-session]
+    patterns:
+      - pattern: $S({...}, ...)
+      - metavariable-regex:
+          metavariable: $S
+          regex: ^(session|expressSession|exSession)$
+      - pattern-not: |
+          $S({..., cookie: {..., maxAge: $V, ...}, ...})
+      - pattern-not: |
+          $S({..., cookie: {..., expires: $V, ...}, ...})
+
+  - id: appsec-js-session-secret-hardcoded
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      The session signing secret is a string literal in source. Anyone with the code can forge
+      session cookies. Read the secret from the environment or a secret store and fail at start-up
+      if it is missing.
+    metadata:
+      cwe: ["CWE-798: Use of Hard-coded Credentials"]
+      owasp: ["A07:2021 - Identification and Authentication Failures"]
+      confidence: HIGH
+      category: security
+      technology: [express, express-session]
+    pattern-either:
+      - patterns:
+          - pattern-either:
+              - pattern: |
+                  $S({..., secret: "$LIT", ...})
+              - pattern: |
+                  $S({..., secret: ["$LIT", ...], ...})
+              - pattern: |
+                  $S({..., keys: ["$LIT", ...], ...})
+          - metavariable-regex:
+              metavariable: $S
+              regex: ^(session|expressSession|exSession|cookieSession)$
+      - pattern: cookieParser("$LIT", ...)
+      - pattern: cookieParser(["$LIT", ...], ...)
+
+  - id: appsec-js-session-fixation-no-regenerate
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      An authenticated identity is stored in the session without regenerating the session id
+      first. An attacker who planted a session id before login keeps access after the victim signs
+      in. Call req.session.regenerate and set the identity inside its callback.
+    metadata:
+      cwe: ["CWE-384: Session Fixation"]
+      owasp: ["A07:2021 - Identification and Authentication Failures"]
+      confidence: MEDIUM
+      category: security
+      technology: [express, express-session]
+    patterns:
+      - pattern: $REQ.session.$KEY = $V
+      - metavariable-regex:
+          metavariable: $REQ
+          regex: ^(req|request)$
+      - metavariable-regex:
+          metavariable: $KEY
+          regex: (?i)^(user_?id|user|uid|logged_?in|is_?authenticated|authenticated|is_?admin|account_?id|username)$
+      - pattern-not-inside: |
+          $REQ.session.regenerate(...)
+      - pattern-not-inside: |
+          function(...) {
+            ...
+            $REQ.session.regenerate(...)
+            ...
+          }
+      - pattern-not-inside: |
+          (...) => {
+            ...
+            $REQ.session.regenerate(...)
+            ...
+          }
+      - pattern-not-inside: |
+          $REQ.session = ...

@@ -1,0 +1,113 @@
+rules:
+  - id: appsec-js-nosql-where-tainted
+    mode: taint
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      Request data is used as the value of a MongoDB $where clause. $where is evaluated as
+      JavaScript inside the database, so the value can change the predicate or run arbitrary
+      expressions. Use regular query operators with a parsed value instead of $where.
+    metadata:
+      cwe: ["CWE-943: Improper Neutralization of Special Elements in Data Query Logic"]
+      owasp: ["A03:2021 - Injection"]
+      confidence: HIGH
+      category: security
+      technology: [express, mongodb, nodejs]
+    pattern-sources:
+      - pattern-either:
+          - pattern: req.body
+          - pattern: request.body
+          - pattern: req.query
+          - pattern: request.query
+          - pattern: req.params
+          - pattern: request.params
+          - pattern: req.headers
+          - pattern: request.headers
+          - pattern: req.cookies
+          - pattern: request.cookies
+    pattern-sanitizers:
+      - pattern-either:
+          - pattern: parseInt(...)
+          - pattern: parseFloat(...)
+          - pattern: Number(...)
+    pattern-sinks:
+      - patterns:
+          - pattern: |
+              {..., $where: $X, ...}
+          - focus-metavariable: $X
+
+  - id: appsec-js-nosql-where-dynamic-string
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      A MongoDB $where clause is built from a template literal or string concatenation. If any
+      interpolated value comes from a request, it is injected into JavaScript that the database
+      executes. Avoid $where; express the condition with query operators such as $gt and pass
+      numeric values parsed with parseInt.
+    metadata:
+      cwe: ["CWE-943: Improper Neutralization of Special Elements in Data Query Logic"]
+      owasp: ["A03:2021 - Injection"]
+      confidence: MEDIUM
+      category: security
+      technology: [mongodb, nodejs]
+    patterns:
+      - pattern-either:
+          - pattern: |
+              {..., $where: `...${$X}...`, ...}
+          - pattern: |
+              {..., $where: "..." + $B, ...}
+          - pattern: |
+              {..., $where: $A + "...", ...}
+          - pattern: |
+              {..., $where: $A + `...`, ...}
+      - pattern-not: |
+          {..., $where: "..." + "...", ...}
+      - pattern-not: |
+          {..., $where: `...${parseInt(...)}...`, ...}
+
+  - id: appsec-js-nosql-operator-injection
+    mode: taint
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      A request body or query value is placed directly in a MongoDB filter. If the client sends a
+      JSON object such as {"$ne": ""} or {"$regex": ".*"}, it becomes a query operator. Coerce the
+      value to a string (String(x)) or reject non-string input before querying.
+    metadata:
+      cwe: ["CWE-943: Improper Neutralization of Special Elements in Data Query Logic"]
+      owasp: ["A03:2021 - Injection"]
+      confidence: MEDIUM
+      category: security
+      technology: [express, mongodb, nodejs]
+    pattern-sources:
+      - pattern-either:
+          - pattern: req.body
+          - pattern: request.body
+          - pattern: req.query
+          - pattern: request.query
+    pattern-sanitizers:
+      - pattern-either:
+          - pattern: String(...)
+          - pattern: $X.toString()
+          - pattern: parseInt(...)
+          - pattern: Number(...)
+          - pattern: $S.sanitize(...)
+          - pattern: sanitize(...)
+          - pattern: mongoSanitize(...)
+          - pattern: ObjectId(...)
+          - pattern: new ObjectId(...)
+          - pattern: |
+              `...${$X}...`
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $C.find($Q, ...)
+              - pattern: $C.findOne($Q, ...)
+              - pattern: $C.findOneAndUpdate($Q, ...)
+              - pattern: $C.updateOne($Q, ...)
+              - pattern: $C.updateMany($Q, ...)
+              - pattern: $C.deleteOne($Q, ...)
+              - pattern: $C.deleteMany($Q, ...)
+              - pattern: $C.countDocuments($Q, ...)
+              - pattern: $C.findOneAndDelete($Q, ...)
+          - focus-metavariable: $Q

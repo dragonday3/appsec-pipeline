@@ -1,0 +1,22 @@
+rules:
+  - id: appsec-js-redos-nested-quantifier
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      This regular expression applies a quantifier to a group that itself contains a quantifier
+      (for example (a+)+ or (\d*)*). On input that almost matches, a backtracking engine takes
+      exponential time and blocks the event loop. Rewrite the pattern without the nested
+      repetition, or bound the input length.
+    metadata:
+      cwe: ["CWE-1333: Inefficient Regular Expression Complexity"]
+      owasp: ["A05:2021 - Security Misconfiguration"]
+      confidence: MEDIUM
+      category: security
+      technology: [nodejs]
+    patterns:
+      - pattern-either:
+          - pattern: /$RE/
+          - pattern: new RegExp("$RE", ...)
+      - metavariable-regex:
+          metavariable: $RE
+          regex: ^.*\((?:\?:)?(?:[^()\\]|\\.)*(?<!\\)[+*](?:[^()\\]|\\.)*\)(?:[+*]|\{\d+,\d*\})

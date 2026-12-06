@@ -1,0 +1,5 @@
+| test.js:5:9:5:42 | session ... nv.S }) | The session cookie does not set 'secure: true'. |
+| test.js:6:9:6:70 | session ... ue } }) | The session cookie does not set 'secure: true'. |
+| test.js:7:9:7:69 | session ... se } }) | The session cookie sets 'secure: false'. |
+| test.js:8:9:8:85 | session ... se } }) | The session cookie sets 'httpOnly: false'. |
+| test.js:14:12:14:68 | sess({  ... 00 } }) | The session cookie does not set 'secure: true'. |

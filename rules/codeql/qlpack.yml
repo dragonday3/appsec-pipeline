@@ -1,0 +1,6 @@
+name: appsec-pipeline/js-queries
+version: 0.1.0
+description: Own CodeQL queries for Express and MongoDB applications
+library: false
+dependencies:
+  codeql/javascript-all: 3.0.2

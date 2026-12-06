@@ -1,0 +1,86 @@
+rules:
+  - id: appsec-js-xss-template-autoescape-disabled
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      Output escaping is switched off for a template engine (autoescape false or noEscape true).
+      Every request-derived value rendered with the default tag is then written as raw HTML, which
+      allows reflected and stored cross-site scripting. Leave autoescape enabled and mark only
+      specific, trusted fragments as safe.
+    metadata:
+      cwe: ["CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"]
+      owasp: ["A03:2021 - Injection"]
+      confidence: HIGH
+      category: security
+      technology: [express, swig, nunjucks, handlebars]
+    pattern-either:
+      - pattern: |
+          {..., autoescape: false, ...}
+      - pattern: |
+          {..., noEscape: true, ...}
+
+  - id: appsec-js-xss-response-write-tainted
+    mode: taint
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      Request data, or the body of a remote response fetched with request data, is written to the
+      HTTP response as markup without HTML encoding. A crafted link runs script in the application
+      origin. Encode the value for the HTML context, serve it as text/plain, or render it through
+      an auto-escaping template.
+    metadata:
+      cwe: ["CWE-79: Improper Neutralization of Input During Web Page Generation ('Cross-site Scripting')"]
+      owasp: ["A03:2021 - Injection"]
+      confidence: HIGH
+      category: security
+      technology: [express, nodejs]
+    pattern-sources:
+      - pattern-either:
+          - pattern: req.body
+          - pattern: request.body
+          - pattern: req.query
+          - pattern: request.query
+          - pattern: req.params
+          - pattern: request.params
+          - pattern: req.headers
+          - pattern: request.headers
+          - pattern: req.cookies
+          - pattern: request.cookies
+          - patterns:
+              - pattern: $BODY
+              - pattern-either:
+                  - pattern-inside: |
+                      needle.$M(..., function($ERR, $RESP, $BODY) {...})
+                  - pattern-inside: |
+                      needle.$M(..., ($ERR, $RESP, $BODY) => {...})
+                  - pattern-inside: |
+                      request.$M(..., function($ERR, $RESP, $BODY) {...})
+                  - pattern-inside: |
+                      request.$M(..., ($ERR, $RESP, $BODY) => {...})
+    pattern-sanitizers:
+      - pattern-either:
+          - pattern: escapeHtml(...)
+          - pattern: encodeForHTML(...)
+          - pattern: $X.encodeForHTML(...)
+          - pattern: he.encode(...)
+          - pattern: he.escape(...)
+          - pattern: _.escape(...)
+          - pattern: validator.escape(...)
+          - pattern: sanitizeHtml(...)
+          - pattern: DOMPurify.sanitize(...)
+          - pattern: xss(...)
+          - pattern: parseInt(...)
+          - pattern: Number(...)
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $RES.send($X)
+              - pattern: $RES.write($X, ...)
+              - pattern: $RES.end($X, ...)
+          - metavariable-regex:
+              metavariable: $RES
+              regex: ^(res|response|resp|reply)$
+          - pattern-not: $RES.send({...})
+          - pattern-not: $RES.send([...])
+          - pattern-not: $RES.send(JSON.stringify(...))
+          - focus-metavariable: $X

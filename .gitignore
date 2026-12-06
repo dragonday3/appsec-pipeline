@@ -3,4 +3,11 @@ targets/
 __pycache__/
 *.pyc
 .env
+.env.*
 codeql-db/
+*.testproj/
+*.actual
+*.sarif
+*.qlx
+.codeql/
+results/

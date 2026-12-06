@@ -1,0 +1,63 @@
+rules:
+  - id: appsec-js-ssrf
+    mode: taint
+    languages: [javascript]
+    severity: ERROR
+    message: >-
+      Request data controls the URL of a server-side HTTP request. An attacker can make the server
+      call internal hosts or cloud metadata endpoints and, when the response is returned, read the
+      result. Use a fixed base URL, an allow-list of hosts, and validate or encode the variable
+      part.
+    metadata:
+      cwe: ["CWE-918: Server-Side Request Forgery (SSRF)"]
+      owasp: ["A10:2021 - Server-Side Request Forgery"]
+      confidence: HIGH
+      category: security
+      technology: [express, nodejs]
+    pattern-sources:
+      - pattern-either:
+          - pattern: req.body
+          - pattern: request.body
+          - pattern: req.query
+          - pattern: request.query
+          - pattern: req.params
+          - pattern: request.params
+          - pattern: req.headers
+          - pattern: request.headers
+          - pattern: req.cookies
+          - pattern: request.cookies
+    pattern-sanitizers:
+      - pattern-either:
+          - pattern: encodeURIComponent(...)
+          - pattern: parseInt(...)
+          - pattern: Number(...)
+          - patterns:
+              - pattern: |
+                  "$BASE" + $X
+              - metavariable-regex:
+                  metavariable: $BASE
+                  regex: ^https?://[^/]+/
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: needle.$M($URL, ...)
+              - pattern: needle($URL, ...)
+              - pattern: request($URL, ...)
+              - pattern: request.$M($URL, ...)
+              - pattern: |
+                  request({url: $URL, ...})
+              - pattern: |
+                  request({uri: $URL, ...})
+              - pattern: http.get($URL, ...)
+              - pattern: http.request($URL, ...)
+              - pattern: https.get($URL, ...)
+              - pattern: https.request($URL, ...)
+              - pattern: axios($URL, ...)
+              - pattern: axios.$M($URL, ...)
+              - pattern: |
+                  axios({url: $URL, ...})
+              - pattern: fetch($URL, ...)
+              - pattern: got($URL, ...)
+              - pattern: got.$M($URL, ...)
+              - pattern: superagent.$M($URL, ...)
+          - focus-metavariable: $URL

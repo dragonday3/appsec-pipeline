@@ -1,0 +1,144 @@
+rules:
+  - id: appsec-js-express-no-helmet
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      This Express application is created without helmet being loaded and applied to it
+      (app.use(helmet()) after require or import of helmet), so responses carry no CSP, frame,
+      HSTS or nosniff headers. If headers are set in another module, this finding is a false
+      positive.
+    metadata:
+      cwe: ["CWE-693: Protection Mechanism Failure"]
+      owasp: ["A05:2021 - Security Misconfiguration"]
+      confidence: LOW
+      category: security
+      technology: [express]
+    patterns:
+      - pattern: $APP = express()
+      - pattern-not-inside: |
+          $H = require("helmet");
+          ...
+          $APP = express();
+          ...
+          <... $APP.use($H(...)) ...>;
+      - pattern-not-inside: |
+          $APP = express();
+          ...
+          $H = require("helmet");
+          ...
+          <... $APP.use($H(...)) ...>;
+      - pattern-not-inside: |
+          $H = require("helmet");
+          ...
+          $APP = express();
+          ...
+          <... $APP.use($H.$M(...)) ...>;
+      - pattern-not-inside: |
+          $APP = express();
+          ...
+          $H = require("helmet");
+          ...
+          <... $APP.use($H.$M(...)) ...>;
+      - pattern-not-inside: |
+          import $H from "helmet";
+          ...
+          $APP = express();
+          ...
+          <... $APP.use($H(...)) ...>;
+      - pattern-not-inside: |
+          $APP = express();
+          ...
+          import $H from "helmet";
+          ...
+          <... $APP.use($H(...)) ...>;
+      - pattern-not-inside: |
+          import $H from "helmet";
+          ...
+          $APP = express();
+          ...
+          <... $APP.use($H.$M(...)) ...>;
+      - pattern-not-inside: |
+          $APP = express();
+          ...
+          import $H from "helmet";
+          ...
+          <... $APP.use($H.$M(...)) ...>;
+      - pattern-not-inside: |
+          $APP = express();
+          ...
+          <... $APP.use(require("helmet")(...)) ...>;
+
+  - id: appsec-js-express-x-powered-by-enabled
+    languages: [javascript]
+    severity: INFO
+    message: >-
+      The Express application leaves the X-Powered-By header enabled, which discloses the
+      framework. Call app.disable("x-powered-by") or apply helmet.
+    metadata:
+      cwe: ["CWE-16: Configuration"]
+      owasp: ["A05:2021 - Security Misconfiguration"]
+      confidence: LOW
+      category: security
+      technology: [express]
+    patterns:
+      - pattern: $APP = express()
+      - pattern-not-inside: |
+          $APP = express();
+          ...
+          <... $APP.disable("x-powered-by") ...>;
+      - pattern-not-inside: |
+          $APP = express();
+          ...
+          <... $APP.set("x-powered-by", false) ...>;
+      - pattern-not-inside: |
+          $H = require("helmet");
+          ...
+          $APP = express();
+          ...
+          <... $APP.use($H(...)) ...>;
+      - pattern-not-inside: |
+          $APP = express();
+          ...
+          $H = require("helmet");
+          ...
+          <... $APP.use($H(...)) ...>;
+      - pattern-not-inside: |
+          $H = require("helmet");
+          ...
+          $APP = express();
+          ...
+          <... $APP.use($H.$M(...)) ...>;
+      - pattern-not-inside: |
+          $APP = express();
+          ...
+          $H = require("helmet");
+          ...
+          <... $APP.use($H.$M(...)) ...>;
+      - pattern-not-inside: |
+          import $H from "helmet";
+          ...
+          $APP = express();
+          ...
+          <... $APP.use($H(...)) ...>;
+      - pattern-not-inside: |
+          $APP = express();
+          ...
+          import $H from "helmet";
+          ...
+          <... $APP.use($H(...)) ...>;
+      - pattern-not-inside: |
+          import $H from "helmet";
+          ...
+          $APP = express();
+          ...
+          <... $APP.use($H.$M(...)) ...>;
+      - pattern-not-inside: |
+          $APP = express();
+          ...
+          import $H from "helmet";
+          ...
+          <... $APP.use($H.$M(...)) ...>;
+      - pattern-not-inside: |
+          $APP = express();
+          ...
+          <... $APP.use(require("helmet")(...)) ...>;

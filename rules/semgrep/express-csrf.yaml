@@ -1,0 +1,61 @@
+rules:
+  - id: appsec-js-express-post-route-no-csrf
+    languages: [javascript]
+    severity: WARNING
+    message: >-
+      A state-changing Express route is registered in a scope that loads no CSRF middleware
+      (csurf, csrf-csrf, csrf-sync, tiny-csrf, lusca or similar). A cross-site form post carrying
+      the victim's session cookie can trigger it. Add token validation, or SameSite cookies plus
+      an origin check. This rule reports every such route, and it is a false positive when the
+      protection is applied in another module.
+    metadata:
+      cwe: ["CWE-352: Cross-Site Request Forgery (CSRF)"]
+      owasp: ["A01:2021 - Broken Access Control"]
+      confidence: LOW
+      category: security
+      technology: [express]
+    patterns:
+      - pattern-either:
+          - pattern: $APP.post($PATH, ...)
+          - pattern: $APP.put($PATH, ...)
+          - pattern: $APP.patch($PATH, ...)
+          - pattern: $APP.delete($PATH, ...)
+      - metavariable-regex:
+          metavariable: $APP
+          regex: ^(app|server|api|router|[a-zA-Z]*Router|[a-zA-Z]*Routes)$
+      - pattern-not-inside: |
+          $C = require("csurf");
+          ...
+      - pattern-not-inside: |
+          import $C from "csurf";
+          ...
+      - pattern-not-inside: |
+          $C = require("csrf");
+          ...
+      - pattern-not-inside: |
+          import $C from "csrf";
+          ...
+      - pattern-not-inside: |
+          $C = require("csrf-csrf");
+          ...
+      - pattern-not-inside: |
+          import $C from "csrf-csrf";
+          ...
+      - pattern-not-inside: |
+          $C = require("lusca");
+          ...
+      - pattern-not-inside: |
+          import $C from "lusca";
+          ...
+      - pattern-not-inside: |
+          $C = require("tiny-csrf");
+          ...
+      - pattern-not-inside: |
+          import $C from "tiny-csrf";
+          ...
+      - pattern-not-inside: |
+          $C = require("csrf-sync");
+          ...
+      - pattern-not-inside: |
+          import $C from "csrf-sync";
+          ...

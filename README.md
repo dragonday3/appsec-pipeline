@@ -25,3 +25,7 @@ White-box application security work on deliberately vulnerable apps: manual secu
 - `rules/semgrep/`, `rules/codeql/`: my JavaScript rules and queries, each with tests
 - `docs/pipeline.md`: the GitHub Actions pipeline and gate; `.github/workflows/`: the workflows; `scripts/gate.py`: the gate
 - `demo/service/`: the small service the gate demo targets; `baseline/baseline.json`: findings that existed when the gate was switched on
+- `tools.lock`, `DATA/benchmark.yml`, `scripts/bench_run.py`, `scripts/score.py`: the registered benchmark (tools and rule content pinned, runner, matcher). `benchmark/runs/` holds raw tool output with hashes in each `run.json`.
+
+## Running the benchmark
+The runner needs the tools installed outside the repository. Point it at them with environment variables: `APPSEC_TOOLS` (default `./_tools`), `CODEQL` (the `codeql` binary, default: the one on `PATH`), `APPSEC_DB_ROOT` (CodeQL databases, default `$APPSEC_TOOLS/db`) and `APPSEC_REGISTRY_PACK` (the Semgrep default pack file whose SHA-256 is pinned in `tools.lock`, default `$APPSEC_TOOLS/registry/p-default.yaml`). `py -3.10 scripts/bench_run.py --run-id <id> --apps <a,b>` refuses to start if the working tree is dirty or any installed tool or rule file differs from `tools.lock`.

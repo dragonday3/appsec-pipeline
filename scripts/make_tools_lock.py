@@ -2,11 +2,12 @@
 
 Run: py -3.10 scripts/make_tools_lock.py --registry-pack PATH   (then commit tools.lock before any benchmark run)
 bench_run.py refuses to run when the installed tools or my rule files differ from this lock."""
-import argparse, hashlib, json, subprocess, sys
+import argparse, hashlib, json, os, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CODEQL = Path("D:/Kairu/_tools/codeql_x/codeql/codeql.exe")
+TOOLS = Path(os.environ.get("APPSEC_TOOLS", ROOT / "_tools"))  # git-ignored scratch for downloaded tools and databases
+CODEQL = Path(os.environ.get("CODEQL") or shutil.which("codeql") or "codeql")
 PACK_ROOT = Path.home() / ".codeql" / "packages" / "codeql"
 PACKS = ["javascript-queries", "javascript-all", "python-queries", "java-queries"]
 OWN_RULE_GLOBS = ["rules/semgrep/*.yaml", "rules/codeql/queries/*.ql", "rules/codeql/qlpack.yml",

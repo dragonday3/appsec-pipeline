@@ -3,4 +3,5 @@ targets/
 rules/semgrep/*.js
 rules/codeql/test/
 docs/
+benchmark/
 node_modules/

@@ -7,7 +7,7 @@ Writes benchmark/runs/<run-id>/<app>/<tool>.sarif and benchmark/runs/<run-id>/ru
 exit codes, validity). It prints no finding counts: validity is decided from exit codes, SARIF parsing and
 tool versions only (PREREG.md), before anyone opens a finding. It refuses to start if the working tree is
 dirty, if the installed tools or my rule files differ from tools.lock, or if a target is not at its pin."""
-import argparse, hashlib, json, os, platform, subprocess, sys, time
+import argparse, hashlib, json, os, platform, re, subprocess, sys, time
 from pathlib import Path
 
 import yaml
@@ -18,10 +18,11 @@ import make_tools_lock as lock_tools  # noqa: E402
 
 SEMGREP = ROOT / ".venv" / "Scripts" / "semgrep.exe"
 CODEQL = lock_tools.CODEQL
-DB_ROOT = Path("D:/Kairu/_tools/db")
-REGISTRY_PACK = Path("D:/Kairu/_tools/registry/p-default-43b45d87.yaml")
+DB_ROOT = Path(os.environ.get("APPSEC_DB_ROOT", lock_tools.TOOLS / "db"))
+REGISTRY_PACK = Path(os.environ.get("APPSEC_REGISTRY_PACK", lock_tools.TOOLS / "registry" / "p-default.yaml"))
 SUITES = {"code-scanning": "{pack}:codeql-suites/{lang}-code-scanning.qls",
           "security-extended": "{pack}:codeql-suites/{lang}-security-extended.qls"}
+RAM = [1500]
 SCRIPTS = ["scripts/bench_run.py", "scripts/make_tools_lock.py", "scripts/score.py", "scripts/fetch_targets.py"]
 
 
@@ -65,6 +66,23 @@ def run(cmd, cwd, log):
     return r.returncode, round(time.time() - t0, 1)
 
 
+def sanitise(p):
+    """Scrub tool output before it is committed: local home directory -> ~ , repo and tools paths -> <repo> and <tools>, and the value of any Stripe-style key quoted
+    in a code snippet -> <prefix>_REDACTED (GitHub push protection blocks them, and they are training-app strings).
+    Returns (sha256 before, sha256 after)."""
+    raw = Path(p).read_bytes()
+    user = re.escape(Path.home().name)
+    sep = r"(?:\\\\|[/\\])+"  # JSON-escaped backslash pair, or / or \
+    txt = re.sub(r"(file:///)?[A-Za-z]:" + sep + "Users" + sep + user + sep,
+                 lambda m: (m.group(1) or "") + "~/", raw.decode("utf-8"))
+    txt = re.sub(r"\b((?:sk|rk|pk)_(?:live|test))_[0-9A-Za-z]{8,}", r"\1_REDACTED", txt).encode("utf-8")
+    for base, name in ((ROOT, "<repo>"), (lock_tools.TOOLS, "<tools>")):  # absolute paths of the repo and the tools dir
+        posix = base.resolve().as_posix()
+        txt = txt.replace(posix.encode(), name.encode()).replace(posix.replace("/", '\\\\').encode(), name.encode())
+    Path(p).write_bytes(txt)
+    return hashlib.sha256(raw).hexdigest(), hashlib.sha256(txt).hexdigest()
+
+
 def sarif_ok(p):
     try:
         d = json.loads(Path(p).read_text(encoding="utf-8"))
@@ -76,7 +94,7 @@ def sarif_ok(p):
 def make_db(app, cfg, run_id, logdir):
     db = DB_ROOT / f"{run_id}-{app}"
     cmd = [str(CODEQL), "database", "create", str(db), f"--language={cfg['language']}",
-           f"--source-root={ROOT / 'targets' / app}", "--threads=1", "--ram=1500", "--overwrite"]
+           f"--source-root={ROOT / 'targets' / app}", "--threads=1", f"--ram={RAM[0]}", "--overwrite"]
     if cfg.get("codeql_build_mode"):
         cmd.append(f"--build-mode={cfg['codeql_build_mode']}")
     rc, secs = run(cmd, ROOT, logdir / f"{app}-dbcreate.log")
@@ -94,15 +112,32 @@ def tool_cmd(tool, spec, app, cfg, db, out):
         lang = cfg["codeql_pack"].split("/")[1].split("-")[0]
         target = SUITES[spec["suite"]].format(pack=cfg["codeql_pack"], lang=lang)
     return [str(CODEQL), "database", "analyze", str(db), target, "--format=sarif-latest",
-            f"--output={out}", "--threads=1", "--ram=1500"], ROOT
+            f"--output={out}", "--threads=1", f"--ram={RAM[0]}"], ROOT
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--run-id", required=True)
-    ap.add_argument("--apps", required=True)
+    ap.add_argument("--run-id")
+    ap.add_argument("--apps")
+    ap.add_argument("--sanitise", metavar="RUN_ID", help="scrub an existing run's SARIF and update run.json hashes, then exit")
+    ap.add_argument("--ram", type=int, default=1500, help="CodeQL --ram in MB (registered value 1500)")
     ap.add_argument("--tools", help="comma list, default all applicable")
     a = ap.parse_args()
+    if a.sanitise:
+        d = ROOT / "benchmark" / "runs" / a.sanitise
+        meta = json.loads((d / "run.json").read_text(encoding="utf-8"))
+        for r in meta["results"]:
+            if r.get("sarif_sha256") and (d / r["sarif"]).exists():
+                first_raw = r.get("sarif_sha256_raw")  # keep the hash of the file exactly as the tool wrote it
+                before, r["sarif_sha256"] = sanitise(d / r["sarif"])
+                r["sarif_sha256_raw"] = first_raw or before
+                r["sanitised"] = "home directory -> ~ and Stripe-style key values -> REDACTED, applied before commit"
+        (d / "run.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
+        print("sanitised", a.sanitise)
+        return
+    if not (a.run_id and a.apps):
+        sys.exit("--run-id and --apps are required")
+    RAM[0] = a.ram
     apps = a.apps.split(",")
     cfgall = yaml.safe_load((ROOT / "DATA" / "benchmark.yml").read_text(encoding="utf-8"))
     for app in apps:
@@ -120,7 +155,7 @@ def main():
             "repo_commit": git("rev-parse", "HEAD"), "tools_lock_sha256": sha256(ROOT / "tools.lock"),
             "scripts_sha256": {s: sha256(ROOT / s) for s in SCRIPTS}, "own_rules_sha256": lock["own_rules"],
             "target_commits": {app: git("rev-parse", "HEAD", cwd=ROOT / "targets" / app) for app in apps},
-            "platform": platform.platform(), "results": []}
+            "platform": platform.platform(), "codeql_ram_mb": RAM[0], "results": []}
     for app in apps:
         cfg = cfgall["apps"][app]
         (outdir / app).mkdir()
@@ -144,11 +179,15 @@ def main():
             out = outdir / app / f"{tool}.sarif"
             cmd, cwd = tool_cmd(tool, spec, app, cfg, db, out)
             rc, secs = run(cmd, cwd, logdir / f"{app}-{tool}.log")
+            raw_sha = new_sha = None
+            if out.exists():
+                raw_sha, new_sha = sanitise(out)
             ok = out.exists() and sarif_ok(out)
             reason = None if rc == 0 and ok else ("exit %d" % rc if rc else "SARIF missing or unparsable")
             rec.update({"cmd": " ".join(Path(c).name if os.sep in c else c for c in cmd), "exit": rc,
                         "seconds": secs, "valid": rc == 0 and ok, "invalid_reason": reason,
-                        "sarif_sha256": sha256(out) if out.exists() else None})
+                        "sarif_sha256": new_sha, "sarif_sha256_raw": raw_sha,
+                        "sanitised": "home directory -> ~ and Stripe-style key values -> REDACTED, applied before hashing"})
             meta["results"].append(rec)
             print(f"{app} {tool}: exit {rc}, valid={rec['valid']}", flush=True)
             (outdir / "run.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")

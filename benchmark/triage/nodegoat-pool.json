@@ -1,0 +1,234 @@
+[
+ {
+  "file": ".github/workflows/e2e-test.yml",
+  "line": 16,
+  "cwes": [
+   353,
+   1357
+  ]
+ },
+ {
+  "file": ".github/workflows/e2e-test.yml",
+  "line": 21,
+  "cwes": [
+   353,
+   1357
+  ]
+ },
+ {
+  "file": ".github/workflows/e2e-test.yml",
+  "line": 26,
+  "cwes": [
+   353,
+   1357
+  ]
+ },
+ {
+  "file": ".github/workflows/e2e-test.yml",
+  "line": 58,
+  "cwes": [
+   353,
+   1357
+  ]
+ },
+ {
+  "file": ".github/workflows/lint.yml",
+  "line": 16,
+  "cwes": [
+   353,
+   1357
+  ]
+ },
+ {
+  "file": ".github/workflows/lint.yml",
+  "line": 21,
+  "cwes": [
+   353,
+   1357
+  ]
+ },
+ {
+  "file": "Gruntfile.js",
+  "line": 166,
+  "cwes": [
+   78,
+   88
+  ]
+ },
+ {
+  "file": "app/data/user-dao.js",
+  "line": 45,
+  "cwes": [
+   312
+  ]
+ },
+ {
+  "file": "app/data/user-dao.js",
+  "line": 104,
+  "cwes": [
+   89,
+   90,
+   943
+  ]
+ },
+ {
+  "file": "app/routes/index.js",
+  "line": 34,
+  "cwes": [
+   307,
+   352,
+   384,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "app/routes/index.js",
+  "line": 38,
+  "cwes": [
+   352
+  ]
+ },
+ {
+  "file": "app/routes/session.js",
+  "line": 64,
+  "cwes": [
+   117
+  ]
+ },
+ {
+  "file": "app/routes/session.js",
+  "line": 181,
+  "cwes": [
+   400,
+   1333
+  ]
+ },
+ {
+  "file": "app/views/benefits.html",
+  "line": 54,
+  "cwes": [
+   352
+  ]
+ },
+ {
+  "file": "app/views/login.html",
+  "line": 107,
+  "cwes": [
+   352
+  ]
+ },
+ {
+  "file": "app/views/memos.html",
+  "line": 15,
+  "cwes": [
+   352
+  ]
+ },
+ {
+  "file": "app/views/tutorial/a2.html",
+  "line": 207,
+  "cwes": [
+   319
+  ]
+ },
+ {
+  "file": "app/views/tutorial/a2.html",
+  "line": 209,
+  "cwes": [
+   319
+  ]
+ },
+ {
+  "file": "app/views/tutorial/a2.html",
+  "line": 210,
+  "cwes": [
+   319
+  ]
+ },
+ {
+  "file": "app/views/tutorial/a5.html",
+  "line": 50,
+  "cwes": [
+   319
+  ]
+ },
+ {
+  "file": "app/views/tutorial/a5.html",
+  "line": 51,
+  "cwes": [
+   319
+  ]
+ },
+ {
+  "file": "artifacts/cert/server.key",
+  "line": 1,
+  "cwes": [
+   798
+  ]
+ },
+ {
+  "file": "artifacts/db-reset.js",
+  "line": 27,
+  "cwes": [
+   798
+  ]
+ },
+ {
+  "file": "artifacts/db-reset.js",
+  "line": 28,
+  "cwes": [
+   798
+  ]
+ },
+ {
+  "file": "artifacts/db-reset.js",
+  "line": 35,
+  "cwes": [
+   798
+  ]
+ },
+ {
+  "file": "artifacts/db-reset.js",
+  "line": 36,
+  "cwes": [
+   798
+  ]
+ },
+ {
+  "file": "config/config.js",
+  "line": 13,
+  "cwes": [
+   532
+  ]
+ },
+ {
+  "file": "config/env/test.js",
+  "line": 6,
+  "cwes": [
+   798
+  ]
+ },
+ {
+  "file": "docker-compose.yml",
+  "line": 13,
+  "cwes": [
+   732
+  ]
+ },
+ {
+  "file": "server.js",
+  "line": 15,
+  "cwes": [
+   16,
+   352
+  ]
+ },
+ {
+  "file": "server.js",
+  "line": 78,
+  "cwes": [
+   522
+  ]
+ }
+]

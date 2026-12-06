@@ -1,0 +1,36 @@
+# Blind triage of the pooled unmatched NodeGoat findings of dev-1 (all tools pooled, tool and rule names removed).
+# Done by a fresh AI agent that was told to read only targets/nodegoat and the pool file, using the PREREG criterion
+# (attacker-controlled input reaches a sink with no effective sanitisation, or the configuration flaw is plainly present).
+# Verdicts are the agent's, reproduced verbatim. I did not edit them. Input: benchmark/triage/nodegoat-pool.json.
+triage:
+  - {file: .github/workflows/e2e-test.yml, line: 16, verdict: FP, note: "actions/checkout@v2 tag-pinned only; no attacker input reaches a sink, persist-credentials already false"}
+  - {file: .github/workflows/e2e-test.yml, line: 21, verdict: FP, note: "setup-node@v1 unpinned action; supply-chain hygiene, no demonstrable exploit path"}
+  - {file: .github/workflows/e2e-test.yml, line: 26, verdict: FP, note: "actions/cache@v2 unpinned; hygiene only, not an exploitable flaw"}
+  - {file: .github/workflows/e2e-test.yml, line: 58, verdict: FP, note: "upload-artifact@v2 unpinned; hygiene only, runs only on failure of CI test job"}
+  - {file: .github/workflows/lint.yml, line: 16, verdict: FP, note: "checkout@v2 tag-pinned only; no untrusted input to a sink"}
+  - {file: .github/workflows/lint.yml, line: 21, verdict: FP, note: "setup-node@v1 unpinned; hygiene only"}
+  - {file: Gruntfile.js, line: 166, verdict: FP, note: "exec of 'node artifacts/db-reset.js' with NODE_ENV from env/grunt arg; build tooling, not attacker-controlled input"}
+  - {file: app/data/user-dao.js, line: 45, verdict: TP, note: "user.password set from signup body (user-dao.js ~L30) stored in plaintext via usersCol.insert at L45 (bcrypt hashing commented out)"}
+  - {file: app/data/user-dao.js, line: 104, verdict: TP, note: "session.js signup req.body.userName (JSON body parser permits operator objects; regex test coerces object to string) -> user-dao.js:104 findOne({userName}) with no type check (NoSQL operator injection, limited impact)"}
+  - {file: app/routes/index.js, line: 34, verdict: TP, note: "POST /login handler (session.js) sets req.session.userId without regenerating the session id -> session fixation (CWE-384); no rate limiting on login either"}
+  - {file: app/routes/index.js, line: 38, verdict: FP, note: "signup route; no csurf middleware anywhere but signup CSRF has no meaningful state-change impact on a victim; low relevance at this line"}
+  - {file: app/routes/session.js, line: 64, verdict: TP, note: "session.js:55 req.body.userName -> console.log at session.js:64 with no CRLF encoding (log forging; fix is commented out)"}
+  - {file: app/routes/session.js, line: 181, verdict: TP, note: "session.js:189 signup req.body.email (unbounded, up to body-parser limit) -> EMAIL_RE /^[\\S]+@[\\S]+\\.[\\S]+$/ .test at session.js:181 with polynomial backtracking (ReDoS)"}
+  - {file: app/views/benefits.html, line: 54, verdict: TP, note: "state-changing POST /benefits form (benefits.html:54) has no _csrf token and server.js has csurf commented out -> CSRF"}
+  - {file: app/views/login.html, line: 107, verdict: FP, note: "login form; login CSRF only, and a _csrf field is present in the form (login.html:117) though unvalidated; no meaningful impact"}
+  - {file: app/views/memos.html, line: 15, verdict: TP, note: "state-changing POST /memos form (memos.html:15) has no CSRF token and no CSRF middleware server-side (server.js csurf commented out)"}
+  - {file: app/views/tutorial/a2.html, line: 207, verdict: FP, note: "documentation hyperlink to http:// URL in tutorial page; not a transmission of sensitive data"}
+  - {file: app/views/tutorial/a2.html, line: 209, verdict: FP, note: "documentation hyperlink to http:// reference page; not security relevant"}
+  - {file: app/views/tutorial/a2.html, line: 210, verdict: FP, note: "documentation hyperlink to http:// wikipedia page; not security relevant"}
+  - {file: app/views/tutorial/a5.html, line: 50, verdict: FP, note: "documentation hyperlink to http:// URL; no sensitive transmission"}
+  - {file: app/views/tutorial/a5.html, line: 51, verdict: FP, note: "documentation hyperlink to http:// URL; no sensitive transmission"}
+  - {file: artifacts/cert/server.key, line: 1, verdict: TP, note: "RSA private key committed in repo (BEGIN RSA PRIVATE KEY at line 1), tracked file used as app TLS key"}
+  - {file: artifacts/db-reset.js, line: 27, verdict: TP, note: "hard-coded plaintext password 'User1_123' for seeded user1 account that is valid for app login"}
+  - {file: artifacts/db-reset.js, line: 28, verdict: FP, note: "commented-out bcrypt hash line, not active code"}
+  - {file: artifacts/db-reset.js, line: 35, verdict: TP, note: "hard-coded plaintext password 'User2_123' for seeded user2 account that is valid for app login"}
+  - {file: artifacts/db-reset.js, line: 36, verdict: FP, note: "commented-out bcrypt hash line, not active code"}
+  - {file: config/config.js, line: 13, verdict: TP, note: "util.inspect(config) at config.js:13 logs full config incl. cookieSecret and DB URI to console at startup (sensitive info in logs)"}
+  - {file: config/env/test.js, line: 6, verdict: FP, note: "ZAP API key in test-only env config for local scanner at private IP; test-only"}
+  - {file: docker-compose.yml, line: 13, verdict: FP, note: "mongo service declaration; port only exposed to compose network, not a permission flaw on this line"}
+  - {file: server.js, line: 15, verdict: FP, note: "plain express() instantiation; missing-CSRF/config concerns are not located at this line"}
+  - {file: server.js, line: 78, verdict: TP, note: "express-session configured at server.js:78 with hard-coded cookieSecret from config, no cookie options (no secure, no maxAge, default name); hardening commented out"}

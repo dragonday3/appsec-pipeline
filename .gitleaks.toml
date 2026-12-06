@@ -3,22 +3,24 @@ title = "appsec-pipeline"
 [extend]
 useDefault = true
 
-# Allowlist by exact value only. Path-plus-regex (condition = "AND") did not behave as documented
-# in gitleaks 8.30.1: a non-matching secret in an allowlisted path was suppressed too. Exact
-# values are safe anywhere, and any other secret, even in the same file, still blocks.
+# Two whole paths are exempt, and two exact values are allowed. Nothing else is.
+#  - tools.lock is a list of SHA-256 file hashes, which the generic-api-key rule mistakes for keys.
+#  - benchmark/runs/ is raw tool output that quotes the vulnerable targets' sample tokens and keys.
+#    (GitHub push protection still scans it for real provider keys, and run output is scrubbed of them.)
+#  - Two exact fake values below. I first tried path-plus-value rules and found that gitleaks 8.30.1 then
+#    also hid a different secret in the same file, so these are by value only.
 [[allowlists]]
-description = "tools.lock is a list of SHA-256 file hashes, which the generic-api-key rule mistakes for keys"
+description = "tools.lock holds SHA-256 hashes"
 paths = ['''^tools\.lock$''']
 
 [[allowlists]]
-description = "Raw benchmark output: tool reports quote the vulnerable targets' sample tokens and keys, and run.json holds file hashes"
+description = "Raw benchmark output quoting sample tokens and keys of the vulnerable targets"
 paths = ['''^benchmark/runs/''']
 
 [[allowlists]]
-description = "Fake credentials in the secrets-logging Semgrep rule test fixture, and the public WebGoat lab JWT passwords quoted in the review note"
+description = "Exact fake value in the secrets-logging Semgrep rule test fixture, and the public WebGoat lab JWT password quoted in the review note"
 regexes = [
   '''v9dn8bk2l3m4n5b6v7c8x9z0''',
   '''sk_live_abcdef123456''',
   '''bm5n3SkxCX4kKRy4''',
-  '''victory''',
 ]

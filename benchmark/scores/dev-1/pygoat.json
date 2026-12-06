@@ -1,0 +1,349 @@
+{
+ "app": "pygoat",
+ "run": "dev-1",
+ "role": "review-only",
+ "tools": {
+  "semgrep-default": {
+   "documented": 33,
+   "tp": 7,
+   "fn": 26,
+   "recall": 0.212,
+   "matched_extras": 20,
+   "extra_tp_review": 16,
+   "unmatched_nonduplicate": 160,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 0,
+   "triage_applied": false,
+   "duplicates": 10,
+   "nonduplicate_findings": 187,
+   "precision": 0.123,
+   "precision_is_lower_bound": true,
+   "findings_per_tp": 28.14,
+   "per_class_recall": {
+    "PG-SQL": {
+     "documented": 1,
+     "tp": 1
+    },
+    "PG-XSS": {
+     "documented": 3,
+     "tp": 0
+    },
+    "PG-CMD": {
+     "documented": 2,
+     "tp": 2
+    },
+    "PG-XXE": {
+     "documented": 1,
+     "tp": 0
+    },
+    "PG-DESER": {
+     "documented": 1,
+     "tp": 1
+    },
+    "PG-SSRF": {
+     "documented": 2,
+     "tp": 1
+    },
+    "PG-SECMIS": {
+     "documented": 4,
+     "tp": 0
+    },
+    "PG-BAC": {
+     "documented": 1,
+     "tp": 0
+    },
+    "PG-BAUTH": {
+     "documented": 3,
+     "tp": 0
+    },
+    "PG-AUTH": {
+     "documented": 2,
+     "tp": 1
+    },
+    "PG-DATAEXP": {
+     "documented": 5,
+     "tp": 0
+    },
+    "PG-A9": {
+     "documented": 5,
+     "tp": 1
+    },
+    "PG-A10": {
+     "documented": 2,
+     "tp": 0
+    },
+    "PG-A11": {
+     "documented": 1,
+     "tp": 0
+    }
+   },
+   "tp_ids": [
+    "PG-A9-01",
+    "PG-AUTH-02",
+    "PG-CMD-01",
+    "PG-CMD-02",
+    "PG-DESER-01",
+    "PG-SQL-01",
+    "PG-SSRF-01"
+   ],
+   "fn_ids": [
+    "PG-A10-01",
+    "PG-A10-02",
+    "PG-A11-01",
+    "PG-A9-02",
+    "PG-A9-03",
+    "PG-A9-04",
+    "PG-A9-05",
+    "PG-AUTH-01",
+    "PG-BAC-01",
+    "PG-BAUTH-01",
+    "PG-BAUTH-02",
+    "PG-BAUTH-03",
+    "PG-DATAEXP-01",
+    "PG-DATAEXP-02",
+    "PG-DATAEXP-03",
+    "PG-DATAEXP-04",
+    "PG-DATAEXP-05",
+    "PG-SECMIS-01",
+    "PG-SECMIS-02",
+    "PG-SECMIS-03",
+    "PG-SECMIS-04",
+    "PG-SSRF-02",
+    "PG-XSS-01",
+    "PG-XSS-02",
+    "PG-XSS-03",
+    "PG-XXE-01"
+   ],
+   "findings_total": 197,
+   "out_of_scope": 0
+  },
+  "codeql-default": {
+   "documented": 33,
+   "tp": 8,
+   "fn": 25,
+   "recall": 0.242,
+   "matched_extras": 20,
+   "extra_tp_review": 19,
+   "unmatched_nonduplicate": 32,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 0,
+   "triage_applied": false,
+   "duplicates": 0,
+   "nonduplicate_findings": 60,
+   "precision": 0.45,
+   "precision_is_lower_bound": true,
+   "findings_per_tp": 7.5,
+   "per_class_recall": {
+    "PG-SQL": {
+     "documented": 1,
+     "tp": 1
+    },
+    "PG-XSS": {
+     "documented": 3,
+     "tp": 0
+    },
+    "PG-CMD": {
+     "documented": 2,
+     "tp": 2
+    },
+    "PG-XXE": {
+     "documented": 1,
+     "tp": 1
+    },
+    "PG-DESER": {
+     "documented": 1,
+     "tp": 1
+    },
+    "PG-SSRF": {
+     "documented": 2,
+     "tp": 2
+    },
+    "PG-SECMIS": {
+     "documented": 4,
+     "tp": 0
+    },
+    "PG-BAC": {
+     "documented": 1,
+     "tp": 0
+    },
+    "PG-BAUTH": {
+     "documented": 3,
+     "tp": 0
+    },
+    "PG-AUTH": {
+     "documented": 2,
+     "tp": 0
+    },
+    "PG-DATAEXP": {
+     "documented": 5,
+     "tp": 0
+    },
+    "PG-A9": {
+     "documented": 5,
+     "tp": 1
+    },
+    "PG-A10": {
+     "documented": 2,
+     "tp": 0
+    },
+    "PG-A11": {
+     "documented": 1,
+     "tp": 0
+    }
+   },
+   "tp_ids": [
+    "PG-A9-01",
+    "PG-CMD-01",
+    "PG-CMD-02",
+    "PG-DESER-01",
+    "PG-SQL-01",
+    "PG-SSRF-01",
+    "PG-SSRF-02",
+    "PG-XXE-01"
+   ],
+   "fn_ids": [
+    "PG-A10-01",
+    "PG-A10-02",
+    "PG-A11-01",
+    "PG-A9-02",
+    "PG-A9-03",
+    "PG-A9-04",
+    "PG-A9-05",
+    "PG-AUTH-01",
+    "PG-AUTH-02",
+    "PG-BAC-01",
+    "PG-BAUTH-01",
+    "PG-BAUTH-02",
+    "PG-BAUTH-03",
+    "PG-DATAEXP-01",
+    "PG-DATAEXP-02",
+    "PG-DATAEXP-03",
+    "PG-DATAEXP-04",
+    "PG-DATAEXP-05",
+    "PG-SECMIS-01",
+    "PG-SECMIS-02",
+    "PG-SECMIS-03",
+    "PG-SECMIS-04",
+    "PG-XSS-01",
+    "PG-XSS-02",
+    "PG-XSS-03"
+   ],
+   "findings_total": 60,
+   "out_of_scope": 0
+  },
+  "codeql-extended": {
+   "documented": 33,
+   "tp": 8,
+   "fn": 25,
+   "recall": 0.242,
+   "matched_extras": 20,
+   "extra_tp_review": 19,
+   "unmatched_nonduplicate": 34,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 0,
+   "triage_applied": false,
+   "duplicates": 0,
+   "nonduplicate_findings": 62,
+   "precision": 0.435,
+   "precision_is_lower_bound": true,
+   "findings_per_tp": 7.75,
+   "per_class_recall": {
+    "PG-SQL": {
+     "documented": 1,
+     "tp": 1
+    },
+    "PG-XSS": {
+     "documented": 3,
+     "tp": 0
+    },
+    "PG-CMD": {
+     "documented": 2,
+     "tp": 2
+    },
+    "PG-XXE": {
+     "documented": 1,
+     "tp": 1
+    },
+    "PG-DESER": {
+     "documented": 1,
+     "tp": 1
+    },
+    "PG-SSRF": {
+     "documented": 2,
+     "tp": 2
+    },
+    "PG-SECMIS": {
+     "documented": 4,
+     "tp": 0
+    },
+    "PG-BAC": {
+     "documented": 1,
+     "tp": 0
+    },
+    "PG-BAUTH": {
+     "documented": 3,
+     "tp": 0
+    },
+    "PG-AUTH": {
+     "documented": 2,
+     "tp": 0
+    },
+    "PG-DATAEXP": {
+     "documented": 5,
+     "tp": 0
+    },
+    "PG-A9": {
+     "documented": 5,
+     "tp": 1
+    },
+    "PG-A10": {
+     "documented": 2,
+     "tp": 0
+    },
+    "PG-A11": {
+     "documented": 1,
+     "tp": 0
+    }
+   },
+   "tp_ids": [
+    "PG-A9-01",
+    "PG-CMD-01",
+    "PG-CMD-02",
+    "PG-DESER-01",
+    "PG-SQL-01",
+    "PG-SSRF-01",
+    "PG-SSRF-02",
+    "PG-XXE-01"
+   ],
+   "fn_ids": [
+    "PG-A10-01",
+    "PG-A10-02",
+    "PG-A11-01",
+    "PG-A9-02",
+    "PG-A9-03",
+    "PG-A9-04",
+    "PG-A9-05",
+    "PG-AUTH-01",
+    "PG-AUTH-02",
+    "PG-BAC-01",
+    "PG-BAUTH-01",
+    "PG-BAUTH-02",
+    "PG-BAUTH-03",
+    "PG-DATAEXP-01",
+    "PG-DATAEXP-02",
+    "PG-DATAEXP-03",
+    "PG-DATAEXP-04",
+    "PG-DATAEXP-05",
+    "PG-SECMIS-01",
+    "PG-SECMIS-02",
+    "PG-SECMIS-03",
+    "PG-SECMIS-04",
+    "PG-XSS-01",
+    "PG-XSS-02",
+    "PG-XSS-03"
+   ],
+   "findings_total": 62,
+   "out_of_scope": 0
+  }
+ }
+}

@@ -1,0 +1,95 @@
+{
+ "app": "webgoat",
+ "run": "dev-1",
+ "role": "review-only",
+ "tools": {
+  "semgrep-default": {
+   "documented": 29,
+   "tp": 9,
+   "fn": 20,
+   "recall": 0.31,
+   "matched_extras": 3,
+   "extra_tp_review": 1,
+   "unmatched_nonduplicate": 11,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 0,
+   "triage_applied": false,
+   "duplicates": 6,
+   "nonduplicate_findings": 23,
+   "precision": 0.435,
+   "precision_is_lower_bound": true,
+   "findings_per_tp": 3.22,
+   "per_class_recall": {
+    "WG-SQLI": {
+     "documented": 12,
+     "tp": 7
+    },
+    "WG-XSS": {
+     "documented": 2,
+     "tp": 0
+    },
+    "WG-XXE": {
+     "documented": 1,
+     "tp": 0
+    },
+    "WG-PATH": {
+     "documented": 3,
+     "tp": 1
+    },
+    "WG-DESER": {
+     "documented": 1,
+     "tp": 1
+    },
+    "WG-JWT": {
+     "documented": 8,
+     "tp": 0
+    },
+    "WG-IDOR": {
+     "documented": 2,
+     "tp": 0
+    }
+   },
+   "tp_ids": [
+    "WG-DESER-01",
+    "WG-PATH-03",
+    "WG-SQLI-01",
+    "WG-SQLI-05",
+    "WG-SQLI-07",
+    "WG-SQLI-08",
+    "WG-SQLI-09",
+    "WG-SQLI-10",
+    "WG-SQLI-12"
+   ],
+   "fn_ids": [
+    "WG-IDOR-01",
+    "WG-IDOR-02",
+    "WG-JWT-01",
+    "WG-JWT-02",
+    "WG-JWT-03",
+    "WG-JWT-04",
+    "WG-JWT-05",
+    "WG-JWT-06",
+    "WG-JWT-07",
+    "WG-JWT-08",
+    "WG-PATH-01",
+    "WG-PATH-02",
+    "WG-SQLI-02",
+    "WG-SQLI-03",
+    "WG-SQLI-04",
+    "WG-SQLI-06",
+    "WG-SQLI-11",
+    "WG-XSS-01",
+    "WG-XSS-02",
+    "WG-XXE-01"
+   ],
+   "findings_total": 240,
+   "out_of_scope": 211
+  },
+  "codeql-default": {
+   "INVALID": "exit 99"
+  },
+  "codeql-extended": {
+   "INVALID": "exit 99"
+  }
+ }
+}

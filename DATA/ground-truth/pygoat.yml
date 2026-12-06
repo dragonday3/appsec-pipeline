@@ -8,10 +8,10 @@ split: review-and-default-tools-only
 classes:
   - {id: PG-SQL,     lab: SQL,          name: SQL injection,             cwe: [89]}
   - {id: PG-XSS,     lab: XSS,          name: XSS,                       cwe: [79]}
-  - {id: PG-CMD,     lab: CMD,          name: Command injection,         cwe: [78]}
+  - {id: PG-CMD,     lab: CMD,          name: Command injection,         cwe: [78, 95]}
   - {id: PG-XXE,     lab: XXE,          name: XXE,                       cwe: [611]}
   - {id: PG-DESER,   lab: insec_des,    name: Insecure deserialization,  cwe: [502]}
-  - {id: PG-SSRF,    lab: ssrf,         name: SSRF,                      cwe: [918]}
+  - {id: PG-SSRF,    lab: ssrf,         name: SSRF,                      cwe: [918, 22]}
   - {id: PG-SECMIS,  lab: sec_mis,      name: Security misconfiguration, cwe: [16]}
   - {id: PG-BAC,     lab: BrokenAccess, name: Broken access control,     cwe: [639, 285, 862]}
   - {id: PG-BAUTH,   lab: BrokenAuth,   name: Broken authentication,     cwe: [287, 521]}

@@ -39,7 +39,10 @@ Rules are per-language, so an own-rule held-out claim is only valid within one l
 
 ## Compared tools
 Semgrep CE with its default rulesets, CodeQL default query suites (security-extended is reported separately), SonarQube Community Build only if free RAM allows (I need about 2 GB free; otherwise I skip it and say why in the report), and my own Semgrep rules + CodeQL queries (JavaScript only). Commercial tools (Fortify, Checkmarx and others) are not used. The free tools are proxies, and I claim no commercial-tool experience.
-**Versions:** none of these is installed at registration time. I will commit a `tools.lock` with exact versions and rule-set revisions before the first benchmark run, and I will not change it between the dev and held-out runs.
+**Versions:** none of these is installed at registration time. I will commit a `tools.lock` before the first benchmark run, and I will not change it between the dev and held-out runs. It pins rule content as well as binaries: the Semgrep rules repo commit (or the SHA-256 of each fetched pack, so I copy nothing) and the CodeQL query-pack versions (for example `codeql/javascript-queries@x.y.z`). I check the licence of any rule set before I redistribute any part of it.
+
+## Contamination of the default tools
+NodeGoat and DVNA are famous. The default Semgrep and CodeQL rules may have been written or tested against them, so default-tool recall on these apps may be optimistic. I report any comparison with that caveat, and I do not claim that my rules beat either tool without it.
 
 ## Headline
 Own-rule recall and precision on held-out DVNA, against Semgrep CE defaults and CodeQL defaults on the same app with the same matcher. Everything else is supporting or dev data.
@@ -47,4 +50,5 @@ Own-rule recall and precision on held-out DVNA, against Semgrep CE defaults and 
 ## Deviations
 Any change to this document after the first push is listed here with the date and the reason.
 
-*(none yet)*
+- 2026-12-06, before any scan result existed: added the rule-content pinning requirement to `tools.lock` and the contamination paragraph above. Both only tighten the protocol.
+- 2026-12-06, after the manual review and before any scanner ran: widened two PyGoat CWE sets in `DATA/ground-truth/pygoat.yml`: PG-CMD +95 (the lab uses `eval`) and PG-SSRF +22 (the lab's second flaw is path traversal). The manual review showed these two documented flaws had a true CWE outside the registered set. I made the change without any tool output. I considered widening PG-SECMIS to 489 and 798 and decided against it: no documented flaw needs them, and they would only let extra findings match a documented class.

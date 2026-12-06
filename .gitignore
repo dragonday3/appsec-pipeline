@@ -11,3 +11,7 @@ codeql-db/
 *.qlx
 .codeql/
 results/
+
+# benchmark: raw run output is committed, logs are not
+benchmark/logs/
+!benchmark/runs/**/*.sarif

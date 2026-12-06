@@ -1,0 +1,38 @@
+{
+  "codeql_cli": "2.27.6",
+  "codeql_packs": {
+    "codeql/java-queries": "1.12.2",
+    "codeql/javascript-all": "3.0.2",
+    "codeql/javascript-queries": "2.5.2",
+    "codeql/python-queries": "1.9.2"
+  },
+  "own_rules": {
+    "rules/codeql/codeql-pack.lock.yml": "354adfa498af78d697103c0e490f87c4b291ba4321afbbb3a4b5f650aa2618a5",
+    "rules/codeql/qlpack.yml": "5d41ca2df3191968064998de46935fffb43211c263a00baafa395a43be4c098e",
+    "rules/codeql/queries/HardcodedSessionSecret.ql": "7844f7b7f8b1100325a4be18dd1e9912dc02683a584dd383622c91a2f9d9ac3e",
+    "rules/codeql/queries/MongoWhereInjection.ql": "9944b06c531e652e9cc5e218c9441019a2ab748c63b07a930abe02bd170be14b",
+    "rules/codeql/queries/NeedleSsrf.ql": "77b5546253f8fcb026e28e7fa6c1c0ad17ebf69cf4bc6dc29402bce1cefd7bb9",
+    "rules/codeql/queries/SessionCookieFlags.ql": "4a647f7a402ec750001b26e2bfa34a4221c479def573c88eb388b9f9930a6502",
+    "rules/codeql/queries/SessionFixationOnLogin.ql": "7173215b47d4c1f2a2918e69d8bd246a712ce998baf19805f34d95331ad1efe5",
+    "rules/codeql/queries/SwigAutoescapeDisabled.ql": "7172d1aca93190b689d8b15ce4844714e98b811488d1243e9bcf03edb83c47ac",
+    "rules/semgrep/express-csrf.yaml": "55241420e97743e6f3db0c38af9dccef3d24df510b0c1b8678619645a4c2732b",
+    "rules/semgrep/express-helmet.yaml": "ad1f95dfe81ee985f64080730e37f52f4b62b7008eef2311a510e794d4b6022f",
+    "rules/semgrep/express-session.yaml": "d58fb52f1402cce9aade7726c45d021dd792cde6fab6e7f42192f674d6bed419",
+    "rules/semgrep/js-code-injection.yaml": "75759be561427b5fd2930379c5592483cec61a2468023ee19a581b273ec251d1",
+    "rules/semgrep/nosql-injection.yaml": "54bbacd0fd3a52da8949513985ed10c69a919a6e1c46b119d4648aaded79510f",
+    "rules/semgrep/open-redirect.yaml": "c168e9a179503b5f10aff8af12f76648fbfa4adbfd2bdf61eb250bb81b4fed66",
+    "rules/semgrep/redos.yaml": "d4c564894ff8eb9bfeecb16b0ab2fd615ee5e166b548a1d55e6c98406c508305",
+    "rules/semgrep/secrets-logging.yaml": "c6eb6a18a78472843f0c742afa8ffe5b050920e2b352f0d6c715ce5a1e22af67",
+    "rules/semgrep/ssrf.yaml": "17694b443874592262353a7e319ff8b18119de87bb5fa2b12e0a870716038851",
+    "rules/semgrep/xss.yaml": "6d892e0bdb6bd9ceb39c743f1382db333986b941367cec8adf08e405c6bbc657"
+  },
+  "semgrep_registry_pack": {
+    "fetched": "2026-12-07",
+    "note": "fetched once on the date in `fetched`; the file is not redistributed, only its hash is pinned",
+    "rules": 1073,
+    "sha256": "43b45d8719a2f40ca83a0b88750ca4bd3583baa9b48380ef9d28d4c51bae966e",
+    "url": "https://semgrep.dev/c/p/default"
+  },
+  "semgrep_version": "1.188.0",
+  "sonarqube": "not run: about 2 GB of free RAM was available, below the margin the Community Build needs"
+}

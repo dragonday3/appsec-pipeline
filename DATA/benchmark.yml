@@ -1,0 +1,50 @@
+# Benchmark configuration, fixed before any tool runs (see PREREG.md, Deviations 2026-12-07).
+# bench_run.py reads `tools` and `apps`; score.py reads `apps` (scope) and `matching`.
+registry_pack:
+  # Semgrep "default" ruleset. Fetched once, its sha256 pinned in tools.lock, never redistributed.
+  url: https://semgrep.dev/c/p/default
+
+tools:
+  semgrep-default: {kind: semgrep, config: registry_pack}
+  semgrep-own:     {kind: semgrep, config: own, apps: [nodegoat, dvna]}
+  codeql-default:  {kind: codeql, suite: code-scanning}
+  codeql-extended: {kind: codeql, suite: security-extended}
+  codeql-own:      {kind: codeql, config: own, apps: [nodegoat, dvna]}
+
+apps:
+  nodegoat:
+    role: dev
+    language: javascript-typescript
+    codeql_pack: codeql/javascript-queries
+    scope: {include: [""], exclude: []}
+  dvna:
+    role: held-out
+    language: javascript-typescript
+    codeql_pack: codeql/javascript-queries
+    scope: {include: [""], exclude: []}
+  pygoat:
+    role: review-only
+    language: python
+    codeql_pack: codeql/python-queries
+    scope: {include: [""], exclude: []}
+  webgoat:
+    role: review-only
+    language: java
+    codeql_build_mode: none
+    codeql_pack: codeql/java-queries
+    # Ground truth covers 8 lessons only, so only findings in those lesson directories are scored.
+    scope:
+      include:
+        - src/main/java/org/owasp/webgoat/lessons/sqlinjection/
+        - src/main/java/org/owasp/webgoat/lessons/xss/
+        - src/main/java/org/owasp/webgoat/lessons/xxe/
+        - src/main/java/org/owasp/webgoat/lessons/pathtraversal/
+        - src/main/java/org/owasp/webgoat/lessons/deserialization/
+        - src/main/java/org/owasp/webgoat/lessons/jwt/
+        - src/main/java/org/owasp/webgoat/lessons/idor/
+        - src/main/java/org/owasp/webgoat/lessons/ssrf/
+      exclude: []
+
+matching:
+  line_tolerance: 5          # dev and review-only apps
+  triage_apps: [nodegoat, dvna]   # blind triage of unmatched findings; not done for pygoat and webgoat

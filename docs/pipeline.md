@@ -2,7 +2,7 @@
 
 I run six scanners on every pull request and every push to `main`, then one gate job decides whether the change can merge. The workflows are `.github/workflows/security.yml` (scanners and gate) and `.github/workflows/ci.yml` (my own tests).
 
-**State today:** the workflows are written and linted but have not run on GitHub yet, and `baseline/baseline.json` is an empty placeholder. Until the first run on `main` produces the real baseline, the gate would fail on every pre-existing finding, so I will not make `gate` a required check before that. I record the first run, and any job that needed fixing, in the final report.
+**State today:** both workflows have run on GitHub (pull request 1). The first run failed the gate on HIGH Trivy findings in the demo image: `npm`'s bundled `tar`, then outdated Alpine busybox and OpenSSL packages. I fixed them in the image (removed npm from the runtime layer, added `apk upgrade`) and did not baseline them. `baseline/baseline.json` now holds the three findings that remain, all medium or low, all in `demo/service/app.js`: my own helmet and CSRF rules, and a registry rule about `csurf`. The demo service is a cookie-less JSON API, so the CSRF finding is arguably noise, and I baselined it instead of suppressing it. I turn `gate` into a required check at the end of Phase 6.
 
 ## What runs
 

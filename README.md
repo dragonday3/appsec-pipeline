@@ -2,7 +2,7 @@
 
 White-box application security work on deliberately vulnerable apps: manual secure code review, custom Semgrep and CodeQL rules with a held-out evaluation, a benchmark of free SAST tools, and a CI pipeline with a security gate.
 
-**Status: scaffold and pre-registration only.** This first commit contains no review notes, no rules and no scan results. `PREREG.md` is dated by the commit so the protocol exists before the data.
+**Status: protocol, manual review, custom rules and the pipeline are in place. No benchmark has been run yet and there are no scan results.** `PREREG.md` was pushed first (tag `prereg-v1`) so that the protocol exists before the data.
 
 ## What I am building
 1. **Manual secure code review** of NodeGoat, PyGoat and a WebGoat lesson subset. For each documented flaw I write a source→sink trace (file:line, CWE, data-flow diagram, fix).
@@ -21,3 +21,7 @@ White-box application security work on deliberately vulnerable apps: manual secu
 - `DATA/targets.yml`: pinned commits; `DATA/LICENSES.md`: licences
 - `DATA/ground-truth/`: each app's own vulnerability list at the pinned commit
 - `scripts/fetch_targets.py`: clone targets at the pinned SHAs and verify them (`py -3.10 scripts/fetch_targets.py`)
+- `docs/review/`: source-to-sink traces for each documented flaw; `docs/code-review-walkthrough.md`: how to re-trace them
+- `rules/semgrep/`, `rules/codeql/`: my JavaScript rules and queries, each with tests
+- `docs/pipeline.md`: the GitHub Actions pipeline and gate; `.github/workflows/`: the workflows; `scripts/gate.py`: the gate
+- `demo/service/`: the small service the gate demo targets; `baseline/baseline.json`: findings that existed when the gate was switched on

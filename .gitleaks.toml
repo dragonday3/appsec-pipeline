@@ -1,0 +1,14 @@
+title = "appsec-pipeline"
+
+[extend]
+useDefault = true
+
+# Narrow, reviewed allowlist. Every entry is a known non-secret; anything else still blocks.
+[[allowlists]]
+description = "Fake credentials in the secrets-logging Semgrep rule test fixture"
+paths = ['''^rules/semgrep/secrets-logging\.js$''']
+
+[[allowlists]]
+description = "WebGoat's published lab JWT password, quoted in the review note (training app, public)"
+paths = ['''^docs/review/webgoat\.md$''']
+regexes = ['''JWT_PASSWORD''']

@@ -1,0 +1,774 @@
+# PyGoat location truth from manual review. Null-class (AUTH, DataExp, A9, A10, A11) entries are proposals, unscored.
+app: pygoat
+commit: 2aa4cc14f251e4a780e94e200aed6b36a5b15c21
+flaws:
+- id: PG-SQL-01
+  class: PG-SQL
+  cwe: 89
+  file: dockerized_labs/sql_injection_lab/app.py
+  sink_line: 57
+  source_file: dockerized_labs/sql_injection_lab/app.py
+  source_line: 46
+  route: /lab (POST)
+  kind: documented
+  note: f-string query built at lines 50-52; error text echoed at 69
+- id: PG-XSS-01
+  class: PG-XSS
+  cwe: 79
+  file: dockerized_labs/xss_lab/templates/lab1.html
+  sink_line: 30
+  source_file: dockerized_labs/xss_lab/app.py
+  source_line: 43
+  route: /lab1?q=
+  kind: documented
+  note: '|safe on query; server-side render call at app.py:55'
+- id: PG-XSS-02
+  class: PG-XSS
+  cwe: 79
+  file: dockerized_labs/xss_lab/templates/lab2.html
+  sink_line: 24
+  source_file: dockerized_labs/xss_lab/app.py
+  source_line: 61
+  route: /lab2 (POST)
+  kind: documented
+  note: '|safe after a bypassable replace() of lowercase script tags at app.py:65'
+- id: PG-XSS-03
+  class: PG-XSS
+  cwe: 79
+  file: dockerized_labs/xss_lab/templates/lab3.html
+  sink_line: 28
+  source_file: dockerized_labs/xss_lab/app.py
+  source_line: 73
+  route: /lab3 (POST)
+  kind: documented
+  note: input lands in a script block; re.sub at app.py:76-77 strips word characters only, so []()!+ survive; render call at app.py:78
+- id: PG-CMD-01
+  class: PG-CMD
+  cwe: 78
+  file: dockerized_labs/command_injection_lab/app.py
+  sink_line: 29
+  source_file: dockerized_labs/command_injection_lab/app.py
+  source_line: 19
+  route: /lab1 (POST)
+  kind: documented
+  note: Popen(shell=True) on an f-string built at 22-25
+- id: PG-CMD-02
+  class: PG-CMD
+  cwe: 95
+  file: dockerized_labs/command_injection_lab/app.py
+  sink_line: 49
+  source_file: dockerized_labs/command_injection_lab/app.py
+  source_line: 48
+  route: /lab2 (POST)
+  kind: documented
+  note: eval() of a form value; this is code injection (CWE-95), which is outside the class cwe set [78]
+- id: PG-XXE-01
+  class: PG-XXE
+  cwe: 611
+  file: dockerized_labs/xxe_lab/app.py
+  sink_line: 61
+  source_file: dockerized_labs/xxe_lab/app.py
+  source_line: 61
+  route: /parse (POST)
+  kind: documented
+  note: feature_external_ges set True at line 58; request.data parsed with pulldom
+- id: PG-DESER-01
+  class: PG-DESER
+  cwe: 502
+  file: dockerized_labs/insec_des_lab/main.py
+  sink_line: 40
+  source_file: dockerized_labs/insec_des_lab/main.py
+  source_line: 37
+  route: /deserialize (POST)
+  kind: documented
+  note: pickle.loads on a base64 form field
+- id: PG-SSRF-01
+  class: PG-SSRF
+  cwe: 918
+  file: dockerized_labs/ssrf_lab/app.py
+  sink_line: 37
+  source_file: dockerized_labs/ssrf_lab/app.py
+  source_line: 35
+  route: /lab2 (POST)
+  kind: documented
+  note: requests.get on the user URL, body rendered back
+- id: PG-SSRF-02
+  class: PG-SSRF
+  cwe: 22
+  file: dockerized_labs/ssrf_lab/app.py
+  sink_line: 22
+  source_file: dockerized_labs/ssrf_lab/app.py
+  source_line: 18
+  route: /lab1 (POST)
+  kind: documented
+  note: 'lab 1 blog read: os.path.join with a user path; path traversal (CWE-22) is outside the class cwe set [918]'
+- id: PG-SECMIS-01
+  class: PG-SECMIS
+  cwe: 16
+  file: dockerized_labs/sec_misconfig/app.py
+  sink_line: 30
+  source_file: dockerized_labs/sec_misconfig/app.py
+  source_line: 30
+  route: /lab1/get-secret
+  kind: documented
+  note: secret released on a client-supplied X-Host header; CWE-290/807 in substance
+- id: PG-SECMIS-02
+  class: PG-SECMIS
+  cwe: 16
+  file: dockerized_labs/sec_misconfig/app.py
+  sink_line: 135
+  source_file: dockerized_labs/sec_misconfig/app.py
+  source_line: 80
+  route: /lab2 and any 404
+  kind: documented
+  note: debug=True (also app.debug at line 8); 404 handler at 50-83 raises with config in scope; CWE-489/215 in substance
+- id: PG-SECMIS-03
+  class: PG-SECMIS
+  cwe: 16
+  file: dockerized_labs/sec_misconfig/app.py
+  sink_line: 100
+  source_file: dockerized_labs/sec_misconfig/app.py
+  source_line: 98
+  route: /lab3/get-token, /lab3/verify-token
+  kind: documented
+  note: HS256 secret hard-coded as secret123 (also 115) and role taken from request JSON at 95; CWE-798/269 in substance
+- id: PG-SECMIS-04
+  class: PG-SECMIS
+  cwe: 16
+  file: pygoat/settings.py
+  sink_line: 28
+  source_file: pygoat/settings.py
+  source_line: 25
+  route: null
+  kind: documented
+  note: main app DEBUG=True, with the SENSITIVE_DATA flag at line 25 reachable through the debug page; CWE-489 in substance
+- id: PG-BAC-01
+  class: PG-BAC
+  cwe: 639
+  file: dockerized_labs/broken_access_lab/main.py
+  sink_line: 35
+  source_file: dockerized_labs/broken_access_lab/main.py
+  source_line: 35
+  route: /lab/login
+  kind: documented
+  note: admin decision taken from the client cookie named admin; cookie issued at line 60
+- id: PG-BAUTH-01
+  class: PG-BAUTH
+  cwe: 287
+  file: dockerized_labs/auth_failure_lab/app.py
+  sink_line: 123
+  source_file: dockerized_labs/auth_failure_lab/app.py
+  source_line: 120
+  route: /lab1/verify (POST)
+  kind: documented
+  note: 3-digit OTP (line 99) with no attempt limit; the bau.html page describes this flow but broken_auth_lab has no OTP code, it lives in auth_failure_lab; CWE-307/330 in substance
+- id: PG-BAUTH-02
+  class: PG-BAUTH
+  cwe: 521
+  file: dockerized_labs/broken_auth_lab/app.py
+  sink_line: 53
+  source_file: dockerized_labs/broken_auth_lab/app.py
+  source_line: 48
+  route: /login (POST)
+  kind: documented
+  note: weak default admin/user passwords at 21 and 26, plaintext compare at 53, plaintext store at 84, no policy at 80
+- id: PG-BAUTH-03
+  class: PG-BAUTH
+  cwe: 287
+  file: dockerized_labs/broken_auth_lab/app.py
+  sink_line: 103
+  source_file: dockerized_labs/broken_auth_lab/app.py
+  source_line: 97
+  route: /reset-password (POST)
+  kind: documented
+  note: md5(email:now) token (103) returned to the requester in the flash at 108; CWE-640/330 in substance
+- id: PG-AUTH-01
+  class: PG-AUTH
+  cwe: 565
+  file: dockerized_labs/broken_auth_lab/app.py
+  sink_line: 130
+  source_file: dockerized_labs/broken_auth_lab/app.py
+  source_line: 124
+  route: /dashboard
+  kind: documented
+  note: 'proposal only (class cwe null): session cookie is base64(username:time), unsigned; created at 58-60'
+- id: PG-AUTH-02
+  class: PG-AUTH
+  cwe: 614
+  file: dockerized_labs/broken_auth_lab/app.py
+  sink_line: 66
+  source_file: dockerized_labs/broken_auth_lab/app.py
+  source_line: 66
+  route: /login (POST)
+  kind: documented
+  note: 'proposal only: session cookie set without Secure/HttpOnly (also 64); CWE-1004 in substance'
+- id: PG-DATAEXP-01
+  class: PG-DATAEXP
+  cwe: 489
+  file: dockerized_labs/sensitive_data_exposure/sensitive_data_lab/settings.py
+  sink_line: 11
+  source_file: dockerized_labs/sensitive_data_exposure/sensitive_data_lab/settings.py
+  source_line: 11
+  route: null
+  kind: documented
+  note: 'proposal only: DEBUG=True, ALLOWED_HOSTS=[''*''] at 13'
+- id: PG-DATAEXP-02
+  class: PG-DATAEXP
+  cwe: 862
+  file: dockerized_labs/sensitive_data_exposure/dataexposure/views.py
+  sink_line: 150
+  source_file: dockerized_labs/sensitive_data_exposure/dataexposure/views.py
+  source_line: 128
+  route: /api/all-users/
+  kind: documented
+  note: 'proposal only: unauthenticated dump of every user''s card, SSN and API key (loop 136-144)'
+- id: PG-DATAEXP-03
+  class: PG-DATAEXP
+  cwe: 312
+  file: dockerized_labs/sensitive_data_exposure/dataexposure/models.py
+  sink_line: 7
+  source_file: dockerized_labs/sensitive_data_exposure/dataexposure/views.py
+  source_line: 63
+  route: null
+  kind: documented
+  note: 'proposal only: card number and SSN stored as plain CharFields (7-8)'
+- id: PG-DATAEXP-04
+  class: PG-DATAEXP
+  cwe: 338
+  file: dockerized_labs/sensitive_data_exposure/dataexposure/views.py
+  sink_line: 50
+  source_file: dockerized_labs/sensitive_data_exposure/dataexposure/views.py
+  source_line: 67
+  route: null
+  kind: documented
+  note: 'proposal only: API key built from random.choices (non-crypto PRNG)'
+- id: PG-DATAEXP-05
+  class: PG-DATAEXP
+  cwe: 359
+  file: dockerized_labs/sensitive_data_exposure/dataexposure/views.py
+  sink_line: 124
+  source_file: dockerized_labs/sensitive_data_exposure/dataexposure/views.py
+  source_line: 102
+  route: /api/user-data/
+  kind: documented
+  note: 'proposal only: full card number and SSN returned in JSON to the owner'
+- id: PG-A9-01
+  class: PG-A9
+  cwe: 502
+  file: dockerized_labs/a9_uckv_lab/app.py
+  sink_line: 62
+  source_file: dockerized_labs/a9_uckv_lab/app.py
+  source_line: 54
+  route: /upload_yaml (POST)
+  kind: documented
+  note: 'proposal only: yaml.load with yaml.Loader on an uploaded file'
+- id: PG-A9-02
+  class: PG-A9
+  cwe: 94
+  file: dockerized_labs/a9_uckv_lab/app.py
+  sink_line: 94
+  source_file: dockerized_labs/a9_uckv_lab/app.py
+  source_line: 80
+  route: /process_image (POST)
+  kind: documented
+  note: 'proposal only: ImageMath.eval of the form expression; exploitable on the pinned Pillow 8.0.0'
+- id: PG-A9-03
+  class: PG-A9
+  cwe: 1395
+  file: dockerized_labs/a9_uckv_lab/requirements.txt
+  sink_line: 2
+  source_file: dockerized_labs/a9_uckv_lab/requirements.txt
+  source_line: 2
+  route: null
+  kind: documented
+  note: 'proposal only: pyyaml==5.1'
+- id: PG-A9-04
+  class: PG-A9
+  cwe: 1395
+  file: dockerized_labs/a9_uckv_lab/requirements.txt
+  sink_line: 3
+  source_file: dockerized_labs/a9_uckv_lab/requirements.txt
+  source_line: 3
+  route: null
+  kind: documented
+  note: 'proposal only: pillow==8.0.0'
+- id: PG-A9-05
+  class: PG-A9
+  cwe: 1395
+  file: requirements.txt
+  sink_line: 24
+  source_file: requirements.txt
+  source_line: 24
+  route: null
+  kind: documented
+  note: 'proposal only: root pin PyYAML==5.1'
+- id: PG-A10-01
+  class: PG-A10
+  cwe: 778
+  file: dockerized_labs/insufficient_logging_lab/app.py
+  sink_line: 40
+  source_file: dockerized_labs/insufficient_logging_lab/app.py
+  source_line: 37
+  route: /lab1/login (POST)
+  kind: documented
+  note: 'proposal only: the successful-login path writes no log entry; failures go to a flat file with no alerting'
+- id: PG-A10-02
+  class: PG-A10
+  cwe: 117
+  file: dockerized_labs/insufficient_logging_lab/app.py
+  sink_line: 45
+  source_file: dockerized_labs/insufficient_logging_lab/app.py
+  source_line: 36
+  route: /lab1/login (POST)
+  kind: documented
+  note: 'proposal only: username written unsanitised into the log line, CR/LF forges entries'
+- id: PG-A11-01
+  class: PG-A11
+  cwe: 840
+  file: dockerized_labs/insecure_design_lab/app.py
+  sink_line: 107
+  source_file: dockerized_labs/insecure_design_lab/app.py
+  source_line: 104
+  route: /lab (POST)
+  kind: documented
+  note: 'proposal only: the 5-ticket cap is per account, so new accounts reset it; check at 106-107 and insert at 108-111 are not atomic (CWE-799/362)'
+- id: PG-EXTRA-01
+  class: EXTRA
+  cwe: 502
+  file: dockerized_labs/software_integrity_lab/app.py
+  sink_line: 44
+  source_file: dockerized_labs/software_integrity_lab/app.py
+  source_line: 33
+  route: /lab1
+  kind: extra
+  verdict: TP
+  note: pickle.loads on the base64 token cookie, no signature
+- id: PG-EXTRA-02
+  class: EXTRA
+  cwe: 1336
+  file: dockerized_labs/template_injection_lab/app.py
+  sink_line: 111
+  source_file: dockerized_labs/template_injection_lab/app.py
+  source_line: 96
+  route: /create_blog then /blog/<filename>
+  kind: extra
+  verdict: TP
+  note: title and content are f-string'd into a Jinja file at 43-44, then rendered at 111
+- id: PG-EXTRA-03
+  class: EXTRA
+  cwe: 79
+  file: dockerized_labs/ssrf_lab/templates/lab2.html
+  sink_line: 26
+  source_file: dockerized_labs/ssrf_lab/app.py
+  source_line: 37
+  route: /lab2 (POST)
+  kind: extra
+  verdict: TP
+  note: fetched page body rendered with |safe
+- id: PG-EXTRA-04
+  class: EXTRA
+  cwe: 348
+  file: dockerized_labs/ssrf_lab/app.py
+  sink_line: 56
+  source_file: dockerized_labs/ssrf_lab/app.py
+  source_line: 48
+  route: /internal
+  kind: extra
+  verdict: TP
+  note: client IP taken from X-Forwarded-For (47-48)
+- id: PG-EXTRA-05
+  class: EXTRA
+  cwe: 565
+  file: dockerized_labs/auth_failure_lab/app.py
+  sink_line: 188
+  source_file: dockerized_labs/auth_failure_lab/app.py
+  source_line: 184
+  route: /lab3
+  kind: extra
+  verdict: TP
+  note: unsigned base64 JSON session cookie trusted for username and role
+- id: PG-EXTRA-06
+  class: EXTRA
+  cwe: 204
+  file: dockerized_labs/auth_failure_lab/app.py
+  sink_line: 140
+  source_file: dockerized_labs/auth_failure_lab/app.py
+  source_line: 134
+  route: /lab2 (POST)
+  kind: extra
+  verdict: TP
+  note: distinct Invalid username / Invalid password responses (140, 171)
+- id: PG-EXTRA-07
+  class: EXTRA
+  cwe: 916
+  file: dockerized_labs/auth_failure_lab/app.py
+  sink_line: 213
+  source_file: dockerized_labs/auth_failure_lab/app.py
+  source_line: 212
+  route: /lab3 (POST)
+  kind: extra
+  verdict: TP
+  note: unsalted SHA-256 for stored passwords (USERS table 48-73)
+- id: PG-EXTRA-08
+  class: EXTRA
+  cwe: 328
+  file: dockerized_labs/crypto_failure_lab/app.py
+  sink_line: 38
+  source_file: dockerized_labs/crypto_failure_lab/app.py
+  source_line: 37
+  route: /lab1 (POST)
+  kind: extra
+  verdict: TP
+  note: MD5 password hashing
+- id: PG-EXTRA-09
+  class: EXTRA
+  cwe: 328
+  file: dockerized_labs/crypto_failure_lab/app.py
+  sink_line: 25
+  source_file: dockerized_labs/crypto_failure_lab/app.py
+  source_line: 50
+  route: /lab2 (POST)
+  kind: extra
+  verdict: TP
+  note: SHA-1 password hashing in custom_hash
+- id: PG-EXTRA-10
+  class: EXTRA
+  cwe: 565
+  file: dockerized_labs/crypto_failure_lab/app.py
+  sink_line: 71
+  source_file: dockerized_labs/crypto_failure_lab/app.py
+  source_line: 63
+  route: /lab3
+  kind: extra
+  verdict: TP
+  note: base64 user|expiry cookie trusted; username == admin grants admin
+- id: PG-EXTRA-11
+  class: EXTRA
+  cwe: 798
+  file: dockerized_labs/crypto_failure_lab/app.py
+  sink_line: 88
+  source_file: dockerized_labs/crypto_failure_lab/app.py
+  source_line: 86
+  route: /lab3 (POST)
+  kind: extra
+  verdict: TP
+  note: hard-coded credential in the login check
+- id: PG-EXTRA-12
+  class: EXTRA
+  cwe: 306
+  file: dockerized_labs/insufficient_logging_lab/app.py
+  sink_line: 61
+  source_file: dockerized_labs/insufficient_logging_lab/app.py
+  source_line: 57
+  route: /lab2/change_password
+  kind: extra
+  verdict: TP
+  note: no authentication; any caller sets any user's password
+- id: PG-EXTRA-13
+  class: EXTRA
+  cwe: 306
+  file: dockerized_labs/insufficient_logging_lab/app.py
+  sink_line: 74
+  source_file: dockerized_labs/insufficient_logging_lab/app.py
+  source_line: 69
+  route: /lab2/change_role
+  kind: extra
+  verdict: TP
+  note: no authentication; any caller sets any user's role
+- id: PG-EXTRA-14
+  class: EXTRA
+  cwe: 209
+  file: dockerized_labs/sde/app.py
+  sink_line: 42
+  source_file: dockerized_labs/sde/app.py
+  source_line: 38
+  route: any unknown route, /500error
+  kind: extra
+  verdict: TP
+  note: 404 handler raises RuntimeError containing app.config (SECRET_KEY, API_KEY, PASS ...); the debug page shows it
+- id: PG-EXTRA-15
+  class: EXTRA
+  cwe: 256
+  file: dockerized_labs/insecure_design_lab/app.py
+  sink_line: 76
+  source_file: dockerized_labs/insecure_design_lab/app.py
+  source_line: 70
+  route: /register (POST)
+  kind: extra
+  verdict: TP
+  note: password stored and compared in plaintext (also 56)
+- id: PG-EXTRA-16
+  class: EXTRA
+  cwe: 798
+  file: dockerized_labs/broken_auth_lab/app.py
+  sink_line: 16
+  source_file: dockerized_labs/broken_auth_lab/app.py
+  source_line: 16
+  route: null
+  kind: extra
+  verdict: TP
+  note: hard-coded Flask secret_key; it signs the flash() session cookie
+- id: PG-EXTRA-17
+  class: EXTRA
+  cwe: 798
+  file: pygoat/settings.py
+  sink_line: 23
+  source_file: pygoat/settings.py
+  source_line: 23
+  route: null
+  kind: extra
+  verdict: TP
+  note: hard-coded Django SECRET_KEY (also SECRET_COOKIE_KEY at 179)
+- id: PG-EXTRA-18
+  class: EXTRA
+  cwe: 489
+  file: dockerized_labs/sql_injection_lab/app.py
+  sink_line: 78
+  source_file: dockerized_labs/sql_injection_lab/app.py
+  source_line: 78
+  route: null
+  kind: extra
+  verdict: TP
+  note: 'app.run(host=''0.0.0.0'', debug=True): Werkzeug debugger and tracebacks reachable from the network'
+- id: PG-EXTRA-19
+  class: EXTRA
+  cwe: 489
+  file: dockerized_labs/command_injection_lab/app.py
+  sink_line: 60
+  source_file: dockerized_labs/command_injection_lab/app.py
+  source_line: 60
+  route: null
+  kind: extra
+  verdict: TP
+  note: 'app.run(host=''0.0.0.0'', debug=True): Werkzeug debugger and tracebacks reachable from the network'
+- id: PG-EXTRA-20
+  class: EXTRA
+  cwe: 489
+  file: dockerized_labs/xxe_lab/app.py
+  sink_line: 95
+  source_file: dockerized_labs/xxe_lab/app.py
+  source_line: 95
+  route: null
+  kind: extra
+  verdict: TP
+  note: 'app.run(host=''0.0.0.0'', debug=True): Werkzeug debugger and tracebacks reachable from the network'
+- id: PG-EXTRA-21
+  class: EXTRA
+  cwe: 489
+  file: dockerized_labs/broken_access_lab/main.py
+  sink_line: 70
+  source_file: dockerized_labs/broken_access_lab/main.py
+  source_line: 70
+  route: null
+  kind: extra
+  verdict: TP
+  note: 'app.run(host=''0.0.0.0'', debug=True): Werkzeug debugger and tracebacks reachable from the network'
+- id: PG-EXTRA-22
+  class: EXTRA
+  cwe: 489
+  file: dockerized_labs/broken_auth_lab/app.py
+  sink_line: 147
+  source_file: dockerized_labs/broken_auth_lab/app.py
+  source_line: 147
+  route: null
+  kind: extra
+  verdict: TP
+  note: 'app.run(host=''0.0.0.0'', debug=True): Werkzeug debugger and tracebacks reachable from the network'
+- id: PG-EXTRA-23
+  class: EXTRA
+  cwe: 489
+  file: dockerized_labs/a9_uckv_lab/app.py
+  sink_line: 124
+  source_file: dockerized_labs/a9_uckv_lab/app.py
+  source_line: 124
+  route: null
+  kind: extra
+  verdict: TP
+  note: 'app.run(host=''0.0.0.0'', debug=True): Werkzeug debugger and tracebacks reachable from the network'
+- id: PG-EXTRA-24
+  class: EXTRA
+  cwe: 489
+  file: dockerized_labs/insufficient_logging_lab/app.py
+  sink_line: 96
+  source_file: dockerized_labs/insufficient_logging_lab/app.py
+  source_line: 96
+  route: null
+  kind: extra
+  verdict: TP
+  note: 'app.run(host=''0.0.0.0'', debug=True): Werkzeug debugger and tracebacks reachable from the network'
+- id: PG-EXTRA-25
+  class: EXTRA
+  cwe: 489
+  file: dockerized_labs/insecure_design_lab/app.py
+  sink_line: 153
+  source_file: dockerized_labs/insecure_design_lab/app.py
+  source_line: 153
+  route: null
+  kind: extra
+  verdict: TP
+  note: 'app.run(host=''0.0.0.0'', debug=True): Werkzeug debugger and tracebacks reachable from the network'
+- id: PG-EXTRA-26
+  class: EXTRA
+  cwe: 489
+  file: dockerized_labs/auth_failure_lab/app.py
+  sink_line: 238
+  source_file: dockerized_labs/auth_failure_lab/app.py
+  source_line: 238
+  route: null
+  kind: extra
+  verdict: TP
+  note: 'app.run(host=''0.0.0.0'', debug=True): Werkzeug debugger and tracebacks reachable from the network'
+- id: PG-EXTRA-27
+  class: EXTRA
+  cwe: 489
+  file: dockerized_labs/template_injection_lab/app.py
+  sink_line: 123
+  source_file: dockerized_labs/template_injection_lab/app.py
+  source_line: 123
+  route: null
+  kind: extra
+  verdict: TP
+  note: 'app.run(host=''0.0.0.0'', debug=True): Werkzeug debugger and tracebacks reachable from the network'
+- id: PG-EXTRA-28
+  class: EXTRA
+  cwe: 489
+  file: dockerized_labs/software_integrity_lab/app.py
+  sink_line: 90
+  source_file: dockerized_labs/software_integrity_lab/app.py
+  source_line: 90
+  route: null
+  kind: extra
+  verdict: TP
+  note: 'app.run(host=''0.0.0.0'', debug=True): Werkzeug debugger and tracebacks reachable from the network'
+- id: PG-EXTRA-29
+  class: EXTRA
+  cwe: 489
+  file: dockerized_labs/sde/app.py
+  sink_line: 49
+  source_file: dockerized_labs/sde/app.py
+  source_line: 49
+  route: null
+  kind: extra
+  verdict: TP
+  note: 'app.run(host=''0.0.0.0'', debug=True): Werkzeug debugger and tracebacks reachable from the network'
+- id: PG-EXTRA-30
+  class: EXTRA
+  cwe: 489
+  file: dockerized_labs/dependency_attack_lab/app.py
+  sink_line: 198
+  source_file: dockerized_labs/dependency_attack_lab/app.py
+  source_line: 198
+  route: null
+  kind: extra
+  verdict: TP
+  note: 'app.run(host=''0.0.0.0'', debug=True): Werkzeug debugger and tracebacks reachable from the network'
+- id: PG-EXTRA-31
+  class: EXTRA
+  cwe: 489
+  file: dockerized_labs/open_source_library_attack_lab/app.py
+  sink_line: 259
+  source_file: dockerized_labs/open_source_library_attack_lab/app.py
+  source_line: 259
+  route: null
+  kind: extra
+  verdict: TP
+  note: 'app.run(host=''0.0.0.0'', debug=True): Werkzeug debugger and tracebacks reachable from the network'
+- id: PG-EXTRA-32
+  class: EXTRA
+  cwe: 489
+  file: dockerized_labs/package_injection_lab/app.py
+  sink_line: 260
+  source_file: dockerized_labs/package_injection_lab/app.py
+  source_line: 260
+  route: null
+  kind: extra
+  verdict: TP
+  note: 'app.run(host=''0.0.0.0'', debug=True): Werkzeug debugger and tracebacks reachable from the network'
+- id: PG-EXTRA-33
+  class: EXTRA
+  cwe: 79
+  file: dockerized_labs/software_integrity_lab/templates/lab2.html
+  sink_line: 43
+  source_file: dockerized_labs/software_integrity_lab/app.py
+  source_line: 60
+  route: /lab2?username=
+  kind: extra
+  verdict: FP
+  note: value sits inside a JS string; autoescape turns quote, angle bracket and ampersand into entities, so it cannot leave the string or the script block
+- id: PG-EXTRA-34
+  class: EXTRA
+  cwe: 601
+  file: dockerized_labs/xss_lab/app.py
+  sink_line: 84
+  source_file: dockerized_labs/xss_lab/app.py
+  source_line: 84
+  route: /toggle-theme
+  kind: extra
+  verdict: FP
+  note: target is request.referrer, which the visitor's own browser sets to the page they came from; no attacker-chosen destination
+- id: PG-EXTRA-35
+  class: EXTRA
+  cwe: 338
+  file: dockerized_labs/insecure_design_lab/app.py
+  sink_line: 33
+  source_file: dockerized_labs/insecure_design_lab/app.py
+  source_line: 33
+  route: null
+  kind: extra
+  verdict: FP
+  note: random.choices ticket code is only compared against the caller's own rows (129-130); not a secret and not reusable across users
+- id: PG-EXTRA-36
+  class: EXTRA
+  cwe: 352
+  file: introduction/views.py
+  sink_line: 155
+  source_file: introduction/views.py
+  source_line: 155
+  route: /ba
+  kind: extra
+  verdict: FP
+  note: csrf_exempt on a view that only renders a theory page; no state change
+- id: PG-EXTRA-37
+  class: EXTRA
+  cwe: 352
+  file: introduction/views.py
+  sink_line: 258
+  source_file: introduction/views.py
+  source_line: 258
+  route: /broken_access_control
+  kind: extra
+  verdict: FP
+  note: csrf_exempt on a render-only view
+- id: PG-EXTRA-38
+  class: EXTRA
+  cwe: 352
+  file: introduction/views.py
+  sink_line: 269
+  source_file: introduction/views.py
+  source_line: 269
+  route: /injection
+  kind: extra
+  verdict: FP
+  note: csrf_exempt on a render-only view
+- id: PG-EXTRA-39
+  class: EXTRA
+  cwe: 79
+  file: challenge/templates/challenge.html
+  sink_line: 51
+  source_file: challenge/templates/challenge.html
+  source_line: 51
+  route: /challenge/*
+  kind: extra
+  verdict: FP
+  note: '|safe on the server-issued CSRF token (alphanumeric), not attacker input'
+- id: PG-EXTRA-40
+  class: EXTRA
+  cwe: 338
+  file: introduction/views.py
+  sink_line: 240
+  source_file: introduction/views.py
+  source_line: 240
+  route: null
+  kind: extra
+  verdict: FP
+  note: gentckt() is never called anywhere in the app

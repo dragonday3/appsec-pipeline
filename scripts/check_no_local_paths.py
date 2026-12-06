@@ -4,11 +4,19 @@ import re, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAT = re.compile(r"(?<![A-Za-z])[A-Za-z]:[/\]|Users[/\]|/home/[a-z]")
+PAT = re.compile(r"(?<![A-Za-z0-9_])[A-Za-z]:(?:/|\\\\|\\(?![rntbfu\"'\\]))|Users[\\/]|(?<![\w.:/-])/home/[a-z]")
 SKIP = {"scripts/check_no_local_paths.py"}  # holds the pattern itself
 
 
+def selftest():
+    for s in ("C:/x", "D:" + chr(92) + "x", "C:" + chr(92)*2 + "Users" + chr(92)*2 + "x", "see /home/bob/y"):
+        assert PAT.search(s), s
+    for s in ("https://example.org", "a:b", "x: y", "Documents/Users guide"):
+        assert not PAT.search(s), s
+
+
 def main():
+    selftest()
     bad = []
     for rel in subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, text=True,
                               check=True).stdout.split("\0"):

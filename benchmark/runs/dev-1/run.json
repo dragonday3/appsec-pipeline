@@ -65,7 +65,7 @@
   {
    "app": "nodegoat",
    "tool": "codeql-dbcreate",
-   "cmd": "D:\\Kairu\\_tools\\codeql_x\\codeql\\codeql.exe database create D:\\Kairu\\_tools\\db\\dev-1-nodegoat ...",
+   "cmd": "<tools>\\codeql_x\\codeql\\codeql.exe database create <tools>\\db\\dev-1-nodegoat ...",
    "exit": 0,
    "seconds": 27.5,
    "valid": true,
@@ -126,7 +126,7 @@
   {
    "app": "pygoat",
    "tool": "codeql-dbcreate",
-   "cmd": "D:\\Kairu\\_tools\\codeql_x\\codeql\\codeql.exe database create D:\\Kairu\\_tools\\db\\dev-1-pygoat ...",
+   "cmd": "<tools>\\codeql_x\\codeql\\codeql.exe database create <tools>\\db\\dev-1-pygoat ...",
    "exit": 0,
    "seconds": 37.5,
    "valid": true,
@@ -174,7 +174,7 @@
   {
    "app": "webgoat",
    "tool": "codeql-dbcreate",
-   "cmd": "D:\\Kairu\\_tools\\codeql_x\\codeql\\codeql.exe database create D:\\Kairu\\_tools\\db\\dev-1-webgoat ...",
+   "cmd": "<tools>\\codeql_x\\codeql\\codeql.exe database create <tools>\\db\\dev-1-webgoat ...",
    "exit": 0,
    "seconds": 307.2,
    "valid": true,

@@ -7,6 +7,10 @@ useDefault = true
 # in gitleaks 8.30.1: a non-matching secret in an allowlisted path was suppressed too. Exact
 # values are safe anywhere, and any other secret, even in the same file, still blocks.
 [[allowlists]]
+description = "tools.lock is a list of SHA-256 file hashes, which the generic-api-key rule mistakes for keys"
+paths = ['''^tools\.lock$''']
+
+[[allowlists]]
 description = "Raw benchmark output: tool reports quote the vulnerable targets' sample tokens and keys, and run.json holds file hashes"
 paths = ['''^benchmark/runs/''']
 

@@ -1,0 +1,45 @@
+# Blind triage of the pooled unmatched DVNA findings of heldout-1 (all tools pooled, tool and rule names removed).
+# Done by a fresh AI agent that was told to read only targets/dvna and the pool file (benchmark/triage/dvna-pool.json),
+# using the PREREG criterion. It was told not to open benchmark output, DATA/ or run.json. Verdicts are the agent's,
+# reproduced verbatim. One edit: the agent wrote `line 18` (no colon) for docker-compose.yml, which I corrected to `line: 18`.
+triage:
+  - {file: config/db.js, line: 1, verdict: FP, note: "Line 1 is just the config export reading env vars; no cleartext-transport flaw demonstrated at this line."}
+  - {file: core/appHandler.js, line: 145, verdict: FP, note: "Sequelize db.User.find where {id: req.body.id} is parameterised, urlencoded extended:false so no operator objects; not NoSQL injection."}
+  - {file: core/appHandler.js, line: 218, verdict: TP, note: "Uploaded file req.files.products.data -> node-serialize unserialize() at appHandler.js:218 -> RCE via IIFE payload."}
+  - {file: core/authHandler.js, line: 21, verdict: FP, note: "Sequelize find with where login: req.body.login is parameterised; not NoSQL injection."}
+  - {file: core/authHandler.js, line: 43, verdict: FP, note: "Sequelize find with where login: req.query.login is parameterised; qs may give objects but the where-clause is not an injection sink here."}
+  - {file: core/authHandler.js, line: 72, verdict: FP, note: "Sequelize find with where login: req.body.login is parameterised; not NoSQL injection."}
+  - {file: docker-compose.yml, line: 18, verdict: FP, note: "Line 18 is the mysql-db service header; no permission flaw (port only exposed internally)."}
+  - {file: models/index.js, line: 43, verdict: FP, note: "readdirSync(__dirname) model loading with no attacker-controlled path; no traversal."}
+  - {file: routes/app.js, line: 6, verdict: FP, note: "GET / redirect; no rate-limit-relevant abuse."}
+  - {file: routes/app.js, line: 10, verdict: FP, note: "GET static render of usersearch form; nothing to brute force or exhaust."}
+  - {file: routes/app.js, line: 16, verdict: FP, note: "GET static render of ping form; trivial."}
+  - {file: routes/app.js, line: 22, verdict: FP, note: "GET static render of bulkproducts form; trivial."}
+  - {file: routes/app.js, line: 26, verdict: FP, note: "GET products list behind auth; no meaningful resource-exhaustion or brute-force abuse."}
+  - {file: routes/app.js, line: 28, verdict: FP, note: "GET modifyproduct single-row lookup behind auth; no meaningful abuse from missing rate limit."}
+  - {file: routes/app.js, line: 30, verdict: FP, note: "GET useredit render behind auth; trivial."}
+  - {file: routes/app.js, line: 32, verdict: FP, note: "GET calc form render; trivial."}
+  - {file: routes/app.js, line: 36, verdict: FP, note: "GET admin page render; trivial."}
+  - {file: routes/app.js, line: 42, verdict: FP, note: "GET admin/usersapi behind auth; missing rate limit is not a demonstrable flaw here."}
+  - {file: routes/app.js, line: 44, verdict: FP, note: "GET static render; trivial."}
+  - {file: routes/app.js, line: 50, verdict: FP, note: "POST usersearch is read-only so CSRF has no state-changing impact; rate-limit finding not exploitable as described."}
+  - {file: routes/app.js, line: 52, verdict: TP, note: "POST /app/ping runs exec('ping -c 2 '+req.body.address) with no CSRF token (no csrf middleware in server.js), so a cross-site form post triggers command execution as the victim."}
+  - {file: routes/app.js, line: 54, verdict: FP, note: "POST products is a read-only search; CSRF has no state-changing impact."}
+  - {file: routes/app.js, line: 56, verdict: TP, note: "POST modifyproduct creates/edits products with no CSRF token; cross-site form post modifies data."}
+  - {file: routes/app.js, line: 58, verdict: TP, note: "POST useredit changes email, name, password with no CSRF token and no current-password check; cross-site form post takes over account."}
+  - {file: routes/app.js, line: 60, verdict: TP, note: "POST calc passes req.body.eqn to mathjs.eval with no CSRF token; cross-site post triggers attacker-chosen eval in the victim session."}
+  - {file: routes/app.js, line: 62, verdict: TP, note: "POST bulkproducts inserts products from uploaded XML with no CSRF token; cross-site multipart post writes data."}
+  - {file: routes/app.js, line: 64, verdict: TP, note: "POST bulkproductslegacy inserts products from uploaded file with no CSRF token; cross-site multipart post writes data."}
+  - {file: routes/main.js, line: 6, verdict: FP, note: "GET / redirect; nothing to rate-limit."}
+  - {file: routes/main.js, line: 10, verdict: FP, note: "GET login form render; the brute-force surface is the POST, not this line."}
+  - {file: routes/main.js, line: 14, verdict: FP, note: "GET vulnerability page render, authenticated; no rate-limit-relevant abuse."}
+  - {file: routes/main.js, line: 32, verdict: FP, note: "GET learn page render; trivial."}
+  - {file: routes/main.js, line: 36, verdict: FP, note: "GET register form render; trivial."}
+  - {file: routes/main.js, line: 51, verdict: FP, note: "POST /login: login-CSRF only, negligible impact, no state-changing action on an existing session."}
+  - {file: routes/main.js, line: 57, verdict: FP, note: "POST /register: unauthenticated form, CSRF yields nothing beyond account creation by anyone."}
+  - {file: routes/main.js, line: 63, verdict: FP, note: "POST /forgotpw: sends no attacker-impacting action; CSRF not meaningful."}
+  - {file: routes/main.js, line: 65, verdict: FP, note: "POST /resetpw requires the token, so CSRF adds nothing (the token is md5(login) and forgeable directly, a different flaw)."}
+  - {file: server.js, line: 11, verdict: TP, note: "app = express() with no CSRF middleware and no security-header middleware anywhere in server.js, while using cookie sessions with state-changing POSTs."}
+  - {file: server.js, line: 23, verdict: TP, note: "app.use(session({ secret: 'keyboard cat' ... at server.js:23-24: hard-coded session signing secret."}
+  - {file: server.js, line: 27, verdict: TP, note: "Session cookie set with cookie: { secure: false } (and no httpOnly/sameSite hardening), so it is sent over plain HTTP."}
+  - {file: views/common/head.ejs, line: 11, verdict: TP, note: "Third-party script from cdnjs.cloudflare.com (bootstrapValidator 0.5.3) is loaded with no integrity (SRI) attribute, so a compromised CDN can run script in the app origin."}

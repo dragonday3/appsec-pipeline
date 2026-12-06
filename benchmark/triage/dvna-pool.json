@@ -1,0 +1,343 @@
+[
+ {
+  "file": "config/db.js",
+  "line": 1,
+  "cwes": [
+   319
+  ]
+ },
+ {
+  "file": "core/appHandler.js",
+  "line": 145,
+  "cwes": [
+   943
+  ]
+ },
+ {
+  "file": "core/appHandler.js",
+  "line": 218,
+  "cwes": [
+   79,
+   94,
+   95,
+   116
+  ]
+ },
+ {
+  "file": "core/authHandler.js",
+  "line": 21,
+  "cwes": [
+   943
+  ]
+ },
+ {
+  "file": "core/authHandler.js",
+  "line": 43,
+  "cwes": [
+   943
+  ]
+ },
+ {
+  "file": "core/authHandler.js",
+  "line": 72,
+  "cwes": [
+   943
+  ]
+ },
+ {
+  "file": "docker-compose.yml",
+  "line": 18,
+  "cwes": [
+   732
+  ]
+ },
+ {
+  "file": "models/index.js",
+  "line": 43,
+  "cwes": [
+   22
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 6,
+  "cwes": [
+   307,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 10,
+  "cwes": [
+   307,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 16,
+  "cwes": [
+   307,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 22,
+  "cwes": [
+   307,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 26,
+  "cwes": [
+   307,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 28,
+  "cwes": [
+   307,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 30,
+  "cwes": [
+   307,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 32,
+  "cwes": [
+   307,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 36,
+  "cwes": [
+   307,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 42,
+  "cwes": [
+   307,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 44,
+  "cwes": [
+   307,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 50,
+  "cwes": [
+   307,
+   352,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 52,
+  "cwes": [
+   307,
+   352,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 54,
+  "cwes": [
+   307,
+   352,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 56,
+  "cwes": [
+   307,
+   352,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 58,
+  "cwes": [
+   307,
+   352,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 60,
+  "cwes": [
+   307,
+   352,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 62,
+  "cwes": [
+   307,
+   352,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/app.js",
+  "line": 64,
+  "cwes": [
+   307,
+   352,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/main.js",
+  "line": 6,
+  "cwes": [
+   307,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/main.js",
+  "line": 10,
+  "cwes": [
+   307,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/main.js",
+  "line": 14,
+  "cwes": [
+   307,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/main.js",
+  "line": 32,
+  "cwes": [
+   307,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/main.js",
+  "line": 36,
+  "cwes": [
+   307,
+   400,
+   770
+  ]
+ },
+ {
+  "file": "routes/main.js",
+  "line": 51,
+  "cwes": [
+   352
+  ]
+ },
+ {
+  "file": "routes/main.js",
+  "line": 57,
+  "cwes": [
+   352
+  ]
+ },
+ {
+  "file": "routes/main.js",
+  "line": 63,
+  "cwes": [
+   352
+  ]
+ },
+ {
+  "file": "routes/main.js",
+  "line": 65,
+  "cwes": [
+   352
+  ]
+ },
+ {
+  "file": "server.js",
+  "line": 11,
+  "cwes": [
+   16,
+   352
+  ]
+ },
+ {
+  "file": "server.js",
+  "line": 23,
+  "cwes": [
+   522,
+   798
+  ]
+ },
+ {
+  "file": "server.js",
+  "line": 27,
+  "cwes": [
+   614
+  ]
+ },
+ {
+  "file": "views/common/head.ejs",
+  "line": 11,
+  "cwes": [
+   830
+  ]
+ }
+]

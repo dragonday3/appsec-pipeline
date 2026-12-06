@@ -1,0 +1,472 @@
+{
+ "app": "dvna",
+ "run": "heldout-1",
+ "role": "held-out",
+ "tools": {
+  "semgrep-default": {
+   "documented": 20,
+   "tp": 7,
+   "fn": 13,
+   "recall": 0.35,
+   "matched_extras": 0,
+   "extra_tp_review": 0,
+   "unmatched_nonduplicate": 11,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 7,
+   "triage_applied": true,
+   "duplicates": 4,
+   "nonduplicate_findings": 18,
+   "precision": 0.778,
+   "precision_is_lower_bound": false,
+   "findings_per_tp": 3.14,
+   "per_class_recall": {
+    "DV-A1": {
+     "documented": 2,
+     "tp": 1
+    },
+    "DV-A2": {
+     "documented": 2,
+     "tp": 1
+    },
+    "DV-A3": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A4": {
+     "documented": 1,
+     "tp": 1
+    },
+    "DV-A5": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A6": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A7": {
+     "documented": 3,
+     "tp": 2
+    },
+    "DV-A8": {
+     "documented": 1,
+     "tp": 1
+    },
+    "DV-A9": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A10": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-CSRF": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A10R": {
+     "documented": 1,
+     "tp": 1
+    }
+   },
+   "tp_ids": [
+    "DV-A1-01",
+    "DV-A10R-01",
+    "DV-A2-02",
+    "DV-A4-01",
+    "DV-A7-01",
+    "DV-A7-02",
+    "DV-A8-01"
+   ],
+   "fn_ids": [
+    "DV-A1-02",
+    "DV-A10-01",
+    "DV-A2-01",
+    "DV-A3-01",
+    "DV-A3-02",
+    "DV-A5-01",
+    "DV-A5-02",
+    "DV-A6-01",
+    "DV-A6-02",
+    "DV-A7-03",
+    "DV-A9-01",
+    "DV-CSRF-01",
+    "DV-CSRF-02"
+   ],
+   "findings_total": 22,
+   "out_of_scope": 0
+  },
+  "semgrep-own": {
+   "documented": 20,
+   "tp": 5,
+   "fn": 15,
+   "recall": 0.25,
+   "matched_extras": 0,
+   "extra_tp_review": 0,
+   "unmatched_nonduplicate": 19,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 9,
+   "triage_applied": true,
+   "duplicates": 0,
+   "nonduplicate_findings": 24,
+   "precision": 0.583,
+   "precision_is_lower_bound": false,
+   "findings_per_tp": 4.8,
+   "per_class_recall": {
+    "DV-A1": {
+     "documented": 2,
+     "tp": 2
+    },
+    "DV-A2": {
+     "documented": 2,
+     "tp": 1
+    },
+    "DV-A3": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A4": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A5": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A6": {
+     "documented": 2,
+     "tp": 1
+    },
+    "DV-A7": {
+     "documented": 3,
+     "tp": 0
+    },
+    "DV-A8": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A9": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A10": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-CSRF": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A10R": {
+     "documented": 1,
+     "tp": 1
+    }
+   },
+   "tp_ids": [
+    "DV-A1-01",
+    "DV-A1-02",
+    "DV-A10R-01",
+    "DV-A2-02",
+    "DV-A6-02"
+   ],
+   "fn_ids": [
+    "DV-A10-01",
+    "DV-A2-01",
+    "DV-A3-01",
+    "DV-A3-02",
+    "DV-A4-01",
+    "DV-A5-01",
+    "DV-A5-02",
+    "DV-A6-01",
+    "DV-A7-01",
+    "DV-A7-02",
+    "DV-A7-03",
+    "DV-A8-01",
+    "DV-A9-01",
+    "DV-CSRF-01",
+    "DV-CSRF-02"
+   ],
+   "findings_total": 24,
+   "out_of_scope": 0
+  },
+  "codeql-default": {
+   "documented": 20,
+   "tp": 6,
+   "fn": 14,
+   "recall": 0.3,
+   "matched_extras": 0,
+   "extra_tp_review": 0,
+   "unmatched_nonduplicate": 27,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 9,
+   "triage_applied": true,
+   "duplicates": 0,
+   "nonduplicate_findings": 33,
+   "precision": 0.455,
+   "precision_is_lower_bound": false,
+   "findings_per_tp": 5.5,
+   "per_class_recall": {
+    "DV-A1": {
+     "documented": 2,
+     "tp": 2
+    },
+    "DV-A2": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A3": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A4": {
+     "documented": 1,
+     "tp": 1
+    },
+    "DV-A5": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A6": {
+     "documented": 2,
+     "tp": 1
+    },
+    "DV-A7": {
+     "documented": 3,
+     "tp": 1
+    },
+    "DV-A8": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A9": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A10": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-CSRF": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A10R": {
+     "documented": 1,
+     "tp": 1
+    }
+   },
+   "tp_ids": [
+    "DV-A1-01",
+    "DV-A1-02",
+    "DV-A10R-01",
+    "DV-A4-01",
+    "DV-A6-02",
+    "DV-A7-01"
+   ],
+   "fn_ids": [
+    "DV-A10-01",
+    "DV-A2-01",
+    "DV-A2-02",
+    "DV-A3-01",
+    "DV-A3-02",
+    "DV-A5-01",
+    "DV-A5-02",
+    "DV-A6-01",
+    "DV-A7-02",
+    "DV-A7-03",
+    "DV-A8-01",
+    "DV-A9-01",
+    "DV-CSRF-01",
+    "DV-CSRF-02"
+   ],
+   "findings_total": 33,
+   "out_of_scope": 0
+  },
+  "codeql-extended": {
+   "documented": 20,
+   "tp": 6,
+   "fn": 14,
+   "recall": 0.3,
+   "matched_extras": 0,
+   "extra_tp_review": 0,
+   "unmatched_nonduplicate": 27,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 9,
+   "triage_applied": true,
+   "duplicates": 0,
+   "nonduplicate_findings": 33,
+   "precision": 0.455,
+   "precision_is_lower_bound": false,
+   "findings_per_tp": 5.5,
+   "per_class_recall": {
+    "DV-A1": {
+     "documented": 2,
+     "tp": 2
+    },
+    "DV-A2": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A3": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A4": {
+     "documented": 1,
+     "tp": 1
+    },
+    "DV-A5": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A6": {
+     "documented": 2,
+     "tp": 1
+    },
+    "DV-A7": {
+     "documented": 3,
+     "tp": 1
+    },
+    "DV-A8": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A9": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A10": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-CSRF": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A10R": {
+     "documented": 1,
+     "tp": 1
+    }
+   },
+   "tp_ids": [
+    "DV-A1-01",
+    "DV-A1-02",
+    "DV-A10R-01",
+    "DV-A4-01",
+    "DV-A6-02",
+    "DV-A7-01"
+   ],
+   "fn_ids": [
+    "DV-A10-01",
+    "DV-A2-01",
+    "DV-A2-02",
+    "DV-A3-01",
+    "DV-A3-02",
+    "DV-A5-01",
+    "DV-A5-02",
+    "DV-A6-01",
+    "DV-A7-02",
+    "DV-A7-03",
+    "DV-A8-01",
+    "DV-A9-01",
+    "DV-CSRF-01",
+    "DV-CSRF-02"
+   ],
+   "findings_total": 33,
+   "out_of_scope": 0
+  },
+  "codeql-own": {
+   "documented": 20,
+   "tp": 2,
+   "fn": 18,
+   "recall": 0.1,
+   "matched_extras": 0,
+   "extra_tp_review": 0,
+   "unmatched_nonduplicate": 0,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 0,
+   "triage_applied": true,
+   "duplicates": 0,
+   "nonduplicate_findings": 2,
+   "precision": 1.0,
+   "precision_is_lower_bound": false,
+   "findings_per_tp": 1.0,
+   "per_class_recall": {
+    "DV-A1": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A2": {
+     "documented": 2,
+     "tp": 1
+    },
+    "DV-A3": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A4": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A5": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A6": {
+     "documented": 2,
+     "tp": 1
+    },
+    "DV-A7": {
+     "documented": 3,
+     "tp": 0
+    },
+    "DV-A8": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A9": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A10": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-CSRF": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A10R": {
+     "documented": 1,
+     "tp": 0
+    }
+   },
+   "tp_ids": [
+    "DV-A2-02",
+    "DV-A6-02"
+   ],
+   "fn_ids": [
+    "DV-A1-01",
+    "DV-A1-02",
+    "DV-A10-01",
+    "DV-A10R-01",
+    "DV-A2-01",
+    "DV-A3-01",
+    "DV-A3-02",
+    "DV-A4-01",
+    "DV-A5-01",
+    "DV-A5-02",
+    "DV-A6-01",
+    "DV-A7-01",
+    "DV-A7-02",
+    "DV-A7-03",
+    "DV-A8-01",
+    "DV-A9-01",
+    "DV-CSRF-01",
+    "DV-CSRF-02"
+   ],
+   "findings_total": 2,
+   "out_of_scope": 0
+  }
+ }
+}

@@ -1,0 +1,54 @@
+# DVNA location truth (HELD-OUT). Unit: (CWE class + file or route); no line requirement.
+# Written AFTER the registered run (heldout-1) was frozen, hashed and pushed (commit c4256bf), by a fresh
+# reviewer agent that was given only the DVNA checkout (docs/solution and the source files the solutions point to)
+# and the class list in DATA/ground-truth/dvna.yml, and was told not to read benchmark/ or any tool output.
+# I did not open any tool output while this file was written. Entries are the agent's, unedited.
+# `files` is the source file holding the vulnerable code; `route` is informational. A `files: [null]` entry
+# would be a documented flaw the solutions do not place in a file (none were needed).
+#
+# sha256 of the upstream files the truth was read from, at the pinned commit 9ba473a:
+#   docs/SUMMARY.md 5016e8bde0aca4dff6f2ef2d01bf4b7b6aee502d051f74af3e0824a02f202c3c
+#   docs/solution/a1-injection.md 636fa912e8f2357deac1d3e75bce02b3940063f0ef4734819f29cd779dac6a46
+#   docs/solution/a2-broken-auth.md 73a5b7a8caa4805d789584041ffb743ef55dfc3e4e9de2bf5bb4db1cb4da735a
+#   docs/solution/a3-sensitive-data-exposure.md b339e3e211d5ae85b5e64b8a827512841bf6e7aaacbdf82e68787be1f929281a
+#   docs/solution/a4-xxe.md 0236c99e5bfb73e3cbd2564ba3acdc8f23d8e93f3d54a03f05c2f0546e4ba529
+#   docs/solution/a5-broken-access-control.md 4be93ac33462f0493a21218d37bf4a1bbbda2f36900aacd8f56fd1f9ecff7e44
+#   docs/solution/a6-securty-misconfig.md b1917e6d00d69aef193134c8e3abe33a57ff0d7f67a61df0f853dc87dd95ebe7
+#   docs/solution/a7-xss.md 259e39eedc96d52fd84fc07bc1f0e951ac71bc2b3f73ffeb165429f75c708eba
+#   docs/solution/a8-insecure-deserialization.md 7e71d5880ff0ec1383e84acadba13c5ec7c8e1d959b481af8460cfcf7618d8da
+#   docs/solution/a9-using-components-with-known-vulnerability.md a100e22d033f1fed99922ee9e360c1b02fb1a53c4756ffae0f2470fb8e86af7f
+#   docs/solution/a10-insufficient-logging.md 34289b49d1084b7e4740c07dcf906f923ea2ad90bb28884f8f385c80b9f2cfef
+#   docs/solution/ax-csrf.md 54d83434d4ba2813100dd9478b77839d706a5e350f834a1e89594d9359e0e902
+#   docs/solution/ax-unvalidated-redirects-and-forwards.md 5eeac54db78af7bcb20a2ecfec361b9ddb8edfbe65ca4abe6def94fd841b0e1a
+# and of the source files it names:
+#   core/appHandler.js ca373cab1762b91e80de86a061a928a647c1a6fe39ee650f6fcef1abd25a1d6f
+#   core/authHandler.js 82d6a8fe0285c4118477b128d5330f75219e5900cf009062e96486ebf97a03ef
+#   server.js 128e0fe4c33ebbc3a70443f959d69d2e31d96bf5c7ee4aa3709a4903e1d4f780
+#   models/index.js 6c8ff950841be7d2731e02c0e9e0a5e4c74213e00fc622e54847d7853151d1e4
+#   routes/app.js cccf34466457f3d4526c4f24df10620c0d72931c04429db6926a1460716a62bb
+#   views/app/products.ejs 91e9c99294e2b329b4fb05b11332c87fa3cdae0d54f4b69b1620b3ba686deda9
+#   views/app/adminusers.ejs 2eb51064b0d39bad4454aaac3db13e15fb6c2d1eea7e9c6a768df7d1472ff58e
+#   package.json faff4ce51b3d1e94ce6d279db8a3d2773b9eedf8559e2eee70ec2aa950e9cc5f
+app: dvna
+commit: 9ba473add536f66ac9007966acb2a775dd31277a
+flaws:
+  - {id: DV-A1-01, class: DV-A1, cwe: 89, files: [core/appHandler.js], route: "POST /app/usersearch", kind: documented, source_doc: "docs/solution/a1-injection.md", note: "SQL injection: raw string concatenation of req.body.login into a sequelize.query"}
+  - {id: DV-A1-02, class: DV-A1, cwe: 78, files: [core/appHandler.js], route: "POST /app/ping", kind: documented, source_doc: "docs/solution/a1-injection.md", note: "OS command injection: child_process.exec('ping -c 2 ' + req.body.address)"}
+  - {id: DV-A2-01, class: DV-A2, cwe: 287, files: [core/authHandler.js], route: "GET /resetpw", kind: documented, source_doc: "docs/solution/a2-broken-auth.md", note: "Password reset trusts user-supplied login and token, where the token is just md5(login), so any user's password can be reset"}
+  - {id: DV-A2-02, class: DV-A2, cwe: 798, files: [server.js], route: null, kind: documented, source_doc: "docs/solution/a2-broken-auth.md", note: "Hardcoded, well-known express-session secret 'keyboard cat' allows session forgery"}
+  - {id: DV-A3-01, class: DV-A3, cwe: 312, files: [core/appHandler.js], route: "GET /app/admin/usersapi", kind: documented, source_doc: "docs/solution/a3-sensitive-data-exposure.md", note: "listUsersAPI returns the full User objects including password hashes (the doc names the endpoint /app/admin/api/users, but the code at this commit routes it as /admin/usersapi)"}
+  - {id: DV-A3-02, class: DV-A3, cwe: 312, files: [models/index.js], route: null, kind: documented, source_doc: "docs/solution/a3-sensitive-data-exposure.md", note: "Sequelize query logging is left on (no logging:false), so every query, including sensitive data, is written to the console"}
+  - {id: DV-A4-01, class: DV-A4, cwe: 611, files: [core/appHandler.js], route: "POST /app/bulkproducts", kind: documented, source_doc: "docs/solution/a4-xxe.md", note: "libxmljs.parseXmlString with noent:true resolves external entities (XXE)"}
+  - {id: DV-A5-01, class: DV-A5, cwe: 862, files: [routes/app.js], route: "GET /app/admin/usersapi", kind: documented, source_doc: "docs/solution/a5-broken-access-control.md", note: "The list users API route only checks isAuthenticated with no admin role check; the admin UI is only hidden client-side. The doc calls the path /admin/api/users, the code uses /admin/usersapi"}
+  - {id: DV-A5-02, class: DV-A5, cwe: 639, files: [core/appHandler.js], route: "POST /app/useredit", kind: documented, source_doc: "docs/solution/a5-broken-access-control.md", note: "userEditSubmit takes req.body.id without checking that it matches the calling user, so any user's password can be changed (IDOR)"}
+  - {id: DV-A6-01, class: DV-A6, cwe: 16, files: [core/appHandler.js], route: "POST /app/calc", kind: documented, source_doc: "docs/solution/a6-securty-misconfig.md", note: "mathjs.eval has no error handling and the app runs in development mode, so a stack trace is returned to the client"}
+  - {id: DV-A6-02, class: DV-A6, cwe: 16, files: [server.js], route: null, kind: documented, source_doc: "docs/solution/a6-securty-misconfig.md", note: "X-Powered-By: Express header is not disabled (no app.disable('x-powered-by'))"}
+  - {id: DV-A7-01, class: DV-A7, cwe: 79, files: [views/app/products.ejs], route: "POST /app/products", kind: documented, source_doc: "docs/solution/a7-xss.md", note: "Reflected XSS: output.searchTerm is rendered with the unescaped <%- tag"}
+  - {id: DV-A7-02, class: DV-A7, cwe: 79, files: [views/app/products.ejs], route: "GET /app/products", kind: documented, source_doc: "docs/solution/a7-xss.md", note: "Stored XSS: product id, name, code and tags are rendered with the unescaped <%- tag in the product listing"}
+  - {id: DV-A7-03, class: DV-A7, cwe: 79, files: [views/app/adminusers.ejs], route: "GET /app/admin/users", kind: documented, source_doc: "docs/solution/a7-xss.md", note: "DOM XSS: user id, name and email from /app/admin/usersapi are assigned with innerHTML"}
+  - {id: DV-A8-01, class: DV-A8, cwe: 502, files: [core/appHandler.js], route: "POST /app/bulkproductslegacy", kind: documented, source_doc: "docs/solution/a8-insecure-deserialization.md", note: "serialize.unserialize on an uploaded file allows an IIFE payload and remote code execution (the doc URL is /app/bulkproducts?legacy=true; the code route is bulkproductslegacy)"}
+  - {id: DV-A9-01, class: DV-A9, cwe: 1104, files: [package.json], route: null, kind: documented, source_doc: "docs/solution/a9-using-components-with-known-vulnerability.md", note: "mathjs pinned at 3.10.1 has a known RCE via mathjs.eval, reachable from /app/calc"}
+  - {id: DV-A10-01, class: DV-A10, cwe: 778, files: [server.js], route: null, kind: documented, source_doc: "docs/solution/a10-insufficient-logging.md", note: "No logging is configured; the fix adds a winston logger in server.js (plus logging in core/passport.js and core/authHandler.js). server.js is the file the solution names for the logger setup."}
+  - {id: DV-CSRF-01, class: DV-CSRF, cwe: 352, files: [core/appHandler.js], route: "POST /app/modifyproduct", kind: documented, source_doc: "docs/solution/ax-csrf.md", note: "No anti-CSRF token on the add/modify product form (the doc lists routes/app.js and the views among the fixed files)"}
+  - {id: DV-CSRF-02, class: DV-CSRF, cwe: 352, files: [core/appHandler.js], route: "POST /app/useredit", kind: documented, source_doc: "docs/solution/ax-csrf.md", note: "No anti-CSRF token on the user edit form"}
+  - {id: DV-A10R-01, class: DV-A10R, cwe: 601, files: [core/appHandler.js], route: "GET /app/redirect", kind: documented, source_doc: "docs/solution/ax-unvalidated-redirects-and-forwards.md", note: "res.redirect(req.query.url) with no validation (open redirect)"}

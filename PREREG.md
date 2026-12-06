@@ -44,6 +44,9 @@ Semgrep CE with its default rulesets, CodeQL default query suites (security-exte
 ## Contamination of the default tools
 NodeGoat and DVNA are famous. The default Semgrep and CodeQL rules may have been written or tested against them, so default-tool recall on these apps may be optimistic. I report any comparison with that caveat, and I do not claim that my rules beat either tool without it.
 
+## How I designed the own rules
+I wrote the rules from the NodeGoat review only, and I never opened DVNA. Rule design also drew on general knowledge of Node, Express and common vulnerability patterns, including an AI assistant's knowledge of public rule sets. A few sinks (for example `vm.*` and `setImmediate`) come from that general knowledge, not from NodeGoat. I treat this as another form of the contamination described above, and it means my own-rule recall on DVNA does not measure rules designed in isolation from public rule knowledge.
+
 ## Headline
 Own-rule recall and precision on held-out DVNA, against Semgrep CE defaults and CodeQL defaults on the same app with the same matcher. Everything else is supporting or dev data.
 
@@ -52,3 +55,4 @@ Any change to this document after the first push is listed here with the date an
 
 - 2026-12-06, before any scan result existed: added the rule-content pinning requirement to `tools.lock` and the contamination paragraph above. Both only tighten the protocol.
 - 2026-12-06, after the manual review and before any scanner ran: widened two PyGoat CWE sets in `DATA/ground-truth/pygoat.yml`: PG-CMD +95 (the lab uses `eval`) and PG-SSRF +22 (the lab's second flaw is path traversal). The manual review showed these two documented flaws had a true CWE outside the registered set. I made the change without any tool output. I considered widening PG-SECMIS to 489 and 798 and decided against it: no documented flaw needs them, and they would only let extra findings match a documented class.
+- 2026-12-06, before any scan of a default or own ruleset on a held-out app: added the section "How I designed the own rules" above. It only adds a disclosure.

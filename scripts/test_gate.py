@@ -57,4 +57,39 @@ with tempfile.TemporaryDirectory() as t:
     assert run("check", "--sarif", t / "empty", "--baseline", base, "--root", t)[0] != 0
     (sd / "bad.sarif").write_text("{not json")
     assert run("check", "--sarif", sd, "--baseline", base, "--root", t)[0] != 0
+    (sd / "bad.sarif").unlink()
+
+    # gitleaks emits neither level nor score: still blocks (treated as high)
+    (t / "k.js").write_text('key = "x"\n')
+    leak = {"ruleId": "stripe-access-token", "message": {"text": "m"},
+            "locations": [{"physicalLocation": {"artifactLocation": {"uri": "k.js"}, "region": {"startLine": 1}}}]}
+    (sd / "sg.sarif").write_text(json.dumps(sarif("gitleaks", [leak])))
+    code, out = run("check", "--sarif", sd, "--baseline", base, "--root", t)
+    assert code == 1 and "NEW high" in out, out
+    # ...and the same shape from an unknown tool is only medium
+    (sd / "sg.sarif").write_text(json.dumps(sarif("othertool", [leak])))
+    assert run("check", "--sarif", sd, "--baseline", base, "--root", t)[0] == 0
+
+    # a second identical flawed line next to a baselined one is NEW
+    (t / "d.js").write_text("eval(x)\neval(x)\n")
+    one = [res("r9", "d.js", 1, msg="same")]
+    (sd / "sg.sarif").write_text(json.dumps(sarif("Semgrep OSS", one)))
+    base2 = t / "base2.json"
+    run("baseline", "--sarif", sd, "--out", base2, "--root", t)
+    (sd / "sg.sarif").write_text(json.dumps(sarif("Semgrep OSS", one + [res("r9", "d.js", 2, msg="same")])))
+    code, out = run("check", "--sarif", sd, "--baseline", base2, "--root", t)
+    assert code == 1 and "NEW high" in out and "d.js:" in out, out
+
+    # advisory tools: changed message text does not make a baselined finding new
+    (t / "package-lock.json").write_text("{}\n")
+    (sd / "sg.sarif").write_text(json.dumps(sarif("osv-scanner", [res("GHSA-1", "package-lock.json", 1, msg="pkg 1.0")])))
+    base3 = t / "base3.json"
+    run("baseline", "--sarif", sd, "--out", base3, "--root", t)
+    (sd / "sg.sarif").write_text(json.dumps(sarif("osv-scanner", [res("GHSA-1", "package-lock.json", 1, msg="pkg 1.0 fixed in 1.1")])))
+    assert run("check", "--sarif", sd, "--baseline", base3, "--root", t)[0] == 0
+
+    # results the tool marks suppressed never block
+    (sd / "sg.sarif").write_text(json.dumps(sarif("Semgrep OSS", [res("r5", "b.js", 1, suppressions=[{"kind": "inSource"}])])))
+    code, out = run("check", "--sarif", sd, "--baseline", base, "--root", t)
+    assert code == 0 and "1 suppressed" in out, out
 print("test_gate: ok")

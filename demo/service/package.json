@@ -6,6 +6,6 @@
   "license": "MIT",
   "main": "app.js",
   "scripts": { "start": "node app.js" },
-  "engines": { "node": ">=20" },
+  "engines": { "node": ">=22" },
   "dependencies": { "express": "4.22.3" }
 }

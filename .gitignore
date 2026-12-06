@@ -1,0 +1,6 @@
+targets/
+.venv/
+__pycache__/
+*.pyc
+.env
+codeql-db/

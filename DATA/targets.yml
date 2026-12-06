@@ -1,0 +1,29 @@
+# Pinned targets. Pins resolved on 2026-12-06 from each default branch HEAD.
+# Targets are NOT vendored. scripts/fetch_targets.py clones them into targets/ (git-ignored)
+# and fails if the checked-out commit differs from the SHA below.
+targets:
+  nodegoat:
+    repo: https://github.com/OWASP/NodeGoat
+    commit: c5cb68a7084e4ae7dcc60e6a98768720a81841e8   # master, 2023-06-21
+    language: javascript
+    role: dev (own-rule track)
+    licence: Apache-2.0
+  dvna:
+    repo: https://github.com/appsecco/dvna
+    commit: 9ba473add536f66ac9007966acb2a775dd31277a   # master, 2023-11-08
+    language: javascript
+    role: held-out (own-rule track), evaluated once
+    licence: MIT
+  pygoat:
+    repo: https://github.com/adeyosemanputra/pygoat
+    commit: 2aa4cc14f251e4a780e94e200aed6b36a5b15c21   # master, 2026-11-01
+    language: python
+    role: manual review + default-tool benchmark only (no own-rule held-out claim)
+    licence: MIT
+  webgoat:
+    repo: https://github.com/WebGoat/WebGoat
+    commit: 552b81b6ca2ef4473493dd82f4be6d48885b0a32   # main, 2026-12-05
+    language: java
+    role: lesson subset, manual review + default-tool benchmark only
+    licence: GPL-2.0-or-later
+    subset: [sqlinjection, xss, xxe, pathtraversal, deserialization, jwt, idor, ssrf]

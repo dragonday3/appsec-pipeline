@@ -1,0 +1,20 @@
+# NodeGoat ground truth (DEV). Class level only, from the app's own tutorial at the pinned commit:
+# https://github.com/OWASP/NodeGoat/tree/c5cb68a7084e4ae7dcc60e6a98768720a81841e8/app/views/tutorial
+# (layout.html menu: A1..A10, ReDoS; ssrf.html also exists). CWE sets are my class-to-CWE mapping,
+# fixed before any review or scan. File/line truth for this dev app comes from my manual review (Phase 2).
+app: nodegoat
+commit: c5cb68a7084e4ae7dcc60e6a98768720a81841e8
+split: dev
+classes:
+  - {id: NG-A1,    name: Injection,                   cwe: [94, 95, 943, 89]}
+  - {id: NG-A2,    name: Broken Auth and Session Mgmt, cwe: [287, 384, 521, 613, 798]}
+  - {id: NG-A3,    name: XSS,                         cwe: [79]}
+  - {id: NG-A4,    name: Insecure Direct Object Refs, cwe: [639, 285]}
+  - {id: NG-A5,    name: Security Misconfiguration,   cwe: [16, 614, 693, 1004]}
+  - {id: NG-A6,    name: Sensitive Data Exposure,     cwe: [311, 319, 327, 312]}
+  - {id: NG-A7,    name: Missing Function Level Access Control, cwe: [285, 862, 863]}
+  - {id: NG-A8,    name: CSRF,                        cwe: [352]}
+  - {id: NG-A9,    name: Components with Known Vulns, cwe: [1104, 937]}
+  - {id: NG-A10,   name: Unvalidated Redirects,       cwe: [601]}
+  - {id: NG-REDOS, name: ReDoS,                       cwe: [1333, 400]}
+  - {id: NG-SSRF,  name: SSRF,                        cwe: [918]}

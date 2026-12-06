@@ -1,0 +1,18 @@
+# WebGoat lesson subset (manual review + default-tool benchmark only; no own-rule held-out claim).
+# Source: lesson directories under src/main/resources/lessons and
+# src/main/java/org/owasp/webgoat/lessons at the pinned commit.
+# The 8 lessons are a fixed choice, not a rule output: I picked the classic injection, XSS, XXE,
+# path, deserialization, token, object-reference and SSRF lessons because they map to well-defined
+# CWEs and to rules the default tools ship. Other lessons (commandinjection, csrf, ...) are not in scope.
+app: webgoat
+commit: 552b81b6ca2ef4473493dd82f4be6d48885b0a32
+split: review-and-default-tools-only
+classes:
+  - {id: WG-SQLI,   lesson: sqlinjection,   name: SQL injection,          cwe: [89]}
+  - {id: WG-XSS,    lesson: xss,            name: Cross-site scripting,    cwe: [79]}
+  - {id: WG-XXE,    lesson: xxe,            name: XXE,                     cwe: [611]}
+  - {id: WG-PATH,   lesson: pathtraversal,  name: Path traversal,          cwe: [22]}
+  - {id: WG-DESER,  lesson: deserialization, name: Insecure deserialization, cwe: [502]}
+  - {id: WG-JWT,    lesson: jwt,            name: JWT weaknesses,          cwe: [347, 345, 321]}
+  - {id: WG-IDOR,   lesson: idor,           name: Insecure direct object refs, cwe: [639, 285]}
+  - {id: WG-SSRF,   lesson: ssrf,           name: SSRF,                    cwe: [918]}

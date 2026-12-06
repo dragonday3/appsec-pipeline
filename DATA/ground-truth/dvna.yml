@@ -1,0 +1,21 @@
+# DVNA ground truth (HELD-OUT). Class level only, from the upstream guide table of contents
+# (docs/SUMMARY.md at the pinned commit). I did NOT open docs/solution/* or any source file.
+# Matching unit for this app: (CWE class + file or route). File/route truth is read from upstream
+# solutions only AFTER the registered run, with tool output frozen and hashed first (see PREREG.md).
+# CWE sets below are my class-to-CWE mapping, fixed before the run.
+app: dvna
+commit: 9ba473add536f66ac9007966acb2a775dd31277a
+split: held-out
+classes:
+  - {id: DV-A1,   name: Injection,                          cwe: [89, 78, 94, 95, 943]}
+  - {id: DV-A2,   name: Broken Authentication,              cwe: [287, 384, 521, 613, 798]}
+  - {id: DV-A3,   name: Sensitive Data Exposure,            cwe: [311, 312, 319, 327, 328]}
+  - {id: DV-A4,   name: XML External Entities,              cwe: [611]}
+  - {id: DV-A5,   name: Broken Access Control,              cwe: [639, 285, 862, 863]}
+  - {id: DV-A6,   name: Security Misconfiguration,          cwe: [16, 614, 693, 1004]}
+  - {id: DV-A7,   name: Cross-site Scripting,               cwe: [79]}
+  - {id: DV-A8,   name: Insecure Deserialization,           cwe: [502]}
+  - {id: DV-A9,   name: Components with Known Vulnerabilities, cwe: [1104, 937]}
+  - {id: DV-A10,  name: Insufficient Logging and Monitoring, cwe: [778]}
+  - {id: DV-CSRF, name: CSRF (Top 10 2013 appendix),        cwe: [352]}
+  - {id: DV-A10R, name: Unvalidated Redirects (2013 appendix), cwe: [601]}

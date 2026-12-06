@@ -1,0 +1,22 @@
+# PyGoat ground truth (manual review + default-tool benchmark only; no own-rule held-out claim).
+# Class level, from the lab directories under introduction/templates/Lab at the pinned commit.
+# Lab dirs whose class I cannot name from the directory alone (A9, A10, A11, AUTH, DataExp) are
+# marked cwe: null and get their class from the lab's own page during Phase 2, before any scan.
+app: pygoat
+commit: 2aa4cc14f251e4a780e94e200aed6b36a5b15c21
+split: review-and-default-tools-only
+classes:
+  - {id: PG-SQL,     lab: SQL,          name: SQL injection,             cwe: [89]}
+  - {id: PG-XSS,     lab: XSS,          name: XSS,                       cwe: [79]}
+  - {id: PG-CMD,     lab: CMD,          name: Command injection,         cwe: [78]}
+  - {id: PG-XXE,     lab: XXE,          name: XXE,                       cwe: [611]}
+  - {id: PG-DESER,   lab: insec_des,    name: Insecure deserialization,  cwe: [502]}
+  - {id: PG-SSRF,    lab: ssrf,         name: SSRF,                      cwe: [918]}
+  - {id: PG-SECMIS,  lab: sec_mis,      name: Security misconfiguration, cwe: [16]}
+  - {id: PG-BAC,     lab: BrokenAccess, name: Broken access control,     cwe: [639, 285, 862]}
+  - {id: PG-BAUTH,   lab: BrokenAuth,   name: Broken authentication,     cwe: [287, 521]}
+  - {id: PG-AUTH,    lab: AUTH,         name: tbd in Phase 2,            cwe: null}
+  - {id: PG-DATAEXP, lab: DataExp,      name: tbd in Phase 2,            cwe: null}
+  - {id: PG-A9,      lab: A9,           name: tbd in Phase 2,            cwe: null}
+  - {id: PG-A10,     lab: A10,          name: tbd in Phase 2,            cwe: null}
+  - {id: PG-A11,     lab: A11,          name: tbd in Phase 2,            cwe: null}

@@ -1,5 +1,6 @@
 "use strict";
 const express = require("express");
+const { exec } = require("child_process");
 
 const app = express();
 app.disable("x-powered-by");
@@ -24,6 +25,12 @@ app.get("/notes/:id", (req, res) => {
   const text = NOTES.get(Number.parseInt(req.params.id, 10));
   if (text === undefined) return res.status(404).json({ error: "not found" });
   return res.json({ text });
+});
+
+// DEMO ONLY, NEVER MERGE: a deliberate OS command injection, to show the security gate blocking a PR.
+// The query parameter reaches a shell unescaped: /ping?host=127.0.0.1;id runs `id`.
+app.get("/ping", (req, res) => {
+  exec("ping -c 1 " + req.query.host, (_err, stdout) => res.type("text/plain").send(stdout));
 });
 
 if (require.main === module) {

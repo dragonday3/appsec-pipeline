@@ -58,6 +58,17 @@ with tempfile.TemporaryDirectory() as t:
     code, out = run("check", "--sarif", sd, "--baseline", base, "--root", t)
     assert code == 1 and "NEW critical" in out, out
 
+    # the same rule id in two packs: the result's exact pointer (toolComponent + index) picks the right score,
+    # where the id map alone would take the last one (2.0)
+    r = {k: v for k, v in res("dup/id", "b.js", 1).items() if k != "level"}
+    r["rule"] = {"id": "dup/id", "index": 0, "toolComponent": {"index": 0}}
+    cq = sarif("CodeQL", [r])
+    cq["runs"][0]["tool"]["extensions"] = [{"name": "p1", "rules": [{"id": "dup/id", "properties": {"security-severity": "9.1"}}]},
+                                           {"name": "p2", "rules": [{"id": "dup/id", "properties": {"security-severity": "2.0"}}]}]
+    (sd / "sg.sarif").write_text(json.dumps(cq))
+    code, out = run("check", "--sarif", sd, "--baseline", base, "--root", t)
+    assert code == 1 and "NEW critical" in out, out
+
     # fail closed: required tool missing, empty dir, corrupt file
     (sd / "sg.sarif").write_text(json.dumps(sarif("Semgrep OSS", [])))
     assert run("check", "--sarif", sd, "--baseline", base, "--root", t, "--require", "codeql")[0] != 0

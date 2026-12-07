@@ -2,7 +2,7 @@
 
 White-box application security work on deliberately vulnerable apps: manual secure code review, custom Semgrep and CodeQL rules with a held-out evaluation, a benchmark of free SAST tools, and a CI pipeline with a security gate.
 
-**Status: protocol, manual review and custom rules are done. The pipeline has run on GitHub with its gate baselined (3 medium or low findings in the demo service). No benchmark has been run and there are no scan results.** `PREREG.md` was pushed first (tag `prereg-v1`) so that the protocol exists before the data.
+**Status: protocol, manual review, custom rules, the CI pipeline and the benchmark are done. Results are in [`benchmark/RESULTS.md`](benchmark/RESULTS.md): on the held-out app my own rules did not beat the default rulesets. The pipeline gate is baselined with 3 medium or low findings in the demo service.** `PREREG.md` was pushed first (tag `prereg-v1`) so that the protocol exists before the data.
 
 ## What I am building
 1. **Manual secure code review** of NodeGoat, PyGoat and a WebGoat lesson subset. For each documented flaw I write a source→sink trace (file:line, CWE, data-flow diagram, fix).
@@ -25,7 +25,7 @@ White-box application security work on deliberately vulnerable apps: manual secu
 - `rules/semgrep/`, `rules/codeql/`: my JavaScript rules and queries, each with tests
 - `docs/pipeline.md`: the GitHub Actions pipeline and gate; `.github/workflows/`: the workflows; `scripts/gate.py`: the gate
 - `demo/service/`: the small service the gate demo targets; `baseline/baseline.json`: findings that existed when the gate was switched on
-- `tools.lock`, `DATA/benchmark.yml`, `scripts/bench_run.py`, `scripts/score.py`: the registered benchmark (tools and rule content pinned, runner, matcher). `benchmark/runs/` holds raw tool output with hashes in each `run.json`.
+- `tools.lock`, `DATA/benchmark.yml`, `scripts/bench_run.py`, `scripts/score.py`: the registered benchmark (tools and rule content pinned, runner, matcher). `benchmark/runs/` holds raw tool output with hashes in each `run.json`. `benchmark/triage/` holds the blind triage, `benchmark/scores/` the scores (registered and corrected `-v2`), and `scripts/make_results.py` builds `benchmark/RESULTS.md`.
 
 ## Running the benchmark
 The runner needs the tools installed outside the repository. Point it at them with environment variables: `APPSEC_TOOLS` (default `./_tools`), `CODEQL` (the `codeql` binary, default: the one on `PATH`), `APPSEC_DB_ROOT` (CodeQL databases, default `$APPSEC_TOOLS/db`) and `APPSEC_REGISTRY_PACK` (the Semgrep default pack file whose SHA-256 is pinned in `tools.lock`, default `$APPSEC_TOOLS/registry/p-default.yaml`). `py -3.10 scripts/bench_run.py --run-id <id> --apps <a,b>` refuses to start if the working tree is dirty or any installed tool or rule file differs from `tools.lock`.

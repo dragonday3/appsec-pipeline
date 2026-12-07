@@ -3,19 +3,30 @@ title = "appsec-pipeline"
 [extend]
 useDefault = true
 
-# Two whole paths are exempt, and two exact values are allowed. Nothing else is.
-#  - tools.lock is a list of SHA-256 file hashes, which the generic-api-key rule mistakes for keys.
-#  - benchmark/runs/ is raw tool output that quotes the vulnerable targets' sample tokens and keys.
-#    (GitHub push protection still scans it for real provider keys, and run output is scrubbed of them.)
-#  - Two exact fake values below. I first tried path-plus-value rules and found that gitleaks 8.30.1 then
-#    also hid a different secret in the same file, so these are by value only.
+# One file of hashes is exempt by path, and a few exact line shapes and public sample values are allowed.
+# Nothing else is: raw benchmark output in benchmark/runs/ is scanned like any other file.
+#  - tools.lock is a list of versions and SHA-256 hashes, which the generic-api-key rule mistakes for keys.
+#  - In benchmark/runs/*/run.json only the own-rule hash lines are allowed (a rule file named "...secret..."
+#    followed by a 64-character hex hash). The rest of run.json is scanned.
+#  - The values below are fake or public. I first tried path-plus-value rules and found that gitleaks 8.30.1
+#    then also hid a different secret in the same file, so these are by value only.
 [[allowlists]]
-description = "tools.lock holds SHA-256 hashes"
+description = "Files that hold only SHA-256 hashes"
 paths = ['''^tools\.lock$''']
 
 [[allowlists]]
-description = "Raw benchmark output quoting sample tokens and keys of the vulnerable targets"
-paths = ['''^benchmark/runs/''']
+description = "Own-rule hash lines in run.json: a rule path and its SHA-256"
+regexTarget = "line"
+regexes = ['''^\s*"rules/[A-Za-z0-9_./-]+": "[0-9a-f]{64}",?\s*$''']
+
+[[allowlists]]
+description = "Payloads of public sample JWTs (the jwt.io example and WebGoat's JWT lesson tokens), quoted in raw benchmark output"
+regexes = [
+  '''eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ''',
+  '''eyJzdWIiOiIxMjM0NTY3ODkwIiwidXNlciI6IkpvaG4gRG9lIiwiYWRtaW4iOnRydWUsImlhdCI6MTUxNjIzOTAyMn0''',
+  '''eyJpYXQiOjE1MjYxMzE0MTEsImV4cCI6MTUyNjIxNzgxMSwiYWRtaW4iOiJmYWxzZSIsInVzZXIiOiJUb20ifQ''',
+  '''eyJpYXQiOjE2MDgxMjg1NjYsImFkbWluIjoiZmFsc2UiLCJ1c2VyIjoiVG9tIn0''',
+]
 
 [[allowlists]]
 description = "Exact fake value in the secrets-logging Semgrep rule test fixture, and the public WebGoat lab JWT password quoted in the review note"

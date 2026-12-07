@@ -1,0 +1,516 @@
+{
+ "app": "dvna",
+ "run": "heldout-1",
+ "role": "held-out",
+ "scorer": "v2",
+ "tools": {
+  "semgrep-default": {
+   "documented": 20,
+   "tp": 7,
+   "fn": 13,
+   "recall": 0.35,
+   "matched_extras": 0,
+   "extra_tp_review": 0,
+   "unmatched_nonduplicate": 11,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 5,
+   "triage_applied": true,
+   "duplicates": 4,
+   "nonduplicate_findings": 18,
+   "precision": 0.667,
+   "precision_is_lower_bound": false,
+   "findings_per_tp": 3.14,
+   "per_class_recall": {
+    "DV-A1": {
+     "documented": 2,
+     "tp": 1
+    },
+    "DV-A2": {
+     "documented": 2,
+     "tp": 1
+    },
+    "DV-A3": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A4": {
+     "documented": 1,
+     "tp": 1
+    },
+    "DV-A5": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A6": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A7": {
+     "documented": 3,
+     "tp": 2
+    },
+    "DV-A8": {
+     "documented": 1,
+     "tp": 1
+    },
+    "DV-A9": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A10": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-CSRF": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A10R": {
+     "documented": 1,
+     "tp": 1
+    }
+   },
+   "tp_ids": [
+    "DV-A1-01",
+    "DV-A2-02",
+    "DV-A4-01",
+    "DV-A7-01",
+    "DV-A7-02",
+    "DV-A8-01",
+    "DV-A10R-01"
+   ],
+   "fn_ids": [
+    "DV-A1-02",
+    "DV-A2-01",
+    "DV-A3-01",
+    "DV-A3-02",
+    "DV-A5-01",
+    "DV-A5-02",
+    "DV-A6-01",
+    "DV-A6-02",
+    "DV-A7-03",
+    "DV-A9-01",
+    "DV-A10-01",
+    "DV-CSRF-01",
+    "DV-CSRF-02"
+   ],
+   "tp_strict": 7,
+   "recall_strict": 0.35,
+   "tp_ids_strict": [
+    "DV-A1-01",
+    "DV-A2-02",
+    "DV-A4-01",
+    "DV-A7-01",
+    "DV-A7-02",
+    "DV-A8-01",
+    "DV-A10R-01"
+   ],
+   "findings_total": 22,
+   "out_of_scope": 0
+  },
+  "semgrep-own": {
+   "documented": 20,
+   "tp": 7,
+   "fn": 13,
+   "recall": 0.35,
+   "matched_extras": 0,
+   "extra_tp_review": 0,
+   "unmatched_nonduplicate": 13,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 6,
+   "triage_applied": true,
+   "duplicates": 4,
+   "nonduplicate_findings": 20,
+   "precision": 0.65,
+   "precision_is_lower_bound": false,
+   "findings_per_tp": 3.43,
+   "per_class_recall": {
+    "DV-A1": {
+     "documented": 2,
+     "tp": 2
+    },
+    "DV-A2": {
+     "documented": 2,
+     "tp": 1
+    },
+    "DV-A3": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A4": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A5": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A6": {
+     "documented": 2,
+     "tp": 1
+    },
+    "DV-A7": {
+     "documented": 3,
+     "tp": 0
+    },
+    "DV-A8": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A9": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A10": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-CSRF": {
+     "documented": 2,
+     "tp": 2
+    },
+    "DV-A10R": {
+     "documented": 1,
+     "tp": 1
+    }
+   },
+   "tp_ids": [
+    "DV-A1-01",
+    "DV-A1-02",
+    "DV-A2-02",
+    "DV-A6-02",
+    "DV-A10R-01",
+    "DV-CSRF-01",
+    "DV-CSRF-02"
+   ],
+   "fn_ids": [
+    "DV-A2-01",
+    "DV-A3-01",
+    "DV-A3-02",
+    "DV-A4-01",
+    "DV-A5-01",
+    "DV-A5-02",
+    "DV-A6-01",
+    "DV-A7-01",
+    "DV-A7-02",
+    "DV-A7-03",
+    "DV-A8-01",
+    "DV-A9-01",
+    "DV-A10-01"
+   ],
+   "tp_strict": 5,
+   "recall_strict": 0.25,
+   "tp_ids_strict": [
+    "DV-A2-02",
+    "DV-A6-02",
+    "DV-A10R-01",
+    "DV-CSRF-01",
+    "DV-CSRF-02"
+   ],
+   "findings_total": 24,
+   "out_of_scope": 0
+  },
+  "codeql-default": {
+   "documented": 20,
+   "tp": 6,
+   "fn": 14,
+   "recall": 0.3,
+   "matched_extras": 0,
+   "extra_tp_review": 0,
+   "unmatched_nonduplicate": 27,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 3,
+   "triage_applied": true,
+   "duplicates": 0,
+   "nonduplicate_findings": 33,
+   "precision": 0.273,
+   "precision_is_lower_bound": false,
+   "findings_per_tp": 5.5,
+   "per_class_recall": {
+    "DV-A1": {
+     "documented": 2,
+     "tp": 2
+    },
+    "DV-A2": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A3": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A4": {
+     "documented": 1,
+     "tp": 1
+    },
+    "DV-A5": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A6": {
+     "documented": 2,
+     "tp": 1
+    },
+    "DV-A7": {
+     "documented": 3,
+     "tp": 1
+    },
+    "DV-A8": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A9": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A10": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-CSRF": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A10R": {
+     "documented": 1,
+     "tp": 1
+    }
+   },
+   "tp_ids": [
+    "DV-A1-01",
+    "DV-A1-02",
+    "DV-A4-01",
+    "DV-A6-02",
+    "DV-A7-01",
+    "DV-A10R-01"
+   ],
+   "fn_ids": [
+    "DV-A2-01",
+    "DV-A2-02",
+    "DV-A3-01",
+    "DV-A3-02",
+    "DV-A5-01",
+    "DV-A5-02",
+    "DV-A6-01",
+    "DV-A7-02",
+    "DV-A7-03",
+    "DV-A8-01",
+    "DV-A9-01",
+    "DV-A10-01",
+    "DV-CSRF-01",
+    "DV-CSRF-02"
+   ],
+   "tp_strict": 5,
+   "recall_strict": 0.25,
+   "tp_ids_strict": [
+    "DV-A1-01",
+    "DV-A1-02",
+    "DV-A4-01",
+    "DV-A7-01",
+    "DV-A10R-01"
+   ],
+   "findings_total": 33,
+   "out_of_scope": 0
+  },
+  "codeql-extended": {
+   "documented": 20,
+   "tp": 6,
+   "fn": 14,
+   "recall": 0.3,
+   "matched_extras": 0,
+   "extra_tp_review": 0,
+   "unmatched_nonduplicate": 27,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 3,
+   "triage_applied": true,
+   "duplicates": 0,
+   "nonduplicate_findings": 33,
+   "precision": 0.273,
+   "precision_is_lower_bound": false,
+   "findings_per_tp": 5.5,
+   "per_class_recall": {
+    "DV-A1": {
+     "documented": 2,
+     "tp": 2
+    },
+    "DV-A2": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A3": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A4": {
+     "documented": 1,
+     "tp": 1
+    },
+    "DV-A5": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A6": {
+     "documented": 2,
+     "tp": 1
+    },
+    "DV-A7": {
+     "documented": 3,
+     "tp": 1
+    },
+    "DV-A8": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A9": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A10": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-CSRF": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A10R": {
+     "documented": 1,
+     "tp": 1
+    }
+   },
+   "tp_ids": [
+    "DV-A1-01",
+    "DV-A1-02",
+    "DV-A4-01",
+    "DV-A6-02",
+    "DV-A7-01",
+    "DV-A10R-01"
+   ],
+   "fn_ids": [
+    "DV-A2-01",
+    "DV-A2-02",
+    "DV-A3-01",
+    "DV-A3-02",
+    "DV-A5-01",
+    "DV-A5-02",
+    "DV-A6-01",
+    "DV-A7-02",
+    "DV-A7-03",
+    "DV-A8-01",
+    "DV-A9-01",
+    "DV-A10-01",
+    "DV-CSRF-01",
+    "DV-CSRF-02"
+   ],
+   "tp_strict": 5,
+   "recall_strict": 0.25,
+   "tp_ids_strict": [
+    "DV-A1-01",
+    "DV-A1-02",
+    "DV-A4-01",
+    "DV-A7-01",
+    "DV-A10R-01"
+   ],
+   "findings_total": 33,
+   "out_of_scope": 0
+  },
+  "codeql-own": {
+   "documented": 20,
+   "tp": 2,
+   "fn": 18,
+   "recall": 0.1,
+   "matched_extras": 0,
+   "extra_tp_review": 0,
+   "unmatched_nonduplicate": 0,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 0,
+   "triage_applied": true,
+   "duplicates": 0,
+   "nonduplicate_findings": 2,
+   "precision": 1.0,
+   "precision_is_lower_bound": false,
+   "findings_per_tp": 1.0,
+   "per_class_recall": {
+    "DV-A1": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A2": {
+     "documented": 2,
+     "tp": 1
+    },
+    "DV-A3": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A4": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A5": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A6": {
+     "documented": 2,
+     "tp": 1
+    },
+    "DV-A7": {
+     "documented": 3,
+     "tp": 0
+    },
+    "DV-A8": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A9": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-A10": {
+     "documented": 1,
+     "tp": 0
+    },
+    "DV-CSRF": {
+     "documented": 2,
+     "tp": 0
+    },
+    "DV-A10R": {
+     "documented": 1,
+     "tp": 0
+    }
+   },
+   "tp_ids": [
+    "DV-A2-02",
+    "DV-A6-02"
+   ],
+   "fn_ids": [
+    "DV-A1-01",
+    "DV-A1-02",
+    "DV-A2-01",
+    "DV-A3-01",
+    "DV-A3-02",
+    "DV-A4-01",
+    "DV-A5-01",
+    "DV-A5-02",
+    "DV-A6-01",
+    "DV-A7-01",
+    "DV-A7-02",
+    "DV-A7-03",
+    "DV-A8-01",
+    "DV-A9-01",
+    "DV-A10-01",
+    "DV-A10R-01",
+    "DV-CSRF-01",
+    "DV-CSRF-02"
+   ],
+   "tp_strict": 1,
+   "recall_strict": 0.05,
+   "tp_ids_strict": [
+    "DV-A2-02"
+   ],
+   "findings_total": 2,
+   "out_of_scope": 0
+  }
+ }
+}

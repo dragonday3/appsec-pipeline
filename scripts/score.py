@@ -195,13 +195,27 @@ def prepare(a):
     return cfg, scope, classes, flaws, heldout, cfg["apps"][a.app]["role"] == "review-only"
 
 
+def load_keyed(path, field):
+    rows = yaml.safe_load(Path(path).read_text(encoding="utf-8"))[field]
+    bad = [r for r in rows if not isinstance(r.get("k"), str) or len(r["k"]) != 12]
+    if bad:  # an unquoted hex key can load as a number in YAML
+        raise SystemExit(f"{path}: {len(bad)} rows have a k that is not a 12-character string, first: {bad[0]}")
+    return rows
+
+
 def cmd_score(a):
     cfg, scope, classes, flaws, heldout, review_only = prepare(a)
     triage, rejected = {}, None
     if a.triage:
-        triage = {t["k"]: t["verdict"] for t in yaml.safe_load(Path(a.triage).read_text(encoding="utf-8"))["triage"]}
+        triage = {t["k"]: t["verdict"] for t in load_keyed(a.triage, "triage")}
     if a.pairs:
-        rejected = {(p["flaw"], p["k"]) for p in yaml.safe_load(Path(a.pairs).read_text(encoding="utf-8"))["pairs"] if p["same_flaw"] is False}
+        rows = load_keyed(a.pairs, "pairs")
+        if any(not isinstance(p.get("same_flaw"), bool) for p in rows):
+            raise SystemExit(f"{a.pairs}: same_flaw must be true or false in every row")
+        missing = set(candidate_pairs(a)) - {(p["flaw"], p["k"]) for p in rows}
+        if missing:  # a pair with no judgement must not count as the same flaw by default
+            raise SystemExit(f"{a.pairs}: {len(missing)} candidate pairs have no judgement, first: {sorted(missing)[0]}")
+        rejected = {(p["flaw"], p["k"]) for p in rows if p["same_flaw"] is False}
     res = {"app": a.app, "run": Path(a.run).name, "role": cfg["apps"][a.app]["role"], "scorer": "v2", "tools": {}}
     for r in tools_for(a.run, a.app):
         if not r["valid"]:
@@ -241,6 +255,12 @@ def cmd_pool(a):
 
 
 def cmd_pairs(a):
+    rows = sorted(candidate_pairs(a).values(), key=lambda r: (nat(r["flaw"]), r["file"], r["line"], r["k"]))
+    Path(a.out).write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(rows)} candidate (flaw, finding) pairs written to {a.out} (tool and rule names removed)")
+
+
+def candidate_pairs(a):
     cfg, scope, classes, flaws, heldout, _ = prepare(a)
     pairs = {}
     for r in tools_for(a.run, a.app):
@@ -253,9 +273,7 @@ def cmd_pairs(a):
                 if fl["kind"] == "documented" and candidates(f, fl, cfg["matching"]["line_tolerance"], heldout) is not None:
                     pairs[(fl["id"], key(f))] = {"flaw": fl["id"], "flaw_note": fl["note"], "k": key(f), "file": f["file"],
                                                  "line": f["line"], "cwes": sorted(f["cwes"]), "message": f["msg"]}
-    rows = sorted(pairs.values(), key=lambda r: (nat(r["flaw"]), r["file"], r["line"], r["k"]))
-    Path(a.out).write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(rows)} candidate (flaw, finding) pairs written to {a.out} (tool and rule names removed)")
+    return pairs
 
 
 if __name__ == "__main__":

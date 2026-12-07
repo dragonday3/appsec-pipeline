@@ -1,0 +1,53 @@
+# Blind triage v2 of the DVNA heldout-1 pool (one row per finding). Written by a fresh AI agent that read only targets/dvna code and benchmark/triage/dvna-pool-v2.json.
+triage:
+  - {k: de4be12cc199, file: config/db.js, line: 1, verdict: FP, note: "Config uses MySQL not PostgreSQL and the DB is a sidecar on the internal compose network with no exposed port, so the described Postgres MITM premise does not apply."}
+  - {k: 51c207d0e714, file: core/appHandler.js, line: 145, verdict: FP, note: "Backend is Sequelize on MySQL and bodyParser.urlencoded uses extended false, so req.body.id is always a string and cannot become a query operator object."}
+  - {k: 78fe217633e8, file: core/appHandler.js, line: 218, verdict: TP, note: "Uploaded file req.files.products content goes straight into node-serialize unserialize, which executes attacker-supplied function payloads (RCE)."}
+  - {k: 98d5b13ba264, file: core/authHandler.js, line: 21, verdict: FP, note: "req.body.login is a plain string (urlencoded extended false) used in a Sequelize MySQL where clause, no operator injection possible."}
+  - {k: 92324ff73170, file: core/authHandler.js, line: 43, verdict: FP, note: "req.query.login used in a Sequelize MySQL where clause; not MongoDB and the value is used as an equality literal, no operator injection."}
+  - {k: 4be93b4e2065, file: core/authHandler.js, line: 72, verdict: FP, note: "req.body.login is a string from non-extended urlencoded parsing used in a Sequelize MySQL equality filter, no operator injection."}
+  - {k: beb69a58ec1a, file: docker-compose.yml, line: 18, verdict: TP, note: "mysql-db service has no read_only setting, so the container root filesystem is writable as described."}
+  - {k: c42adc74ca52, file: docker-compose.yml, line: 18, verdict: TP, note: "mysql-db service has no security_opt no-new-privileges, so the hardening flaw is plainly present."}
+  - {k: 38d320d1f881, file: models/index.js, line: 43, verdict: FP, note: "path.join takes file names from fs.readdirSync of the models directory, not user input."}
+  - {k: 25f4f2a44a13, file: routes/app.js, line: 6, verdict: FP, note: "GET / only checks the session and redirects; no credential guessing or costly work to rate-limit."}
+  - {k: 480fa63937cc, file: routes/app.js, line: 10, verdict: FP, note: "GET usersearch only renders a static form behind a session check; no brute-force or costly surface."}
+  - {k: 917207a023db, file: routes/app.js, line: 16, verdict: FP, note: "GET ping only renders a form behind a session check; nothing to brute force."}
+  - {k: 34885ea6cb44, file: routes/app.js, line: 22, verdict: FP, note: "GET bulkproducts renders a form behind a session check; missing rate limit is not a meaningful flaw here."}
+  - {k: bdd323d5d022, file: routes/app.js, line: 26, verdict: FP, note: "Authenticated product listing; the authorization step is a session check with no brute-force surface."}
+  - {k: aca5fcc72ec6, file: routes/app.js, line: 28, verdict: FP, note: "Authenticated GET modifyproduct page; no credential check or expensive operation to rate-limit."}
+  - {k: 0aeea4e44b86, file: routes/app.js, line: 30, verdict: FP, note: "Authenticated GET useredit renders the current user form; no brute-force surface."}
+  - {k: 614435ac7515, file: routes/app.js, line: 32, verdict: FP, note: "Authenticated GET calc renders a form; nothing to rate-limit."}
+  - {k: 69f8723c1656, file: routes/app.js, line: 36, verdict: FP, note: "Authenticated GET admin page compares role; no guessing or costly work."}
+  - {k: c458b02b0341, file: routes/app.js, line: 42, verdict: FP, note: "Authenticated users API; the real issue is missing role check, not missing rate limiting."}
+  - {k: 696898eec1d1, file: routes/app.js, line: 44, verdict: FP, note: "Authenticated GET admin users page renders a template; no brute-force surface."}
+  - {k: dd24c2d7c181, file: routes/app.js, line: 50, verdict: FP, note: "POST usersearch is a read-only lookup, not a state-changing action, so CSRF has no effect."}
+  - {k: ef9a340af995, file: routes/app.js, line: 50, verdict: FP, note: "Authenticated search route behind a session check; no credential brute-force surface."}
+  - {k: 5f4914d34d10, file: routes/app.js, line: 52, verdict: TP, note: "POST ping spawns a system ping process per request with no rate limit, so an authenticated user can exhaust host resources."}
+  - {k: 6588eb79f963, file: routes/app.js, line: 52, verdict: FP, note: "The authorization step is a session check; the rate-limit concern is covered by the system-command row, not by authorization."}
+  - {k: 13297ac76a22, file: routes/app.js, line: 54, verdict: FP, note: "Authenticated product search behind a session check; no brute-force surface."}
+  - {k: 3fe63ba77566, file: routes/app.js, line: 56, verdict: FP, note: "Authenticated modify product submit; session check only, no guessing surface for rate limiting."}
+  - {k: 43f25993b071, file: routes/app.js, line: 58, verdict: FP, note: "Authenticated user edit submit; session check only, no brute-force surface."}
+  - {k: bb845a367d1d, file: routes/app.js, line: 60, verdict: FP, note: "Authenticated calc submit; session check only, no brute-force surface."}
+  - {k: 839ff185d867, file: routes/app.js, line: 62, verdict: FP, note: "Authenticated bulk products upload; session check only, no brute-force surface."}
+  - {k: 1b2ba5214985, file: routes/app.js, line: 64, verdict: FP, note: "Authenticated legacy bulk upload; session check only, no brute-force surface."}
+  - {k: f1745ea1794d, file: routes/app.js, line: 64, verdict: TP, note: "POST bulkproductslegacy creates products and no CSRF middleware is loaded anywhere, so a cross-site post with the victim session triggers it."}
+  - {k: f60c239c1305, file: routes/main.js, line: 6, verdict: FP, note: "GET / only checks the session and redirects; nothing to rate-limit."}
+  - {k: 3c947c2c5a04, file: routes/main.js, line: 10, verdict: FP, note: "GET login only renders the form; the credential check is on POST login, not this handler."}
+  - {k: 85712301dcb9, file: routes/main.js, line: 14, verdict: FP, note: "Authenticated GET learn vulnerability page renders a template; no brute-force surface."}
+  - {k: c65e2ec4484f, file: routes/main.js, line: 32, verdict: FP, note: "Authenticated GET learn page renders a template; no brute-force surface."}
+  - {k: 3ba7ad064e66, file: routes/main.js, line: 36, verdict: FP, note: "GET register only renders the form; nothing to rate-limit."}
+  - {k: 488118050a6d, file: routes/main.js, line: 51, verdict: TP, note: "POST login has no CSRF token and no CSRF middleware exists, enabling login CSRF into an attacker account."}
+  - {k: 9fdb33cee9ac, file: routes/main.js, line: 57, verdict: TP, note: "POST register creates an account and logs the browser in with no CSRF protection anywhere in the app."}
+  - {k: 500025709b7f, file: routes/main.js, line: 63, verdict: FP, note: "POST forgotpw changes no state (only a flash message) and needs no session, so CSRF gains nothing."}
+  - {k: fc8f71e3a54a, file: routes/main.js, line: 65, verdict: FP, note: "POST resetpw does not rely on the victim session cookie (login and token come from the body), so CSRF adds nothing beyond direct requests."}
+  - {k: 56193cd4e53b, file: server.js, line: 11, verdict: TP, note: "No CSRF middleware is mounted in the Express app although session-authenticated state-changing POST routes such as useredit and modifyproduct exist."}
+  - {k: 770417ed55f7, file: server.js, line: 11, verdict: TP, note: "The app never disables x-powered-by nor uses helmet, so the X-Powered-By Express header is sent."}
+  - {k: 00ce2f8cfb29, file: server.js, line: 23, verdict: FP, note: "Leaving cookie domain unset yields a host-only cookie, which is the safer default."}
+  - {k: 5f8e3f11b77a, file: server.js, line: 23, verdict: TP, note: "express-session secret is the literal keyboard cat in source, allowing session cookie forgery."}
+  - {k: 9948f03ccaed, file: server.js, line: 23, verdict: FP, note: "No expires means a non-persistent browser-session cookie, which is not a vulnerability."}
+  - {k: a09bb80f78f1, file: server.js, line: 23, verdict: FP, note: "Default cookie path of root is the normal setting for a whole-app session cookie, not a flaw."}
+  - {k: d9e3194effab, file: server.js, line: 23, verdict: TP, note: "No name option is given, so the default connect.sid cookie name is used as described."}
+  - {k: f98ca3b1eac8, file: server.js, line: 23, verdict: FP, note: "express-session sets httpOnly true by default, so the cookie is not readable by client script."}
+  - {k: fe6aa167978e, file: server.js, line: 23, verdict: TP, note: "The session cookie lacks the Secure attribute (cookie secure false), so it is sent over plain HTTP."}
+  - {k: 59b89c802a9f, file: server.js, line: 27, verdict: TP, note: "cookie secure is explicitly false, so the session cookie is sent over plain HTTP."}
+  - {k: d1a37c71b57c, file: views/common/head.ejs, line: 11, verdict: TP, note: "bootstrapValidator script is loaded from cdnjs without an integrity attribute."}

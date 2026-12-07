@@ -1,0 +1,42 @@
+# Blind triage v2 of the NodeGoat dev-1 pool (one row per finding). Written by a fresh AI agent that read only targets/nodegoat and benchmark/triage/nodegoat-pool-v2.json.
+triage:
+  - {k: "ea85836a1bb8", file: .github/workflows/e2e-test.yml, line: 16, verdict: TP, note: "uses actions/checkout@v2 is a mutable tag, not pinned to a commit SHA."}
+  - {k: "0842ebc76f65", file: .github/workflows/e2e-test.yml, line: 21, verdict: TP, note: "uses actions/setup-node@v1 is a mutable tag, not pinned to a commit SHA."}
+  - {k: "c4913442356b", file: .github/workflows/e2e-test.yml, line: 26, verdict: TP, note: "uses actions/cache@v2 is a mutable tag, not pinned to a commit SHA."}
+  - {k: "40f3059ffd28", file: .github/workflows/e2e-test.yml, line: 58, verdict: TP, note: "uses actions/upload-artifact@v2 is a mutable tag, not pinned to a commit SHA."}
+  - {k: "cd30f0008abf", file: .github/workflows/lint.yml, line: 16, verdict: TP, note: "uses actions/checkout@v2 is a mutable tag, not pinned to a commit SHA."}
+  - {k: "54341581286f", file: .github/workflows/lint.yml, line: 21, verdict: TP, note: "uses actions/setup-node@v1 is a mutable tag, not pinned to a commit SHA."}
+  - {k: "c1da8a725f90", file: Gruntfile.js, line: 166, verdict: FP, note: "db-reset grunt task builds the exec command from the developer's own NODE_ENV or task arg; build tooling with no attacker input."}
+  - {k: "a7b2791f8eaf", file: app/data/user-dao.js, line: 45, verdict: TP, note: "addUser inserts the signup password from req.body in plaintext; the bcrypt hashing fix is commented out."}
+  - {k: "7bc78d34f07c", file: app/data/user-dao.js, line: 104, verdict: TP, note: "handleSignup passes req.body.userName (JSON body parser allows objects, and an object stringifies to pass USER_RE) into findOne, enabling operator injection."}
+  - {k: "52b347a3cd55", file: app/routes/index.js, line: 34, verdict: TP, note: "POST /login has no CSRF protection anywhere; csurf in server.js is commented out (login CSRF)."}
+  - {k: "dda8059dbe36", file: app/routes/index.js, line: 34, verdict: TP, note: "handleLoginRequest sets req.session.userId without req.session.regenerate, so session fixation is possible."}
+  - {k: "fc8d73e514eb", file: app/routes/index.js, line: 34, verdict: TP, note: "POST /login validates credentials with no rate limiting or lockout anywhere in the app, allowing brute force."}
+  - {k: "1b77fcad7e62", file: app/routes/index.js, line: 38, verdict: TP, note: "POST /signup is state-changing and no CSRF middleware is loaded anywhere (csurf commented out)."}
+  - {k: "efa953b2a324", file: app/routes/session.js, line: 64, verdict: TP, note: "req.body.userName is logged raw via console.log, allowing CRLF log forging; the encoding fix is commented out."}
+  - {k: "21bca9c5bddd", file: app/routes/session.js, line: 181, verdict: TP, note: "req.body.email of unbounded length is tested against EMAIL_RE with overlapping non-space groups, giving polynomial backtracking."}
+  - {k: "7ba527cb1937", file: app/views/benefits.html, line: 54, verdict: TP, note: "POST /benefits form carries no CSRF token and the server has no CSRF validation."}
+  - {k: "97a3535600e5", file: app/views/login.html, line: 107, verdict: TP, note: "Login form posts without a CSRF token and the server has no CSRF validation."}
+  - {k: "01763cee264c", file: app/views/memos.html, line: 15, verdict: TP, note: "POST /memos form carries no CSRF token and the server has no CSRF validation."}
+  - {k: "6dd30050669c", file: app/views/tutorial/a2.html, line: 207, verdict: FP, note: "Plain http reference link in static tutorial documentation, no security impact on the app."}
+  - {k: "584f12a610aa", file: app/views/tutorial/a2.html, line: 209, verdict: FP, note: "Plain http reference link in static tutorial documentation, no security impact on the app."}
+  - {k: "82b39974a943", file: app/views/tutorial/a2.html, line: 210, verdict: FP, note: "Plain http reference link in static tutorial documentation, no security impact on the app."}
+  - {k: "f7d812889bbf", file: app/views/tutorial/a5.html, line: 50, verdict: FP, note: "Plain http reference link in static tutorial documentation, no security impact on the app."}
+  - {k: "491755c375db", file: app/views/tutorial/a5.html, line: 51, verdict: FP, note: "Plain http reference link in static tutorial documentation, no security impact on the app."}
+  - {k: "3d7b1a6aa7d2", file: artifacts/cert/server.key, line: 1, verdict: TP, note: "A real RSA private key is committed and is the key the app HTTPS setup in server.js loads."}
+  - {k: "7834c79787e5", file: artifacts/db-reset.js, line: 27, verdict: TP, note: "Literal password User1_123 for a seeded login account is committed and loaded into the live DB by docker-compose."}
+  - {k: "4ff256fdbf7f", file: artifacts/db-reset.js, line: 28, verdict: FP, note: "The bcrypt hash is in a commented-out line and is never used."}
+  - {k: "85868db0c58d", file: artifacts/db-reset.js, line: 35, verdict: TP, note: "Literal password User2_123 for a seeded login account is committed and loaded into the live DB by docker-compose."}
+  - {k: "d90b062f9ee8", file: artifacts/db-reset.js, line: 36, verdict: FP, note: "The bcrypt hash is in a commented-out line and is never used."}
+  - {k: "a71db4195f42", file: config/config.js, line: 13, verdict: TP, note: "The whole merged config, including cookieSecret and DB URI, is printed to the console at startup."}
+  - {k: "330719394237", file: config/env/test.js, line: 6, verdict: FP, note: "ZAP API key for a local regression-test proxy in test-only config, a test fixture with no app credential."}
+  - {k: "4e97f3872263", file: docker-compose.yml, line: 13, verdict: TP, note: "The mongo service has no read_only: true, so its root filesystem is writable as described."}
+  - {k: "b18406160f04", file: docker-compose.yml, line: 13, verdict: TP, note: "The mongo service sets no security_opt no-new-privileges, as described."}
+  - {k: "7c2c4edcff0c", file: server.js, line: 15, verdict: TP, note: "The express app never disables x-powered-by; app.disable and helmet are commented out."}
+  - {k: "c40581539fcd", file: server.js, line: 15, verdict: TP, note: "No CSRF middleware is registered; app.use(csrf()) is commented out."}
+  - {k: "110ba2def950", file: server.js, line: 78, verdict: FP, note: "Leaving cookie domain unset makes the cookie host-only, which is the safer default, not a flaw."}
+  - {k: "1c4bb6630ab6", file: server.js, line: 78, verdict: TP, note: "The session uses the default connect.sid name; the generic key fix is commented out."}
+  - {k: "5829aa2ed2f4", file: server.js, line: 78, verdict: FP, note: "No expires gives a non-persistent session cookie, which is not a vulnerability."}
+  - {k: "7d3c7765b3be", file: server.js, line: 78, verdict: FP, note: "express-session sets httpOnly true by default, so leaving it unset does not expose the cookie to scripts."}
+  - {k: "a360620d47ab", file: server.js, line: 78, verdict: TP, note: "Cookie secure is not set and the server runs plain HTTP, so the session cookie travels in cleartext."}
+  - {k: "b51588b3d38f", file: server.js, line: 78, verdict: FP, note: "The default cookie path of / is normal for a session cookie and not a flaw."}

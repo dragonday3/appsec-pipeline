@@ -1,0 +1,553 @@
+{
+ "app": "nodegoat",
+ "run": "dev-1",
+ "role": "dev",
+ "scorer": "v2",
+ "tools": {
+  "semgrep-default": {
+   "documented": 36,
+   "tp": 6,
+   "fn": 30,
+   "recall": 0.167,
+   "matched_extras": 0,
+   "extra_tp_review": 0,
+   "unmatched_nonduplicate": 26,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 15,
+   "triage_applied": true,
+   "duplicates": 3,
+   "nonduplicate_findings": 32,
+   "precision": 0.656,
+   "precision_is_lower_bound": false,
+   "findings_per_tp": 5.83,
+   "per_class_recall": {
+    "NG-A1": {
+     "documented": 4,
+     "tp": 3
+    },
+    "NG-A2": {
+     "documented": 5,
+     "tp": 1
+    },
+    "NG-A3": {
+     "documented": 5,
+     "tp": 0
+    },
+    "NG-A4": {
+     "documented": 1,
+     "tp": 0
+    },
+    "NG-A5": {
+     "documented": 3,
+     "tp": 0
+    },
+    "NG-A6": {
+     "documented": 3,
+     "tp": 1
+    },
+    "NG-A7": {
+     "documented": 2,
+     "tp": 0
+    },
+    "NG-A8": {
+     "documented": 5,
+     "tp": 0
+    },
+    "NG-A9": {
+     "documented": 5,
+     "tp": 0
+    },
+    "NG-A10": {
+     "documented": 1,
+     "tp": 1
+    },
+    "NG-REDOS": {
+     "documented": 1,
+     "tp": 0
+    },
+    "NG-SSRF": {
+     "documented": 1,
+     "tp": 0
+    }
+   },
+   "tp_ids": [
+    "NG-A1-01",
+    "NG-A1-02",
+    "NG-A1-03",
+    "NG-A2-05",
+    "NG-A6-01",
+    "NG-A10-01"
+   ],
+   "fn_ids": [
+    "NG-A1-04",
+    "NG-A2-01",
+    "NG-A2-02",
+    "NG-A2-03",
+    "NG-A2-04",
+    "NG-A3-01",
+    "NG-A3-02",
+    "NG-A3-03",
+    "NG-A3-04",
+    "NG-A3-05",
+    "NG-A4-01",
+    "NG-A5-01",
+    "NG-A5-02",
+    "NG-A5-03",
+    "NG-A6-02",
+    "NG-A6-03",
+    "NG-A7-01",
+    "NG-A7-02",
+    "NG-A8-01",
+    "NG-A8-02",
+    "NG-A8-03",
+    "NG-A8-04",
+    "NG-A8-05",
+    "NG-A9-01",
+    "NG-A9-02",
+    "NG-A9-03",
+    "NG-A9-04",
+    "NG-A9-05",
+    "NG-REDOS-01",
+    "NG-SSRF-01"
+   ],
+   "findings_total": 35,
+   "out_of_scope": 0
+  },
+  "semgrep-own": {
+   "documented": 36,
+   "tp": 18,
+   "fn": 18,
+   "recall": 0.5,
+   "matched_extras": 2,
+   "extra_tp_review": 2,
+   "unmatched_nonduplicate": 8,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 7,
+   "triage_applied": true,
+   "duplicates": 2,
+   "nonduplicate_findings": 28,
+   "precision": 0.964,
+   "precision_is_lower_bound": false,
+   "findings_per_tp": 1.67,
+   "per_class_recall": {
+    "NG-A1": {
+     "documented": 4,
+     "tp": 4
+    },
+    "NG-A2": {
+     "documented": 5,
+     "tp": 4
+    },
+    "NG-A3": {
+     "documented": 5,
+     "tp": 1
+    },
+    "NG-A4": {
+     "documented": 1,
+     "tp": 0
+    },
+    "NG-A5": {
+     "documented": 3,
+     "tp": 2
+    },
+    "NG-A6": {
+     "documented": 3,
+     "tp": 0
+    },
+    "NG-A7": {
+     "documented": 2,
+     "tp": 0
+    },
+    "NG-A8": {
+     "documented": 5,
+     "tp": 4
+    },
+    "NG-A9": {
+     "documented": 5,
+     "tp": 0
+    },
+    "NG-A10": {
+     "documented": 1,
+     "tp": 1
+    },
+    "NG-REDOS": {
+     "documented": 1,
+     "tp": 1
+    },
+    "NG-SSRF": {
+     "documented": 1,
+     "tp": 1
+    }
+   },
+   "tp_ids": [
+    "NG-A1-01",
+    "NG-A1-02",
+    "NG-A1-03",
+    "NG-A1-04",
+    "NG-A2-02",
+    "NG-A2-03",
+    "NG-A2-04",
+    "NG-A2-05",
+    "NG-A3-01",
+    "NG-A5-02",
+    "NG-A5-03",
+    "NG-A8-02",
+    "NG-A8-03",
+    "NG-A8-04",
+    "NG-A8-05",
+    "NG-A10-01",
+    "NG-REDOS-01",
+    "NG-SSRF-01"
+   ],
+   "fn_ids": [
+    "NG-A2-01",
+    "NG-A3-02",
+    "NG-A3-03",
+    "NG-A3-04",
+    "NG-A3-05",
+    "NG-A4-01",
+    "NG-A5-01",
+    "NG-A6-01",
+    "NG-A6-02",
+    "NG-A6-03",
+    "NG-A7-01",
+    "NG-A7-02",
+    "NG-A8-01",
+    "NG-A9-01",
+    "NG-A9-02",
+    "NG-A9-03",
+    "NG-A9-04",
+    "NG-A9-05"
+   ],
+   "findings_total": 30,
+   "out_of_scope": 0
+  },
+  "codeql-default": {
+   "documented": 36,
+   "tp": 9,
+   "fn": 27,
+   "recall": 0.25,
+   "matched_extras": 1,
+   "extra_tp_review": 1,
+   "unmatched_nonduplicate": 3,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 3,
+   "triage_applied": true,
+   "duplicates": 1,
+   "nonduplicate_findings": 13,
+   "precision": 1.0,
+   "precision_is_lower_bound": false,
+   "findings_per_tp": 1.56,
+   "per_class_recall": {
+    "NG-A1": {
+     "documented": 4,
+     "tp": 4
+    },
+    "NG-A2": {
+     "documented": 5,
+     "tp": 0
+    },
+    "NG-A3": {
+     "documented": 5,
+     "tp": 0
+    },
+    "NG-A4": {
+     "documented": 1,
+     "tp": 0
+    },
+    "NG-A5": {
+     "documented": 3,
+     "tp": 1
+    },
+    "NG-A6": {
+     "documented": 3,
+     "tp": 0
+    },
+    "NG-A7": {
+     "documented": 2,
+     "tp": 0
+    },
+    "NG-A8": {
+     "documented": 5,
+     "tp": 1
+    },
+    "NG-A9": {
+     "documented": 5,
+     "tp": 0
+    },
+    "NG-A10": {
+     "documented": 1,
+     "tp": 1
+    },
+    "NG-REDOS": {
+     "documented": 1,
+     "tp": 1
+    },
+    "NG-SSRF": {
+     "documented": 1,
+     "tp": 1
+    }
+   },
+   "tp_ids": [
+    "NG-A1-01",
+    "NG-A1-02",
+    "NG-A1-03",
+    "NG-A1-04",
+    "NG-A5-03",
+    "NG-A8-01",
+    "NG-A10-01",
+    "NG-REDOS-01",
+    "NG-SSRF-01"
+   ],
+   "fn_ids": [
+    "NG-A2-01",
+    "NG-A2-02",
+    "NG-A2-03",
+    "NG-A2-04",
+    "NG-A2-05",
+    "NG-A3-01",
+    "NG-A3-02",
+    "NG-A3-03",
+    "NG-A3-04",
+    "NG-A3-05",
+    "NG-A4-01",
+    "NG-A5-01",
+    "NG-A5-02",
+    "NG-A6-01",
+    "NG-A6-02",
+    "NG-A6-03",
+    "NG-A7-01",
+    "NG-A7-02",
+    "NG-A8-02",
+    "NG-A8-03",
+    "NG-A8-04",
+    "NG-A8-05",
+    "NG-A9-01",
+    "NG-A9-02",
+    "NG-A9-03",
+    "NG-A9-04",
+    "NG-A9-05"
+   ],
+   "findings_total": 14,
+   "out_of_scope": 0
+  },
+  "codeql-extended": {
+   "documented": 36,
+   "tp": 9,
+   "fn": 27,
+   "recall": 0.25,
+   "matched_extras": 1,
+   "extra_tp_review": 1,
+   "unmatched_nonduplicate": 6,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 5,
+   "triage_applied": true,
+   "duplicates": 1,
+   "nonduplicate_findings": 16,
+   "precision": 0.938,
+   "precision_is_lower_bound": false,
+   "findings_per_tp": 1.89,
+   "per_class_recall": {
+    "NG-A1": {
+     "documented": 4,
+     "tp": 4
+    },
+    "NG-A2": {
+     "documented": 5,
+     "tp": 0
+    },
+    "NG-A3": {
+     "documented": 5,
+     "tp": 0
+    },
+    "NG-A4": {
+     "documented": 1,
+     "tp": 0
+    },
+    "NG-A5": {
+     "documented": 3,
+     "tp": 1
+    },
+    "NG-A6": {
+     "documented": 3,
+     "tp": 0
+    },
+    "NG-A7": {
+     "documented": 2,
+     "tp": 0
+    },
+    "NG-A8": {
+     "documented": 5,
+     "tp": 1
+    },
+    "NG-A9": {
+     "documented": 5,
+     "tp": 0
+    },
+    "NG-A10": {
+     "documented": 1,
+     "tp": 1
+    },
+    "NG-REDOS": {
+     "documented": 1,
+     "tp": 1
+    },
+    "NG-SSRF": {
+     "documented": 1,
+     "tp": 1
+    }
+   },
+   "tp_ids": [
+    "NG-A1-01",
+    "NG-A1-02",
+    "NG-A1-03",
+    "NG-A1-04",
+    "NG-A5-03",
+    "NG-A8-01",
+    "NG-A10-01",
+    "NG-REDOS-01",
+    "NG-SSRF-01"
+   ],
+   "fn_ids": [
+    "NG-A2-01",
+    "NG-A2-02",
+    "NG-A2-03",
+    "NG-A2-04",
+    "NG-A2-05",
+    "NG-A3-01",
+    "NG-A3-02",
+    "NG-A3-03",
+    "NG-A3-04",
+    "NG-A3-05",
+    "NG-A4-01",
+    "NG-A5-01",
+    "NG-A5-02",
+    "NG-A6-01",
+    "NG-A6-02",
+    "NG-A6-03",
+    "NG-A7-01",
+    "NG-A7-02",
+    "NG-A8-02",
+    "NG-A8-03",
+    "NG-A8-04",
+    "NG-A8-05",
+    "NG-A9-01",
+    "NG-A9-02",
+    "NG-A9-03",
+    "NG-A9-04",
+    "NG-A9-05"
+   ],
+   "findings_total": 17,
+   "out_of_scope": 0
+  },
+  "codeql-own": {
+   "documented": 36,
+   "tp": 6,
+   "fn": 30,
+   "recall": 0.167,
+   "matched_extras": 0,
+   "extra_tp_review": 0,
+   "unmatched_nonduplicate": 0,
+   "unmatched_without_cwe": 0,
+   "extra_tp_triaged": 0,
+   "triage_applied": true,
+   "duplicates": 0,
+   "nonduplicate_findings": 6,
+   "precision": 1.0,
+   "precision_is_lower_bound": false,
+   "findings_per_tp": 1.0,
+   "per_class_recall": {
+    "NG-A1": {
+     "documented": 4,
+     "tp": 1
+    },
+    "NG-A2": {
+     "documented": 5,
+     "tp": 2
+    },
+    "NG-A3": {
+     "documented": 5,
+     "tp": 1
+    },
+    "NG-A4": {
+     "documented": 1,
+     "tp": 0
+    },
+    "NG-A5": {
+     "documented": 3,
+     "tp": 1
+    },
+    "NG-A6": {
+     "documented": 3,
+     "tp": 0
+    },
+    "NG-A7": {
+     "documented": 2,
+     "tp": 0
+    },
+    "NG-A8": {
+     "documented": 5,
+     "tp": 0
+    },
+    "NG-A9": {
+     "documented": 5,
+     "tp": 0
+    },
+    "NG-A10": {
+     "documented": 1,
+     "tp": 0
+    },
+    "NG-REDOS": {
+     "documented": 1,
+     "tp": 0
+    },
+    "NG-SSRF": {
+     "documented": 1,
+     "tp": 1
+    }
+   },
+   "tp_ids": [
+    "NG-A1-04",
+    "NG-A2-02",
+    "NG-A2-03",
+    "NG-A3-01",
+    "NG-A5-03",
+    "NG-SSRF-01"
+   ],
+   "fn_ids": [
+    "NG-A1-01",
+    "NG-A1-02",
+    "NG-A1-03",
+    "NG-A2-01",
+    "NG-A2-04",
+    "NG-A2-05",
+    "NG-A3-02",
+    "NG-A3-03",
+    "NG-A3-04",
+    "NG-A3-05",
+    "NG-A4-01",
+    "NG-A5-01",
+    "NG-A5-02",
+    "NG-A6-01",
+    "NG-A6-02",
+    "NG-A6-03",
+    "NG-A7-01",
+    "NG-A7-02",
+    "NG-A8-01",
+    "NG-A8-02",
+    "NG-A8-03",
+    "NG-A8-04",
+    "NG-A8-05",
+    "NG-A9-01",
+    "NG-A9-02",
+    "NG-A9-03",
+    "NG-A9-04",
+    "NG-A9-05",
+    "NG-A10-01",
+    "NG-REDOS-01"
+   ],
+   "findings_total": 6,
+   "out_of_scope": 0
+  }
+ }
+}

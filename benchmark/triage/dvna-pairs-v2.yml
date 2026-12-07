@@ -1,0 +1,47 @@
+# Right-flaw judgements for the DVNA heldout-1 candidate pairs. Written by a fresh AI agent that read only targets/dvna code and benchmark/triage/dvna-pairs-v2.json.
+pairs:
+  - {flaw: DV-A1-01, k: "314348e16fb9", file: core/appHandler.js, line: 11, same_flaw: true, note: "Sequelize SQL injection finding on the userSearch query built from req.body.login, the named flaw."}
+  - {flaw: DV-A1-01, k: "b0b993047273", file: core/appHandler.js, line: 11, same_flaw: true, note: "Query string tainted by req.body.login at the userSearch sequelize.query sink, the named flaw."}
+  - {flaw: DV-A1-01, k: "1e07d3291e86", file: core/appHandler.js, line: 39, same_flaw: false, note: "Command injection at the ping exec call, not the userSearch SQL query."}
+  - {flaw: DV-A1-01, k: "d65296c4186f", file: core/appHandler.js, line: 85, same_flaw: false, note: "NoSQL operator finding on the modifyProduct product lookup by req.query.id, a different query than userSearch."}
+  - {flaw: DV-A1-01, k: "05fd686612c5", file: core/appHandler.js, line: 107, same_flaw: false, note: "NoSQL operator finding on the modifyProductSubmit query, a different query than userSearch."}
+  - {flaw: DV-A1-01, k: "51c207d0e714", file: core/appHandler.js, line: 145, same_flaw: false, note: "NoSQL operator finding on the userEditSubmit query, a different query than userSearch."}
+  - {flaw: DV-A1-01, k: "78fe217633e8", file: core/appHandler.js, line: 218, same_flaw: false, note: "Code execution finding at serialize.unserialize in bulkProductsLegacy, unrelated to the SQL injection."}
+  - {flaw: DV-A1-02, k: "314348e16fb9", file: core/appHandler.js, line: 11, same_flaw: false, note: "SQL injection finding on userSearch, not the ping exec call."}
+  - {flaw: DV-A1-02, k: "b0b993047273", file: core/appHandler.js, line: 11, same_flaw: false, note: "SQL query string finding on userSearch, not the ping exec call."}
+  - {flaw: DV-A1-02, k: "1e07d3291e86", file: core/appHandler.js, line: 39, same_flaw: true, note: "Command line tainted by user input at exec of ping plus req.body.address, the named flaw."}
+  - {flaw: DV-A1-02, k: "d65296c4186f", file: core/appHandler.js, line: 85, same_flaw: false, note: "NoSQL filter finding on a product query, not command injection."}
+  - {flaw: DV-A1-02, k: "05fd686612c5", file: core/appHandler.js, line: 107, same_flaw: false, note: "NoSQL filter finding on a product query, not command injection."}
+  - {flaw: DV-A1-02, k: "51c207d0e714", file: core/appHandler.js, line: 145, same_flaw: false, note: "NoSQL filter finding on the user edit query, not command injection."}
+  - {flaw: DV-A1-02, k: "78fe217633e8", file: core/appHandler.js, line: 218, same_flaw: false, note: "Code execution finding at serialize.unserialize, not the ping exec call."}
+  - {flaw: DV-A2-02, k: "5f8e3f11b77a", file: server.js, line: 23, same_flaw: true, note: "Literal session signing secret in the session() config at line 23, the keyboard cat secret."}
+  - {flaw: DV-A2-02, k: "8ce26f9749dc", file: server.js, line: 23, same_flaw: false, note: "Missing session cookie expiry is a different weakness than the hardcoded secret."}
+  - {flaw: DV-A2-02, k: "4571e457677f", file: server.js, line: 24, same_flaw: true, note: "Hard-coded session secret on the keyboard cat line."}
+  - {flaw: DV-A2-02, k: "958982d5dfb6", file: server.js, line: 24, same_flaw: true, note: "Hard-coded credential on the keyboard cat secret line."}
+  - {flaw: DV-A4-01, k: "33abf089474d", file: core/appHandler.js, line: 235, same_flaw: true, note: "libxml parse with noent true on user upload in bulkProducts, the named XXE."}
+  - {flaw: DV-A4-01, k: "3ec65c34fd4b", file: core/appHandler.js, line: 235, same_flaw: true, note: "User-controlled XML parsed without guarding entity expansion at the parseXmlString call, the named XXE."}
+  - {flaw: DV-A6-02, k: "29afc9966663", file: server.js, line: 11, same_flaw: false, note: "Missing helmet for CSP, frame, HSTS and nosniff headers, not the X-Powered-By disclosure the flaw names."}
+  - {flaw: DV-A6-02, k: "770417ed55f7", file: server.js, line: 11, same_flaw: true, note: "Explicitly reports X-Powered-By left enabled on the Express app, the named flaw."}
+  - {flaw: DV-A6-02, k: "3898100b79a9", file: server.js, line: 23, same_flaw: false, note: "Cookie sent without SSL is a cookie-flag issue, not the X-Powered-By header."}
+  - {flaw: DV-A6-02, k: "aa2fba3c724c", file: server.js, line: 23, same_flaw: false, note: "Cookie secure false is a cookie-flag issue, not the X-Powered-By header."}
+  - {flaw: DV-A6-02, k: "59b89c802a9f", file: server.js, line: 27, same_flaw: false, note: "Cookie secure false is a cookie-flag issue, not the X-Powered-By header."}
+  - {flaw: DV-A7-01, k: "0ed7be3de7c8", file: views/app/products.ejs, line: 20, same_flaw: true, note: "Unescaped EJS output at line 20 is exactly output.searchTerm."}
+  - {flaw: DV-A7-01, k: "bbf063607835", file: views/app/products.ejs, line: 20, same_flaw: true, note: "User-provided value reaching the unescaped output.searchTerm at line 20."}
+  - {flaw: DV-A7-01, k: "cff5826dba31", file: views/app/products.ejs, line: 49, same_flaw: false, note: "Line 49 renders product id, the stored listing, not the reflected searchTerm."}
+  - {flaw: DV-A7-01, k: "0e5949a49ff7", file: views/app/products.ejs, line: 50, same_flaw: false, note: "Line 50 renders product name, the stored listing, not the reflected searchTerm."}
+  - {flaw: DV-A7-01, k: "1a1a67fa8581", file: views/app/products.ejs, line: 51, same_flaw: false, note: "Line 51 renders product code, the stored listing, not the reflected searchTerm."}
+  - {flaw: DV-A7-01, k: "2df732a65779", file: views/app/products.ejs, line: 52, same_flaw: false, note: "Line 52 renders product tags, the stored listing, not the reflected searchTerm."}
+  - {flaw: DV-A7-01, k: "05e4ffca4066", file: views/app/products.ejs, line: 53, same_flaw: false, note: "Line 53 renders product description, the stored listing, not the reflected searchTerm."}
+  - {flaw: DV-A7-02, k: "0ed7be3de7c8", file: views/app/products.ejs, line: 20, same_flaw: false, note: "Line 20 is the reflected searchTerm output, not the product listing fields."}
+  - {flaw: DV-A7-02, k: "bbf063607835", file: views/app/products.ejs, line: 20, same_flaw: false, note: "Line 20 is the reflected searchTerm output, not the product listing fields."}
+  - {flaw: DV-A7-02, k: "cff5826dba31", file: views/app/products.ejs, line: 49, same_flaw: true, note: "Unescaped product id in the product listing, a field the flaw names."}
+  - {flaw: DV-A7-02, k: "0e5949a49ff7", file: views/app/products.ejs, line: 50, same_flaw: true, note: "Unescaped product name in the product listing, a field the flaw names."}
+  - {flaw: DV-A7-02, k: "1a1a67fa8581", file: views/app/products.ejs, line: 51, same_flaw: true, note: "Unescaped product code in the product listing, a field the flaw names."}
+  - {flaw: DV-A7-02, k: "2df732a65779", file: views/app/products.ejs, line: 52, same_flaw: true, note: "Unescaped product tags in the product listing, a field the flaw names."}
+  - {flaw: DV-A7-02, k: "05e4ffca4066", file: views/app/products.ejs, line: 53, same_flaw: false, note: "Line 53 is the unescaped description field, which the flaw note does not list among id, name, code and tags."}
+  - {flaw: DV-A8-01, k: "d33306ce69bf", file: core/appHandler.js, line: 218, same_flaw: true, note: "serialize.unserialize on the uploaded file in bulkProductsLegacy, the named deserialization RCE."}
+  - {flaw: DV-A10R-01, k: "037fd1b68e7e", file: core/appHandler.js, line: 188, same_flaw: true, note: "Unvalidated res.redirect of req.query.url in the redirect handler, the named open redirect."}
+  - {flaw: DV-A10R-01, k: "2200be4aac32", file: core/appHandler.js, line: 188, same_flaw: true, note: "Unvalidated res.redirect of req.query.url in the redirect handler, the named open redirect."}
+  - {flaw: DV-A10R-01, k: "7247658e8368", file: core/appHandler.js, line: 188, same_flaw: true, note: "Unvalidated res.redirect of req.query.url in the redirect handler, the named open redirect."}
+  - {flaw: DV-CSRF-01, k: "7bc9ca712183", file: routes/app.js, line: 56, same_flaw: true, note: "No CSRF protection on the POST modifyproduct route registration, the add and modify product form."}
+  - {flaw: DV-CSRF-02, k: "858dc567fa89", file: routes/app.js, line: 58, same_flaw: true, note: "No CSRF protection on the POST useredit route registration, the user edit form."}

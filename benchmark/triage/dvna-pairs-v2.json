@@ -1,0 +1,516 @@
+[
+ {
+  "flaw": "DV-A1-01",
+  "flaw_note": "SQL injection: raw string concatenation of req.body.login into a sequelize.query",
+  "k": "314348e16fb9",
+  "file": "core/appHandler.js",
+  "line": 11,
+  "cwes": [
+   89
+  ],
+  "message": "Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements."
+ },
+ {
+  "flaw": "DV-A1-01",
+  "flaw_note": "SQL injection: raw string concatenation of req.body.login into a sequelize.query",
+  "k": "b0b993047273",
+  "file": "core/appHandler.js",
+  "line": 11,
+  "cwes": [
+   89,
+   90,
+   943
+  ],
+  "message": "This query string depends on a [user-provided value](1)."
+ },
+ {
+  "flaw": "DV-A1-01",
+  "flaw_note": "SQL injection: raw string concatenation of req.body.login into a sequelize.query",
+  "k": "1e07d3291e86",
+  "file": "core/appHandler.js",
+  "line": 39,
+  "cwes": [
+   78,
+   88
+  ],
+  "message": "This command line depends on a [user-provided value](1)."
+ },
+ {
+  "flaw": "DV-A1-01",
+  "flaw_note": "SQL injection: raw string concatenation of req.body.login into a sequelize.query",
+  "k": "d65296c4186f",
+  "file": "core/appHandler.js",
+  "line": 85,
+  "cwes": [
+   943
+  ],
+  "message": "A request body or query value is placed directly in a MongoDB filter. If the client sends a JSON object such as {\"$ne\": \"\"} or {\"$regex\": \".*\"}, it becomes a query operator. Coerce the value to a string (String(x)) or reject non-string input before querying."
+ },
+ {
+  "flaw": "DV-A1-01",
+  "flaw_note": "SQL injection: raw string concatenation of req.body.login into a sequelize.query",
+  "k": "05fd686612c5",
+  "file": "core/appHandler.js",
+  "line": 107,
+  "cwes": [
+   943
+  ],
+  "message": "A request body or query value is placed directly in a MongoDB filter. If the client sends a JSON object such as {\"$ne\": \"\"} or {\"$regex\": \".*\"}, it becomes a query operator. Coerce the value to a string (String(x)) or reject non-string input before querying."
+ },
+ {
+  "flaw": "DV-A1-01",
+  "flaw_note": "SQL injection: raw string concatenation of req.body.login into a sequelize.query",
+  "k": "51c207d0e714",
+  "file": "core/appHandler.js",
+  "line": 145,
+  "cwes": [
+   943
+  ],
+  "message": "A request body or query value is placed directly in a MongoDB filter. If the client sends a JSON object such as {\"$ne\": \"\"} or {\"$regex\": \".*\"}, it becomes a query operator. Coerce the value to a string (String(x)) or reject non-string input before querying."
+ },
+ {
+  "flaw": "DV-A1-01",
+  "flaw_note": "SQL injection: raw string concatenation of req.body.login into a sequelize.query",
+  "k": "78fe217633e8",
+  "file": "core/appHandler.js",
+  "line": 218,
+  "cwes": [
+   79,
+   94,
+   95,
+   116
+  ],
+  "message": "This code execution depends on a [user-provided value](1)."
+ },
+ {
+  "flaw": "DV-A1-02",
+  "flaw_note": "OS command injection: child_process.exec('ping -c 2 ' + req.body.address)",
+  "k": "314348e16fb9",
+  "file": "core/appHandler.js",
+  "line": 11,
+  "cwes": [
+   89
+  ],
+  "message": "Detected a sequelize statement that is tainted by user-input. This could lead to SQL injection if the variable is user-controlled and is not properly sanitized. In order to prevent SQL injection, it is recommended to use parameterized queries or prepared statements."
+ },
+ {
+  "flaw": "DV-A1-02",
+  "flaw_note": "OS command injection: child_process.exec('ping -c 2 ' + req.body.address)",
+  "k": "b0b993047273",
+  "file": "core/appHandler.js",
+  "line": 11,
+  "cwes": [
+   89,
+   90,
+   943
+  ],
+  "message": "This query string depends on a [user-provided value](1)."
+ },
+ {
+  "flaw": "DV-A1-02",
+  "flaw_note": "OS command injection: child_process.exec('ping -c 2 ' + req.body.address)",
+  "k": "1e07d3291e86",
+  "file": "core/appHandler.js",
+  "line": 39,
+  "cwes": [
+   78,
+   88
+  ],
+  "message": "This command line depends on a [user-provided value](1)."
+ },
+ {
+  "flaw": "DV-A1-02",
+  "flaw_note": "OS command injection: child_process.exec('ping -c 2 ' + req.body.address)",
+  "k": "d65296c4186f",
+  "file": "core/appHandler.js",
+  "line": 85,
+  "cwes": [
+   943
+  ],
+  "message": "A request body or query value is placed directly in a MongoDB filter. If the client sends a JSON object such as {\"$ne\": \"\"} or {\"$regex\": \".*\"}, it becomes a query operator. Coerce the value to a string (String(x)) or reject non-string input before querying."
+ },
+ {
+  "flaw": "DV-A1-02",
+  "flaw_note": "OS command injection: child_process.exec('ping -c 2 ' + req.body.address)",
+  "k": "05fd686612c5",
+  "file": "core/appHandler.js",
+  "line": 107,
+  "cwes": [
+   943
+  ],
+  "message": "A request body or query value is placed directly in a MongoDB filter. If the client sends a JSON object such as {\"$ne\": \"\"} or {\"$regex\": \".*\"}, it becomes a query operator. Coerce the value to a string (String(x)) or reject non-string input before querying."
+ },
+ {
+  "flaw": "DV-A1-02",
+  "flaw_note": "OS command injection: child_process.exec('ping -c 2 ' + req.body.address)",
+  "k": "51c207d0e714",
+  "file": "core/appHandler.js",
+  "line": 145,
+  "cwes": [
+   943
+  ],
+  "message": "A request body or query value is placed directly in a MongoDB filter. If the client sends a JSON object such as {\"$ne\": \"\"} or {\"$regex\": \".*\"}, it becomes a query operator. Coerce the value to a string (String(x)) or reject non-string input before querying."
+ },
+ {
+  "flaw": "DV-A1-02",
+  "flaw_note": "OS command injection: child_process.exec('ping -c 2 ' + req.body.address)",
+  "k": "78fe217633e8",
+  "file": "core/appHandler.js",
+  "line": 218,
+  "cwes": [
+   79,
+   94,
+   95,
+   116
+  ],
+  "message": "This code execution depends on a [user-provided value](1)."
+ },
+ {
+  "flaw": "DV-A2-02",
+  "flaw_note": "Hardcoded, well-known express-session secret 'keyboard cat' allows session forgery",
+  "k": "5f8e3f11b77a",
+  "file": "server.js",
+  "line": 23,
+  "cwes": [
+   798
+  ],
+  "message": "The session signing secret is a string literal in source. Anyone with the code can forge session cookies. Read the secret from the environment or a secret store and fail at start-up if it is missing."
+ },
+ {
+  "flaw": "DV-A2-02",
+  "flaw_note": "Hardcoded, well-known express-session secret 'keyboard cat' allows session forgery",
+  "k": "8ce26f9749dc",
+  "file": "server.js",
+  "line": 23,
+  "cwes": [
+   613
+  ],
+  "message": "The express-session configuration sets no cookie.maxAge or expires, so the session lives until the browser closes and the store keeps it indefinitely. Set a bounded cookie.maxAge (and rolling if idle expiry is wanted)."
+ },
+ {
+  "flaw": "DV-A2-02",
+  "flaw_note": "Hardcoded, well-known express-session secret 'keyboard cat' allows session forgery",
+  "k": "4571e457677f",
+  "file": "server.js",
+  "line": 24,
+  "cwes": [
+   798
+  ],
+  "message": "The session secret is a [hard-coded string](1)."
+ },
+ {
+  "flaw": "DV-A2-02",
+  "flaw_note": "Hardcoded, well-known express-session secret 'keyboard cat' allows session forgery",
+  "k": "958982d5dfb6",
+  "file": "server.js",
+  "line": 24,
+  "cwes": [
+   798
+  ],
+  "message": "A hard-coded credential was detected. It is not recommended to store credentials in source-code, as this risks secrets being leaked and used by either an internal or external malicious adversary. It is recommended to use environment variables to securely provide credentials or retrieve credentials from a secure vault or HSM (Hardware Security Module)."
+ },
+ {
+  "flaw": "DV-A4-01",
+  "flaw_note": "libxmljs.parseXmlString with noent:true resolves external entities (XXE)",
+  "k": "33abf089474d",
+  "file": "core/appHandler.js",
+  "line": 235,
+  "cwes": [
+   611
+  ],
+  "message": "The libxml library processes user-input with the `noent` attribute is set to `true` which can lead to being vulnerable to XML External Entities (XXE) type attacks. It is recommended to set `noent` to `false` when using this feature to ensure you are protected."
+ },
+ {
+  "flaw": "DV-A4-01",
+  "flaw_note": "libxmljs.parseXmlString with noent:true resolves external entities (XXE)",
+  "k": "3ec65c34fd4b",
+  "file": "core/appHandler.js",
+  "line": 235,
+  "cwes": [
+   611,
+   827
+  ],
+  "message": "XML parsing depends on a [user-provided value](1) without guarding against external entity expansion."
+ },
+ {
+  "flaw": "DV-A6-02",
+  "flaw_note": "X-Powered-By: Express header is not disabled (no app.disable('x-powered-by'))",
+  "k": "29afc9966663",
+  "file": "server.js",
+  "line": 11,
+  "cwes": [
+   693
+  ],
+  "message": "This Express application is created without helmet being loaded and applied to it (app.use(helmet()) after require or import of helmet), so responses carry no CSP, frame, HSTS or nosniff headers. If headers are set in another module, this finding is a false positive."
+ },
+ {
+  "flaw": "DV-A6-02",
+  "flaw_note": "X-Powered-By: Express header is not disabled (no app.disable('x-powered-by'))",
+  "k": "770417ed55f7",
+  "file": "server.js",
+  "line": 11,
+  "cwes": [
+   16
+  ],
+  "message": "The Express application leaves the X-Powered-By header enabled, which discloses the framework. Call app.disable(\"x-powered-by\") or apply helmet."
+ },
+ {
+  "flaw": "DV-A6-02",
+  "flaw_note": "X-Powered-By: Express header is not disabled (no app.disable('x-powered-by'))",
+  "k": "3898100b79a9",
+  "file": "server.js",
+  "line": 23,
+  "cwes": [
+   311,
+   312,
+   319,
+   614
+  ],
+  "message": "Sensitive cookie sent without enforcing SSL encryption."
+ },
+ {
+  "flaw": "DV-A6-02",
+  "flaw_note": "X-Powered-By: Express header is not disabled (no app.disable('x-powered-by'))",
+  "k": "aa2fba3c724c",
+  "file": "server.js",
+  "line": 23,
+  "cwes": [
+   614,
+   1004
+  ],
+  "message": "The session cookie sets 'secure: false'."
+ },
+ {
+  "flaw": "DV-A6-02",
+  "flaw_note": "X-Powered-By: Express header is not disabled (no app.disable('x-powered-by'))",
+  "k": "59b89c802a9f",
+  "file": "server.js",
+  "line": 27,
+  "cwes": [
+   614
+  ],
+  "message": "The session cookie is explicitly configured with secure set to false, so it is sent over plain HTTP. Set cookie.secure to true."
+ },
+ {
+  "flaw": "DV-A7-01",
+  "flaw_note": "Reflected XSS: output.searchTerm is rendered with the unescaped <%- tag",
+  "k": "0ed7be3de7c8",
+  "file": "views/app/products.ejs",
+  "line": 20,
+  "cwes": [
+   79
+  ],
+  "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+ },
+ {
+  "flaw": "DV-A7-01",
+  "flaw_note": "Reflected XSS: output.searchTerm is rendered with the unescaped <%- tag",
+  "k": "bbf063607835",
+  "file": "views/app/products.ejs",
+  "line": 20,
+  "cwes": [
+   79,
+   116
+  ],
+  "message": "Cross-site scripting vulnerability due to [user-provided value](1)."
+ },
+ {
+  "flaw": "DV-A7-01",
+  "flaw_note": "Reflected XSS: output.searchTerm is rendered with the unescaped <%- tag",
+  "k": "cff5826dba31",
+  "file": "views/app/products.ejs",
+  "line": 49,
+  "cwes": [
+   79
+  ],
+  "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+ },
+ {
+  "flaw": "DV-A7-01",
+  "flaw_note": "Reflected XSS: output.searchTerm is rendered with the unescaped <%- tag",
+  "k": "0e5949a49ff7",
+  "file": "views/app/products.ejs",
+  "line": 50,
+  "cwes": [
+   79
+  ],
+  "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+ },
+ {
+  "flaw": "DV-A7-01",
+  "flaw_note": "Reflected XSS: output.searchTerm is rendered with the unescaped <%- tag",
+  "k": "1a1a67fa8581",
+  "file": "views/app/products.ejs",
+  "line": 51,
+  "cwes": [
+   79
+  ],
+  "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+ },
+ {
+  "flaw": "DV-A7-01",
+  "flaw_note": "Reflected XSS: output.searchTerm is rendered with the unescaped <%- tag",
+  "k": "2df732a65779",
+  "file": "views/app/products.ejs",
+  "line": 52,
+  "cwes": [
+   79
+  ],
+  "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+ },
+ {
+  "flaw": "DV-A7-01",
+  "flaw_note": "Reflected XSS: output.searchTerm is rendered with the unescaped <%- tag",
+  "k": "05e4ffca4066",
+  "file": "views/app/products.ejs",
+  "line": 53,
+  "cwes": [
+   79
+  ],
+  "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+ },
+ {
+  "flaw": "DV-A7-02",
+  "flaw_note": "Stored XSS: product id, name, code and tags are rendered with the unescaped <%- tag in the product listing",
+  "k": "0ed7be3de7c8",
+  "file": "views/app/products.ejs",
+  "line": 20,
+  "cwes": [
+   79
+  ],
+  "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+ },
+ {
+  "flaw": "DV-A7-02",
+  "flaw_note": "Stored XSS: product id, name, code and tags are rendered with the unescaped <%- tag in the product listing",
+  "k": "bbf063607835",
+  "file": "views/app/products.ejs",
+  "line": 20,
+  "cwes": [
+   79,
+   116
+  ],
+  "message": "Cross-site scripting vulnerability due to [user-provided value](1)."
+ },
+ {
+  "flaw": "DV-A7-02",
+  "flaw_note": "Stored XSS: product id, name, code and tags are rendered with the unescaped <%- tag in the product listing",
+  "k": "cff5826dba31",
+  "file": "views/app/products.ejs",
+  "line": 49,
+  "cwes": [
+   79
+  ],
+  "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+ },
+ {
+  "flaw": "DV-A7-02",
+  "flaw_note": "Stored XSS: product id, name, code and tags are rendered with the unescaped <%- tag in the product listing",
+  "k": "0e5949a49ff7",
+  "file": "views/app/products.ejs",
+  "line": 50,
+  "cwes": [
+   79
+  ],
+  "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+ },
+ {
+  "flaw": "DV-A7-02",
+  "flaw_note": "Stored XSS: product id, name, code and tags are rendered with the unescaped <%- tag in the product listing",
+  "k": "1a1a67fa8581",
+  "file": "views/app/products.ejs",
+  "line": 51,
+  "cwes": [
+   79
+  ],
+  "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+ },
+ {
+  "flaw": "DV-A7-02",
+  "flaw_note": "Stored XSS: product id, name, code and tags are rendered with the unescaped <%- tag in the product listing",
+  "k": "2df732a65779",
+  "file": "views/app/products.ejs",
+  "line": 52,
+  "cwes": [
+   79
+  ],
+  "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+ },
+ {
+  "flaw": "DV-A7-02",
+  "flaw_note": "Stored XSS: product id, name, code and tags are rendered with the unescaped <%- tag in the product listing",
+  "k": "05e4ffca4066",
+  "file": "views/app/products.ejs",
+  "line": 53,
+  "cwes": [
+   79
+  ],
+  "message": "Detected an explicit unescape in an EJS template, using '<%- ... %>' If external data can reach these locations, your application is exposed to a cross-site scripting (XSS) vulnerability. Use '<%= ... %>' to escape this data. If you need escaping, ensure no external data can reach this location."
+ },
+ {
+  "flaw": "DV-A8-01",
+  "flaw_note": "serialize.unserialize on an uploaded file allows an IIFE payload and remote code execution (the doc URL is /app/bulkproducts?legacy=true; the code route is bulkproductslegacy)",
+  "k": "d33306ce69bf",
+  "file": "core/appHandler.js",
+  "line": 218,
+  "cwes": [
+   502
+  ],
+  "message": "The following function call serialize.unserialize accepts user controlled data which can result in Remote Code Execution (RCE) through Object Deserialization. It is recommended to use secure data processing alternatives such as JSON.parse() and Buffer.from()."
+ },
+ {
+  "flaw": "DV-A10R-01",
+  "flaw_note": "res.redirect(req.query.url) with no validation (open redirect)",
+  "k": "037fd1b68e7e",
+  "file": "core/appHandler.js",
+  "line": 188,
+  "cwes": [
+   601
+  ],
+  "message": "Request data is used as the target of a redirect with no allow-list or relative-path check. A link on the trusted host can send a victim to an attacker-chosen site. Accept only paths that start with a single slash, or map a key to a fixed destination."
+ },
+ {
+  "flaw": "DV-A10R-01",
+  "flaw_note": "res.redirect(req.query.url) with no validation (open redirect)",
+  "k": "2200be4aac32",
+  "file": "core/appHandler.js",
+  "line": 188,
+  "cwes": [
+   601
+  ],
+  "message": "The application redirects to a URL specified by user-supplied input `req` that is not validated. This could redirect users to malicious locations. Consider using an allow-list approach to validate URLs, or warn users they are being redirected to a third-party website."
+ },
+ {
+  "flaw": "DV-A10R-01",
+  "flaw_note": "res.redirect(req.query.url) with no validation (open redirect)",
+  "k": "7247658e8368",
+  "file": "core/appHandler.js",
+  "line": 188,
+  "cwes": [
+   601
+  ],
+  "message": "Untrusted URL redirection depends on a [user-provided value](1)."
+ },
+ {
+  "flaw": "DV-CSRF-01",
+  "flaw_note": "No anti-CSRF token on the add/modify product form (the doc lists routes/app.js and the views among the fixed files)",
+  "k": "7bc9ca712183",
+  "file": "routes/app.js",
+  "line": 56,
+  "cwes": [
+   352
+  ],
+  "message": "A state-changing Express route is registered in a scope that loads no CSRF middleware (csurf, csrf-csrf, csrf-sync, tiny-csrf, lusca or similar). A cross-site form post carrying the victim's session cookie can trigger it. Add token validation, or SameSite cookies plus an origin check. This rule reports every such route, and it is a false positive when the protection is applied in another module."
+ },
+ {
+  "flaw": "DV-CSRF-02",
+  "flaw_note": "No anti-CSRF token on the user edit form",
+  "k": "858dc567fa89",
+  "file": "routes/app.js",
+  "line": 58,
+  "cwes": [
+   352
+  ],
+  "message": "A state-changing Express route is registered in a scope that loads no CSRF middleware (csurf, csrf-csrf, csrf-sync, tiny-csrf, lusca or similar). A cross-site form post carrying the victim's session cookie can trigger it. Add token validation, or SameSite cookies plus an origin check. This rule reports every such route, and it is a false positive when the protection is applied in another module."
+ }
+]

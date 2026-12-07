@@ -1,0 +1,374 @@
+[
+ {
+  "k": "ea85836a1bb8",
+  "file": ".github/workflows/e2e-test.yml",
+  "line": 16,
+  "cwes": [
+   353,
+   1357
+  ],
+  "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+ },
+ {
+  "k": "0842ebc76f65",
+  "file": ".github/workflows/e2e-test.yml",
+  "line": 21,
+  "cwes": [
+   353,
+   1357
+  ],
+  "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+ },
+ {
+  "k": "c4913442356b",
+  "file": ".github/workflows/e2e-test.yml",
+  "line": 26,
+  "cwes": [
+   353,
+   1357
+  ],
+  "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+ },
+ {
+  "k": "40f3059ffd28",
+  "file": ".github/workflows/e2e-test.yml",
+  "line": 58,
+  "cwes": [
+   353,
+   1357
+  ],
+  "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+ },
+ {
+  "k": "cd30f0008abf",
+  "file": ".github/workflows/lint.yml",
+  "line": 16,
+  "cwes": [
+   353,
+   1357
+  ],
+  "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+ },
+ {
+  "k": "54341581286f",
+  "file": ".github/workflows/lint.yml",
+  "line": 21,
+  "cwes": [
+   353,
+   1357
+  ],
+  "message": "GitHub Actions step uses a mutable tag or branch reference. Tags and branch names can be silently repointed by the action owner, enabling supply-chain attacks \u2014 as seen in the trivy-action and kics-github-action compromises. Pin the reference to a full 40-character commit SHA instead, e.g. `uses: actions/checkout@8ade135a41bc03ea155e62e844d188df1ea18608`."
+ },
+ {
+  "k": "c1da8a725f90",
+  "file": "Gruntfile.js",
+  "line": 166,
+  "cwes": [
+   78,
+   88
+  ],
+  "message": "This command depends on an unsanitized [environment variable](1)."
+ },
+ {
+  "k": "a7b2791f8eaf",
+  "file": "app/data/user-dao.js",
+  "line": 45,
+  "cwes": [
+   312
+  ],
+  "message": "A document with a password or other sensitive field is written to the database without hashing or encryption. A database read, backup or injection exposes the values. Hash passwords with bcrypt, scrypt or argon2, and encrypt other sensitive fields with an authenticated cipher."
+ },
+ {
+  "k": "7bc78d34f07c",
+  "file": "app/data/user-dao.js",
+  "line": 104,
+  "cwes": [
+   89,
+   90,
+   943
+  ],
+  "message": "This query object depends on a [user-provided value](1)."
+ },
+ {
+  "k": "52b347a3cd55",
+  "file": "app/routes/index.js",
+  "line": 34,
+  "cwes": [
+   352
+  ],
+  "message": "A state-changing Express route is registered in a scope that loads no CSRF middleware (csurf, csrf-csrf, csrf-sync, tiny-csrf, lusca or similar). A cross-site form post carrying the victim's session cookie can trigger it. Add token validation, or SameSite cookies plus an origin check. This rule reports every such route, and it is a false positive when the protection is applied in another module."
+ },
+ {
+  "k": "dda8059dbe36",
+  "file": "app/routes/index.js",
+  "line": 34,
+  "cwes": [
+   384
+  ],
+  "message": "Route handler does not invalidate session following login."
+ },
+ {
+  "k": "fc8d73e514eb",
+  "file": "app/routes/index.js",
+  "line": 34,
+  "cwes": [
+   307,
+   400,
+   770
+  ],
+  "message": "This route handler performs [authorization](1), but is not rate-limited."
+ },
+ {
+  "k": "1b77fcad7e62",
+  "file": "app/routes/index.js",
+  "line": 38,
+  "cwes": [
+   352
+  ],
+  "message": "A state-changing Express route is registered in a scope that loads no CSRF middleware (csurf, csrf-csrf, csrf-sync, tiny-csrf, lusca or similar). A cross-site form post carrying the victim's session cookie can trigger it. Add token validation, or SameSite cookies plus an origin check. This rule reports every such route, and it is a false positive when the protection is applied in another module."
+ },
+ {
+  "k": "efa953b2a324",
+  "file": "app/routes/session.js",
+  "line": 64,
+  "cwes": [
+   117
+  ],
+  "message": "Log entry depends on a [user-provided value](1)."
+ },
+ {
+  "k": "21bca9c5bddd",
+  "file": "app/routes/session.js",
+  "line": 181,
+  "cwes": [
+   400,
+   1333
+  ],
+  "message": "This [regular expression](1) that depends on [a user-provided value](2) may run slow on strings starting with '\\t@' and with many repetitions of '\\t@'. This [regular expression](3) that depends on [a user-provided value](2) may run slow on strings starting with '\\t@\\t.' and with many repetitions of '\\t.'."
+ },
+ {
+  "k": "7ba527cb1937",
+  "file": "app/views/benefits.html",
+  "line": 54,
+  "cwes": [
+   352
+  ],
+  "message": "Manually-created forms in django templates should specify a csrf_token to prevent CSRF attacks."
+ },
+ {
+  "k": "97a3535600e5",
+  "file": "app/views/login.html",
+  "line": 107,
+  "cwes": [
+   352
+  ],
+  "message": "Manually-created forms in django templates should specify a csrf_token to prevent CSRF attacks."
+ },
+ {
+  "k": "01763cee264c",
+  "file": "app/views/memos.html",
+  "line": 15,
+  "cwes": [
+   352
+  ],
+  "message": "Manually-created forms in django templates should specify a csrf_token to prevent CSRF attacks."
+ },
+ {
+  "k": "6dd30050669c",
+  "file": "app/views/tutorial/a2.html",
+  "line": 207,
+  "cwes": [
+   319
+  ],
+  "message": "This link points to a plaintext HTTP URL. Prefer an encrypted HTTPS URL if possible."
+ },
+ {
+  "k": "584f12a610aa",
+  "file": "app/views/tutorial/a2.html",
+  "line": 209,
+  "cwes": [
+   319
+  ],
+  "message": "This link points to a plaintext HTTP URL. Prefer an encrypted HTTPS URL if possible."
+ },
+ {
+  "k": "82b39974a943",
+  "file": "app/views/tutorial/a2.html",
+  "line": 210,
+  "cwes": [
+   319
+  ],
+  "message": "This link points to a plaintext HTTP URL. Prefer an encrypted HTTPS URL if possible."
+ },
+ {
+  "k": "f7d812889bbf",
+  "file": "app/views/tutorial/a5.html",
+  "line": 50,
+  "cwes": [
+   319
+  ],
+  "message": "This link points to a plaintext HTTP URL. Prefer an encrypted HTTPS URL if possible."
+ },
+ {
+  "k": "491755c375db",
+  "file": "app/views/tutorial/a5.html",
+  "line": 51,
+  "cwes": [
+   319
+  ],
+  "message": "This link points to a plaintext HTTP URL. Prefer an encrypted HTTPS URL if possible."
+ },
+ {
+  "k": "3d7b1a6aa7d2",
+  "file": "artifacts/cert/server.key",
+  "line": 1,
+  "cwes": [
+   798
+  ],
+  "message": "Private Key detected. This is a sensitive credential and should not be hardcoded here. Instead, store this in a separate, private file."
+ },
+ {
+  "k": "7834c79787e5",
+  "file": "artifacts/db-reset.js",
+  "line": 27,
+  "cwes": [
+   798
+  ],
+  "message": "A credential, key or secret with a literal value is committed in source. Anyone with the code can use it. Read secrets from the environment or a secret store and rotate the committed value."
+ },
+ {
+  "k": "4ff256fdbf7f",
+  "file": "artifacts/db-reset.js",
+  "line": 28,
+  "cwes": [
+   798
+  ],
+  "message": "bcrypt hash detected"
+ },
+ {
+  "k": "85868db0c58d",
+  "file": "artifacts/db-reset.js",
+  "line": 35,
+  "cwes": [
+   798
+  ],
+  "message": "A credential, key or secret with a literal value is committed in source. Anyone with the code can use it. Read secrets from the environment or a secret store and rotate the committed value."
+ },
+ {
+  "k": "d90b062f9ee8",
+  "file": "artifacts/db-reset.js",
+  "line": 36,
+  "cwes": [
+   798
+  ],
+  "message": "bcrypt hash detected"
+ },
+ {
+  "k": "a71db4195f42",
+  "file": "config/config.js",
+  "line": 13,
+  "cwes": [
+   532
+  ],
+  "message": "A configuration object, environment or secret-named value is written to the console log. Logs are widely readable and retained, so secrets in them are exposed. Do not log configuration or credentials; log only the non-sensitive fields you need."
+ },
+ {
+  "k": "330719394237",
+  "file": "config/env/test.js",
+  "line": 6,
+  "cwes": [
+   798
+  ],
+  "message": "A credential, key or secret with a literal value is committed in source. Anyone with the code can use it. Read secrets from the environment or a secret store and rotate the committed value."
+ },
+ {
+  "k": "4e97f3872263",
+  "file": "docker-compose.yml",
+  "line": 13,
+  "cwes": [
+   732
+  ],
+  "message": "Service 'mongo' is running with a writable root filesystem. This may allow malicious applications to download and run additional payloads, or modify container files. If an application inside a container has to save something temporarily consider using a tmpfs. Add 'read_only: true' to this service to prevent this."
+ },
+ {
+  "k": "b18406160f04",
+  "file": "docker-compose.yml",
+  "line": 13,
+  "cwes": [
+   732
+  ],
+  "message": "Service 'mongo' allows for privilege escalation via setuid or setgid binaries. Add 'no-new-privileges:true' in 'security_opt' to prevent this."
+ },
+ {
+  "k": "7c2c4edcff0c",
+  "file": "server.js",
+  "line": 15,
+  "cwes": [
+   16
+  ],
+  "message": "The Express application leaves the X-Powered-By header enabled, which discloses the framework. Call app.disable(\"x-powered-by\") or apply helmet."
+ },
+ {
+  "k": "c40581539fcd",
+  "file": "server.js",
+  "line": 15,
+  "cwes": [
+   352
+  ],
+  "message": "A CSRF middleware was not detected in your express application. Ensure you are either using one such as `csurf` or `csrf` (see rule references) and/or you are properly doing CSRF validation in your routes with a token or cookies."
+ },
+ {
+  "k": "110ba2def950",
+  "file": "server.js",
+  "line": 78,
+  "cwes": [
+   522
+  ],
+  "message": "Default session middleware settings: `domain` not set. It indicates the domain of the cookie; use it to compare against the domain of the server in which the URL is being requested. If they match, then check the path attribute next."
+ },
+ {
+  "k": "1c4bb6630ab6",
+  "file": "server.js",
+  "line": 78,
+  "cwes": [
+   522
+  ],
+  "message": "Don\u2019t use the default session cookie name Using the default session cookie name can open your app to attacks. The security issue posed is similar to X-Powered-By: a potential attacker can use it to fingerprint the server and target attacks accordingly."
+ },
+ {
+  "k": "5829aa2ed2f4",
+  "file": "server.js",
+  "line": 78,
+  "cwes": [
+   522
+  ],
+  "message": "Default session middleware settings: `expires` not set. Use it to set expiration date for persistent cookies."
+ },
+ {
+  "k": "7d3c7765b3be",
+  "file": "server.js",
+  "line": 78,
+  "cwes": [
+   522
+  ],
+  "message": "Default session middleware settings: `httpOnly` not set. It ensures the cookie is sent only over HTTP(S), not client JavaScript, helping to protect against cross-site scripting attacks."
+ },
+ {
+  "k": "a360620d47ab",
+  "file": "server.js",
+  "line": 78,
+  "cwes": [
+   522
+  ],
+  "message": "Default session middleware settings: `secure` not set. It ensures the browser only sends the cookie over HTTPS."
+ },
+ {
+  "k": "b51588b3d38f",
+  "file": "server.js",
+  "line": 78,
+  "cwes": [
+   522
+  ],
+  "message": "Default session middleware settings: `path` not set. It indicates the path of the cookie; use it to compare against the request path. If this and domain match, then send the cookie in the request."
+ }
+]

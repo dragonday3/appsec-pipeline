@@ -2,11 +2,15 @@
 
   py -3.10 scripts/score.py score --run benchmark/runs/dev-1 --app nodegoat [--triage FILE] [--out DIR]
   py -3.10 scripts/score.py pool  --run benchmark/runs/dev-1 --app nodegoat --out pooled.json
+  py -3.10 scripts/score.py pairs --run benchmark/runs/heldout-1 --app dvna --out pairs.json
 
 `score` writes <out>/<app>.json (all numbers) and prints a short table.
-`pool` lists the unmatched, non-duplicate findings of all valid tools with the tool name removed,
-so that they can be triaged blind. Stdlib plus PyYAML."""
-import argparse, json, re
+`pool` lists the unmatched, non-duplicate findings of all valid tools, one row per finding
+(file, line, CWEs, message) with the tool and rule name removed, so that they can be triaged blind.
+`pairs` lists every (held-out flaw, finding) pair the matcher may use, for the "right flaw" check.
+Version 2 (see PREREG.md, deviation of 2026-12-07 after heldout-1 was scored). The registered
+numbers in benchmark/scores/dev-1 and heldout-1 come from this file at commit 2009940. Stdlib plus PyYAML."""
+import argparse, hashlib, json, re
 from pathlib import Path
 
 import yaml
@@ -33,8 +37,33 @@ def load_findings(path):
             phys = locs[0].get("physicalLocation", {})
             uri = (phys.get("artifactLocation") or {}).get("uri", "")
             uri = re.sub(r"^file:/+", "", uri).replace("\\", "/").removeprefix("./")
+            msg = " ".join(((res.get("message") or {}).get("text") or "").split())[:400]
             out.append({"idx": len(out), "rule": rid, "file": uri,
-                        "line": (phys.get("region") or {}).get("startLine") or 0, "cwes": cwes})
+                        "line": (phys.get("region") or {}).get("startLine") or 0, "cwes": cwes, "msg": msg})
+    return out
+
+
+def key(f):
+    """Triage key of one finding: file, line, CWEs and message. The tool and rule name are not part of it."""
+    raw = f"{f['file']}|{f['line']}|{sorted(f['cwes'])}|{f.get('msg', '')}"
+    return hashlib.sha256(raw.encode()).hexdigest()[:12]
+
+
+def nat(fid):
+    return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", fid)]
+
+
+def route_lines(app_dir):
+    """Map 'METHOD /path' to (file, line) of its Express router call, using the mounts in server.js."""
+    app_dir = Path(app_dir)
+    mounts = re.findall(r"app\.use\(\s*'([^']*)'\s*,\s*require\(\s*'\./routes/(\w+)'", (app_dir / "server.js").read_text(encoding="utf-8"))
+    out = {}
+    for prefix, name in mounts:
+        rel = f"routes/{name}.js"
+        for n, line in enumerate((app_dir / rel).read_text(encoding="utf-8").splitlines(), 1):
+            m = re.search(r"router\.(get|post|put|delete|patch)\(\s*'([^']+)'", line)
+            if m:
+                out[f"{m.group(1).upper()} {(prefix.rstrip('/') + m.group(2)) or '/'}"] = (rel, n)
     return out
 
 
@@ -43,7 +72,7 @@ def in_scope(f, scope):
         not any(f["file"].startswith(p) for p in scope["exclude"])
 
 
-def load_truth(app):
+def load_truth(app, routes=None):
     gt = ROOT / "DATA" / "ground-truth"
     classes = {c["id"]: c for c in yaml.safe_load((gt / f"{GT_NAME.get(app, app)}.yml").read_text(encoding="utf-8"))["classes"]}
     flaws = yaml.safe_load((gt / f"{app}-locations.yml").read_text(encoding="utf-8"))["flaws"]
@@ -51,25 +80,36 @@ def load_truth(app):
         cl = classes.get(fl["class"])
         fl["cweset"] = set(cl["cwe"]) if cl and cl.get("cwe") else {int(fl["cwe"])}
         fl["files"] = fl.get("files") or [fl["file"]]
+        fl["route_loc"] = None
+        if routes is not None and fl.get("route"):
+            if fl["route"] not in routes:
+                raise SystemExit(f"{fl['id']}: route {fl['route']!r} not found in the target's router files")
+            fl["route_loc"] = routes[fl["route"]]
     return classes, flaws
 
 
 # ---------- matching ----------
-def match(findings, flaws, tol, heldout):
+def candidates(f, fl, tol, heldout):
+    """Distance of a finding to a flaw under the registered unit, or None when it cannot match."""
+    if not f["cwes"] & fl["cweset"]:
+        return None
+    if heldout:  # CWE class + (file or route): the route is the line of its router call
+        return 0 if f["file"] in fl["files"] or (f["file"], f["line"]) == fl.get("route_loc") else None
+    d = abs(f["line"] - fl["sink_line"])
+    return d if f["file"] in fl["files"] and d <= tol else None
+
+
+def match(findings, flaws, tol, heldout, rejected=frozenset()):
+    """Greedy one-to-one assignment. `rejected` holds (flaw id, finding key) pairs judged to be a different flaw."""
     pairs = []
     for f in findings:
         for fl in flaws:
-            if f["file"] in fl["files"] and f["cwes"] & fl["cweset"]:
-                kind_rank = 0 if fl["kind"] == "documented" else 1
-                if heldout:
-                    pairs.append((0, 0, fl["id"], f["idx"], f, fl))
-                else:
-                    d = abs(f["line"] - fl["sink_line"])
-                    if d <= tol:
-                        pairs.append((d, kind_rank, fl["id"], f["idx"], f, fl))
+            d = candidates(f, fl, tol, heldout)
+            if d is not None and (fl["id"], key(f)) not in rejected:
+                pairs.append((d, 0 if fl["kind"] == "documented" else 1, nat(fl["id"]), f["idx"], fl["id"], f))
     pairs.sort(key=lambda p: p[:4])
     used_f, used_fl, matched = set(), set(), {}
-    for _, _, fid, idx, f, fl in pairs:
+    for _, _, _, idx, fid, f in pairs:
         if idx in used_f or fid in used_fl:
             continue
         used_f.add(idx)
@@ -81,18 +121,21 @@ def match(findings, flaws, tol, heldout):
 def classify(findings, flaws, tol, heldout):
     matched = match(findings, flaws, tol, heldout)
     mf = {f["idx"] for f in matched.values()}
+    byid = {fl["id"]: fl for fl in flaws}
+    # only a match to a real flaw (documented, or an extra with verdict TP) makes its neighbours duplicates
+    anchors = [m for fid, m in matched.items() if byid[fid]["kind"] == "documented" or byid[fid].get("verdict") == "TP"]
     dup, rest = [], []
     for f in findings:
         if f["idx"] in mf:
             continue
         is_dup = any(m["file"] == f["file"] and abs(m["line"] - f["line"]) <= tol and
-                     (not f["cwes"] or f["cwes"] & m["cwes"]) for m in matched.values())
+                     (not f["cwes"] or f["cwes"] & m["cwes"]) for m in anchors)
         (dup if is_dup else rest).append(f)
     return matched, dup, rest
 
 
 # ---------- scoring ----------
-def score_tool(findings, classes, flaws, cfg, triage, heldout, review_only):
+def score_tool(findings, classes, flaws, cfg, triage, heldout, review_only, rejected=None):
     tol = cfg["matching"]["line_tolerance"]
     matched, dup, rest = classify(findings, flaws, tol, heldout)
     doc = [fl for fl in flaws if fl["kind"] == "documented"]
@@ -100,7 +143,10 @@ def score_tool(findings, classes, flaws, cfg, triage, heldout, review_only):
     tp = [fid for fid in matched if byid[fid]["kind"] == "documented"]
     extra_matched = [fid for fid in matched if byid[fid]["kind"] != "documented"]
     extra_tp = [fid for fid in extra_matched if byid[fid].get("verdict") == "TP"]
-    triaged_tp = [f for f in rest if triage.get((f["file"], f["line"])) == "TP"]
+    untriaged = [f for f in rest if triage and key(f) not in triage]
+    if untriaged and not review_only:
+        raise SystemExit(f"{len(untriaged)} unmatched findings have no triage verdict (first: {untriaged[0]['file']}:{untriaged[0]['line']})")
+    triaged_tp = [f for f in rest if triage.get(key(f)) == "TP"]
     n = len(matched) + len(rest)
     num = len(tp) + len(extra_tp) + len(triaged_tp)
     per_class = {}
@@ -120,8 +166,15 @@ def score_tool(findings, classes, flaws, cfg, triage, heldout, review_only):
         "precision_is_lower_bound": review_only or not triage,
         "findings_per_tp": round((n + len(dup)) / len(tp), 2) if tp else None,
         "per_class_recall": per_class,
-        "tp_ids": sorted(tp), "fn_ids": sorted(fl["id"] for fl in doc if fl["id"] not in matched),
-    }
+        "tp_ids": sorted(tp, key=nat), "fn_ids": sorted((fl["id"] for fl in doc if fl["id"] not in matched), key=nat),
+    } | (strict(findings, flaws, tol, heldout, rejected, len(doc)) if rejected is not None else {})
+
+
+def strict(findings, flaws, tol, heldout, rejected, ndoc):
+    """Recall when pairs judged to be about a different flaw may not match. Precision is not recomputed."""
+    m = match(findings, flaws, tol, heldout, rejected)
+    tp = sorted((fid for fid in m if next(fl for fl in flaws if fl["id"] == fid)["kind"] == "documented"), key=nat)
+    return {"tp_strict": len(tp), "recall_strict": round(len(tp) / ndoc, 3) if ndoc else None, "tp_ids_strict": tp}
 
 
 def run_info(run_dir):
@@ -136,23 +189,27 @@ def tools_for(run_dir, app):
 def prepare(a):
     cfg = yaml.safe_load((ROOT / "DATA" / "benchmark.yml").read_text(encoding="utf-8"))
     scope = cfg["apps"][a.app]["scope"]
-    classes, flaws = load_truth(a.app)
-    return cfg, scope, classes, flaws, cfg["apps"][a.app]["role"] == "held-out", cfg["apps"][a.app]["role"] == "review-only"
+    heldout = cfg["apps"][a.app]["role"] == "held-out"
+    routes = route_lines(ROOT / "targets" / a.app) if heldout else None
+    classes, flaws = load_truth(a.app, routes)
+    return cfg, scope, classes, flaws, heldout, cfg["apps"][a.app]["role"] == "review-only"
 
 
 def cmd_score(a):
     cfg, scope, classes, flaws, heldout, review_only = prepare(a)
-    triage = {}
+    triage, rejected = {}, None
     if a.triage:
-        triage = {(t["file"], t["line"]): t["verdict"] for t in yaml.safe_load(Path(a.triage).read_text(encoding="utf-8"))["triage"]}
-    res = {"app": a.app, "run": Path(a.run).name, "role": cfg["apps"][a.app]["role"], "tools": {}}
+        triage = {t["k"]: t["verdict"] for t in yaml.safe_load(Path(a.triage).read_text(encoding="utf-8"))["triage"]}
+    if a.pairs:
+        rejected = {(p["flaw"], p["k"]) for p in yaml.safe_load(Path(a.pairs).read_text(encoding="utf-8"))["pairs"] if p["same_flaw"] is False}
+    res = {"app": a.app, "run": Path(a.run).name, "role": cfg["apps"][a.app]["role"], "scorer": "v2", "tools": {}}
     for r in tools_for(a.run, a.app):
         if not r["valid"]:
             res["tools"][r["tool"]] = {"INVALID": r["invalid_reason"]}
             continue
         fs = load_findings(Path(a.run) / r["sarif"])
         scoped = [f for f in fs if in_scope(f, scope)]
-        out = score_tool(scoped, classes, flaws, cfg, triage, heldout, review_only)
+        out = score_tool(scoped, classes, flaws, cfg, triage, heldout, review_only, rejected)
         out["findings_total"], out["out_of_scope"] = len(fs), len(fs) - len(scoped)
         res["tools"][r["tool"]] = out
     outdir = Path(a.out)
@@ -177,10 +234,28 @@ def cmd_pool(a):
         scoped = [f for f in load_findings(Path(a.run) / r["sarif"]) if in_scope(f, scope)]
         _, _, rest = classify(scoped, flaws, cfg["matching"]["line_tolerance"], heldout)
         for f in rest:
-            pooled.setdefault((f["file"], f["line"]), set()).update(f["cwes"])
-    rows = [{"file": k[0], "line": k[1], "cwes": sorted(v)} for k, v in sorted(pooled.items())]
+            pooled[key(f)] = {"k": key(f), "file": f["file"], "line": f["line"], "cwes": sorted(f["cwes"]), "message": f["msg"]}
+    rows = sorted(pooled.values(), key=lambda r: (r["file"], r["line"], r["k"]))
     Path(a.out).write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
-    print(f"{len(rows)} unique unmatched locations pooled to {a.out} (tool names removed)")
+    print(f"{len(rows)} unmatched findings pooled to {a.out} (tool and rule names removed)")
+
+
+def cmd_pairs(a):
+    cfg, scope, classes, flaws, heldout, _ = prepare(a)
+    pairs = {}
+    for r in tools_for(a.run, a.app):
+        if not r["valid"]:
+            continue
+        for f in load_findings(Path(a.run) / r["sarif"]):
+            if not in_scope(f, scope):
+                continue
+            for fl in flaws:
+                if fl["kind"] == "documented" and candidates(f, fl, cfg["matching"]["line_tolerance"], heldout) is not None:
+                    pairs[(fl["id"], key(f))] = {"flaw": fl["id"], "flaw_note": fl["note"], "k": key(f), "file": f["file"],
+                                                 "line": f["line"], "cwes": sorted(f["cwes"]), "message": f["msg"]}
+    rows = sorted(pairs.values(), key=lambda r: (nat(r["flaw"]), r["file"], r["line"], r["k"]))
+    Path(a.out).write_text(json.dumps(rows, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(rows)} candidate (flaw, finding) pairs written to {a.out} (tool and rule names removed)")
 
 
 if __name__ == "__main__":
@@ -190,6 +265,7 @@ if __name__ == "__main__":
     s.add_argument("--run", required=True)
     s.add_argument("--app", required=True)
     s.add_argument("--triage")
+    s.add_argument("--pairs", help="right-flaw judgements; adds strict recall")
     s.add_argument("--out", default=str(ROOT / "benchmark" / "scores"))
     s.set_defaults(fn=cmd_score)
     q = sub.add_parser("pool")
@@ -197,5 +273,10 @@ if __name__ == "__main__":
     q.add_argument("--app", required=True)
     q.add_argument("--out", required=True)
     q.set_defaults(fn=cmd_pool)
+    r = sub.add_parser("pairs")
+    r.add_argument("--run", required=True)
+    r.add_argument("--app", required=True)
+    r.add_argument("--out", required=True)
+    r.set_defaults(fn=cmd_pairs)
     a = p.parse_args()
     a.fn(a)

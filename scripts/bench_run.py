@@ -140,7 +140,7 @@ def main():
                 first_raw = r.get("sarif_sha256_raw")  # keep the hash of the file exactly as the tool wrote it
                 before, r["sarif_sha256"] = sanitise(d / r["sarif"])
                 r["sarif_sha256_raw"] = first_raw or before
-                r["sanitised"] = "home directory -> ~ and Stripe-style key values -> REDACTED, applied before commit"
+                r["sanitised"] = "home directory -> ~, repo and tools paths -> <repo> and <tools>, and Stripe-style key values -> REDACTED, applied before commit"
         (d / "run.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")
         print("sanitised", a.sanitise)
         return
@@ -196,7 +196,7 @@ def main():
             rec.update({"cmd": scrub_paths(" ".join(Path(c).name if os.sep in c else c for c in cmd)), "exit": rc,
                         "seconds": secs, "valid": rc == 0 and ok, "invalid_reason": reason,
                         "sarif_sha256": new_sha, "sarif_sha256_raw": raw_sha,
-                        "sanitised": "home directory -> ~ and Stripe-style key values -> REDACTED, applied before hashing"})
+                        "sanitised": "home directory -> ~, repo and tools paths -> <repo> and <tools>, and Stripe-style key values -> REDACTED, applied before hashing"})
             meta["results"].append(rec)
             print(f"{app} {tool}: exit {rc}, valid={rec['valid']}", flush=True)
             (outdir / "run.json").write_text(json.dumps(meta, indent=1) + "\n", encoding="utf-8")

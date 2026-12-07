@@ -70,7 +70,9 @@ def load(sarif_dir, root, require):
         for run in runs:
             tool = run["tool"]["driver"]["name"]
             tools.add(tool.lower())
-            rules = {r.get("id"): r for r in run["tool"]["driver"].get("rules", [])}
+            # CodeQL keeps rule metadata (security-severity) in tool.extensions, one per query pack, not in the driver
+            comps = [run["tool"]["driver"], *run["tool"].get("extensions", [])]
+            rules = {r.get("id"): r for c in comps for r in c.get("rules", [])}
             for res in run.get("results", []):
                 rid = res.get("ruleId") or "?"
                 rule = rules.get(rid, {})

@@ -29,6 +29,17 @@ def bucket(score, level):
     return {"error": "high", "warning": "medium"}.get(level or "warning", "low")
 
 
+def rule_ref(res, driver, exts):
+    """The rule a result points at exactly: result.rule.index in the component named by rule.toolComponent.index
+    (an index into tool.extensions), else ruleIndex in the driver. None when the pointer is absent or out of range."""
+    ref = res.get("rule") or {}
+    ci, ri = (ref.get("toolComponent") or {}).get("index"), ref.get("index", res.get("ruleIndex"))
+    comp = driver if ci is None else (exts[ci] if isinstance(ci, int) and 0 <= ci < len(exts) else None)
+    rules = (comp or {}).get("rules", [])
+    rule = rules[ri] if isinstance(ri, int) and 0 <= ri < len(rules) else None
+    return rule if rule and rule.get("id") == (res.get("ruleId") or ref.get("id")) else None
+
+
 def num(v):
     try:
         return float(v)
@@ -71,13 +82,14 @@ def load(sarif_dir, root, require):
             tool = run["tool"]["driver"]["name"]
             tools.add(tool.lower())
             # CodeQL keeps rule metadata (security-severity) in tool.extensions, one per query pack, not in the driver
-            comps = [run["tool"]["driver"], *run["tool"].get("extensions", [])]
-            rules = {r.get("id"): r for c in comps for r in c.get("rules", [])}
+            driver, exts = run["tool"]["driver"], run["tool"].get("extensions", [])
+            rules = {r.get("id"): r for c in (driver, *exts) for r in c.get("rules", [])}
             for res in run.get("results", []):
                 rid = res.get("ruleId") or "?"
-                rule = rules.get(rid, {})
-                score = num((res.get("properties") or {}).get("security-severity")) \
-                    or num((rule.get("properties") or {}).get("security-severity"))
+                rule = rule_ref(res, driver, exts) or rules.get(rid, {})
+                score = num((res.get("properties") or {}).get("security-severity"))
+                if score is None:
+                    score = num((rule.get("properties") or {}).get("security-severity"))
                 level = res.get("level") or (rule.get("defaultConfiguration") or {}).get("level")
                 if score is None and level is None and tool.lower() in ALWAYS_HIGH:
                     level = "error"

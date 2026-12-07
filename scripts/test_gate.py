@@ -50,6 +50,14 @@ with tempfile.TemporaryDirectory() as t:
     code, out = run("check", "--sarif", sd, "--baseline", base, "--root", t)
     assert code == 1 and "critical" in out, out
 
+    # CodeQL layout: no result level, rule and its 9.8 score live in tool.extensions -> critical -> blocks
+    cq = sarif("CodeQL", [{k: v for k, v in res("js/command-line-injection", "b.js", 1).items() if k != "level"}])
+    cq["runs"][0]["tool"]["extensions"] = [{"name": "codeql/javascript-queries", "rules": [
+        {"id": "js/command-line-injection", "properties": {"security-severity": "9.8"}}]}]
+    (sd / "sg.sarif").write_text(json.dumps(cq))
+    code, out = run("check", "--sarif", sd, "--baseline", base, "--root", t)
+    assert code == 1 and "NEW critical" in out, out
+
     # fail closed: required tool missing, empty dir, corrupt file
     (sd / "sg.sarif").write_text(json.dumps(sarif("Semgrep OSS", [])))
     assert run("check", "--sarif", sd, "--baseline", base, "--root", t, "--require", "codeql")[0] != 0

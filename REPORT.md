@@ -23,19 +23,19 @@ I wrote 21 Semgrep rules in 10 files and 6 CodeQL queries, each with tests, on N
 
 ### Benchmark
 
-The headline is the single registered run on held-out DVNA, which has 20 documented flaws:
+The headline is the single registered run on held-out DVNA, which has 20 documented flaws, scored with the registered scorer. I corrected the scorer after the first scores (see "What went wrong" below); `PREREG.md` keeps the registered numbers as the headline, so the corrected ones are shown beside them and labelled post-hoc.
 
-| Tool | Flaws found (95% interval) | Strict: right flaw | Precision |
-|---|---|---|---|
-| Semgrep default ruleset | 7 (0.18 to 0.57) | 7 | 0.67 |
-| My Semgrep rules | 7 (0.18 to 0.57) | 5 | 0.65 |
-| CodeQL default suite | 6 (0.15 to 0.52) | 5 | 0.27 |
-| CodeQL security-extended | 6 (0.15 to 0.52) | 5 | 0.27 |
-| My CodeQL queries | 2 (0.03 to 0.30) | 1 | 1.00 |
+| Tool | Registered: flaws found (95% interval) | Registered: precision | Post-hoc: found | Post-hoc: strict, right flaw | Post-hoc: precision |
+|---|---|---|---|---|---|
+| Semgrep default ruleset | 7 (0.18 to 0.57) | 0.78 | 7 | 7 | 0.67 |
+| My Semgrep rules | 5 (0.11 to 0.47) | 0.58 | 7 | 5 | 0.65 |
+| CodeQL default suite | 6 (0.15 to 0.52) | 0.46 | 6 | 5 | 0.27 |
+| CodeQL security-extended | 6 (0.15 to 0.52) | 0.46 | 6 | 5 | 0.27 |
+| My CodeQL queries | 2 (0.03 to 0.30) | 1.00 | 2 | 1 | 1.00 |
 
-**My own rules did not beat the default rulesets on the app they were not written on.** Under the registered matching rule my Semgrep rules tie the defaults at 7 of 20. When a match must be about the right flaw, they find 5 to the defaults' 7. On NodeGoat, where I wrote them, the same rules found 18 of 36 against the defaults' 6. That is an in-sample number. The drop is consistent with the rules being fitted to NodeGoat, but the two apps have different flaws, so it is not a clean measure of overfitting. With 20 flaws, a gap of one or two is noise, so I claim no ranking between the tools on DVNA.
+**My own rules did not beat the default rulesets on the app they were not written on.** Under the registered scorer my Semgrep rules found 5 of 20 against the defaults' 7. Post-hoc, the registered route unit that the first scorer had left out adds two of mine and they tie at 7, and when a match must be about the right flaw they find 5 to the defaults' 7. The conclusion holds under all three. On NodeGoat, where I wrote them, the same rules found 18 of 36 against the defaults' 6. That is an in-sample number. The drop is consistent with the rules being fitted to NodeGoat, but the two apps have different flaws, so it is not a clean measure of overfitting. With 20 flaws, a gap of one or two is noise, so I claim no ranking between the tools on DVNA.
 
-Some classes no tool found at all: broken access control, sensitive data exposure, known-vulnerable components and missing logging. Those are the flaws that need knowledge of the application's intent, or an SCA tool, which this benchmark did not include.
+Under the registered scorer, some classes no tool found at all: broken access control, sensitive data exposure, known-vulnerable components, missing logging and CSRF. The first four need knowledge of the application's intent, or an SCA tool, which this benchmark did not include. My CSRF findings sit on the exact routes the solutions name, and they count only once the route unit is scored post-hoc.
 
 ### Pipeline and gate
 
@@ -65,7 +65,7 @@ These are the parts I learned the most from, so I list them rather than smooth t
 - **Training apps with public answers.** None of this is discovery. NodeGoat and DVNA are famous, and the default rules may have been written or tested against them, so the default numbers may be optimistic.
 - **AI involvement.** I worked with an AI assistant throughout. It drafted parts of my analysis and rules, wrote much of the code (the pipeline, the gate, the benchmark runner and the scorer) and drafted this report; the commit trailers show where. It has very likely seen these apps' solutions. Fresh AI agents, not I, wrote the DVNA location truth, did the blind triage, and judged whether a match was about the right flaw. Each agent saw only the target's source and its one input file, with tool names removed. The finding messages can still hint at which findings came from my rules, because I wrote those messages.
 - **Triage is soft.** Two triage agents judging the same single findings disagreed on 8 of 27 in NodeGoat and 6 of 34 in DVNA. Precision moves with the triager. Recall, which no triager touches, is the firmer number.
-- **The headline is scored post-hoc.** The registered run is unchanged, but I corrected how it is scored after I had seen the first scores. Under the first (registered) scorer, my Semgrep rules found 5 of 20 on DVNA against the default's 7, with precision 0.58 against 0.78. The tie at 7, the strict column and the corrected precision all come from the correction. `benchmark/RESULTS.md` shows both sets side by side.
+- **Part of the scoring is post-hoc.** The registered run is unchanged, and its registered-scorer numbers are the headline. I corrected how it is scored after I had seen the first scores, so the tie at 7, the strict column and the corrected precision are post-hoc and labelled so. `benchmark/RESULTS.md` shows both sets side by side.
 - **Small samples.** DVNA has 20 documented flaws and the intervals are wide.
 - **Not everything ran.** SonarQube Community Build was not run because about 2 GB of RAM was free. CodeQL did not complete on WebGoat. No SCA tool is in the comparison, and no commercial tool was used. The free tools are stand-ins, and I claim no experience with Fortify, Checkmarx or similar tools.
 - **The held-out app is now spent.** I have seen DVNA's answers, so any later version of my rules cannot be tested on it honestly. That would need a new held-out app.
